@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Next.js build output
+apps/web/.next/
+apps/web/out/
+apps/web/tsconfig.tsbuildinfo
+
+# Vercel & local env
+.vercel/
+**/.vercel/
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Android build artifacts
+apps/web/android/app/build/
+apps/web/android/build/
+apps/web/android/.gradle/
+apps/web/android/local.properties
+*.apk
+*.aab
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/

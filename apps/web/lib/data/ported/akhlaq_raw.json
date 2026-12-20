@@ -1,0 +1,42 @@
+[
+  {
+    "id": "anger_control",
+    "name": "Anger Control",
+    "description": "Pausing before reacting when agitated, making wudu or changing posture."
+  },
+  {
+    "id": "guarding_speech",
+    "name": "Guarding Speech",
+    "description": "Refraining from backbiting (gheebah), sarcasm, or idle gossip."
+  },
+  {
+    "id": "truthfulness",
+    "name": "Truthfulness",
+    "description": "Strict honesty in speech, commitments, and internal self-honesty."
+  },
+  {
+    "id": "patience",
+    "name": "Patience (Sabr)",
+    "description": "Remaining dignified through delays, hardships, and unexpected friction."
+  },
+  {
+    "id": "keeping_promises",
+    "name": "Fulfilling Pledges",
+    "description": "Honoring word, meeting deadlines, keeping trusts intact."
+  },
+  {
+    "id": "gratitude",
+    "name": "Gratitude (Shukr)",
+    "description": "Acknowledging blessings internally and voicing appreciation to people."
+  },
+  {
+    "id": "lowering_ego",
+    "name": "Humility (Tawadu')",
+    "description": "Letting go of the need to always prove oneself right."
+  },
+  {
+    "id": "forgiveness",
+    "name": "Forgiveness ('Afw)",
+    "description": "Pardoning small slights and not harboring silent resentment."
+  }
+]

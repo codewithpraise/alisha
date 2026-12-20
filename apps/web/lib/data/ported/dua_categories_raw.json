@@ -1,0 +1,80 @@
+[
+  {
+    "id": "all",
+    "name": "All Duas",
+    "name_ar": "جميع الأدعية",
+    "icon": "sparkles"
+  },
+  {
+    "id": "morning_evening",
+    "name": "Morning & Evening",
+    "name_ar": "أذكار الصباح والمساء",
+    "icon": "sun"
+  },
+  {
+    "id": "anxiety_distress",
+    "name": "Anxiety & Distress",
+    "name_ar": "الهم والحزن والكرب",
+    "icon": "heart-handshake"
+  },
+  {
+    "id": "forgiveness_repentance",
+    "name": "Forgiveness & Repentance",
+    "name_ar": "الاستغفار والتوبة",
+    "icon": "shield-check"
+  },
+  {
+    "id": "sleep_waking",
+    "name": "Sleep & Waking",
+    "name_ar": "النوم والاستيقاظ",
+    "icon": "moon"
+  },
+  {
+    "id": "guidance_istikhara",
+    "name": "Guidance & Istikhara",
+    "name_ar": "الهداية والاستخارة",
+    "icon": "compass"
+  },
+  {
+    "id": "rizq_debt",
+    "name": "Rizq & Debt Relief",
+    "name_ar": "الرزق وسداد الدين",
+    "icon": "coins"
+  },
+  {
+    "id": "health_ruqyah",
+    "name": "Health & Healing",
+    "name_ar": "الشفاء والعافية والرقية",
+    "icon": "activity"
+  },
+  {
+    "id": "knowledge",
+    "name": "Knowledge & Exams",
+    "name_ar": "العلم والامتحانات",
+    "icon": "book-open"
+  },
+  {
+    "id": "family_parents",
+    "name": "Family & Parents",
+    "name_ar": "الوالدين والأسرة",
+    "icon": "users"
+  },
+  {
+    "id": "daily_travel_food",
+    "name": "Daily Life & Travel",
+    "name_ar": "الحياة اليومية والسفر",
+    "icon": "navigation"
+  },
+  {
+    "id": "patience_protection",
+    "name": "Patience & Protection",
+    "name_ar": "الصبر والوقاية من الفتن",
+    "icon": "shield"
+  },
+  {
+    "id": "gratitude_praise",
+    "name": "Gratitude & Praise",
+    "name_ar": "الشكر والحمد والثناء",
+    "icon": "heart"
+  }
+]

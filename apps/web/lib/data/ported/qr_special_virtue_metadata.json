@@ -1,0 +1,68 @@
+{
+  "al_mulk_night": {
+    "title": "Surah Al-Mulk (The Sovereignty) at Night",
+    "surah_number": 67,
+    "classification": "Sahih / Hasan",
+    "source": "Sunan al-Tirmidhi (2891), Sunan Abi Dawud (1400), Musnad Ahmad",
+    "ruling": "Established Sunnah: The Prophet (ﷺ) said: 'There is a surah in the Quran of thirty verses that interceded for a man until he was forgiven: Blessed is He in whose hand is dominion (Surah Al-Mulk).' Recited every night before sleep for protection in the grave.",
+    "recommended_time": "Night / Before Sleep"
+  },
+  "al_kahf_friday": {
+    "title": "Surah Al-Kahf on Friday",
+    "surah_number": 18,
+    "classification": "Sahih",
+    "source": "Sunan al-Bayhaqi (5856), Mustadrak al-Hakim (3392), Sahih al-Jami (6470)",
+    "ruling": "Established Sunnah: The Prophet (ﷺ) said: 'Whoever recites Surah Al-Kahf on Friday, light will shine for him from beneath his feet to the clouds of the sky, illuminating the Day of Resurrection, and he will be forgiven between the two Fridays.'",
+    "recommended_time": "Friday (From Thursday Maghrib until Friday Maghrib)"
+  },
+  "ayat_al_kursi_sleep": {
+    "title": "Ayat al-Kursi (2:255) After Every Salah & Before Sleep",
+    "surah_number": 2,
+    "ayah": 255,
+    "classification": "Sahih",
+    "source": "Sahih al-Bukhari (2311); Sunan an-Nasa'i as-Sunan al-Kubra (9928)",
+    "ruling": "Established Sunnah: 'Whoever recites Ayat al-Kursi after every obligatory prayer, nothing prevents him from entering Paradise except death.' Before sleep, an angel protects you from Shaytan all night.",
+    "recommended_time": "After Every Obligatory Prayer & Before Sleeping"
+  },
+  "baqarah_last_two": {
+    "title": "Last Two Verses of Al-Baqarah (2:285-286)",
+    "surah_number": 2,
+    "ayahs": "285-286",
+    "classification": "Sahih",
+    "source": "Sahih al-Bukhari (5009), Sahih Muslim (807)",
+    "ruling": "Established Sunnah: The Prophet (ﷺ) said: 'Whoever recites the last two verses of Surah al-Baqarah at night, they will suffice him (from every evil and harm).'",
+    "recommended_time": "Night / Evening"
+  },
+  "yaseen_heart": {
+    "title": "Surah Ya-Sin (Heart of the Quran)",
+    "surah_number": 36,
+    "classification": "Hasan / Highly Recommended for Contemplation",
+    "source": "Sunan al-Tirmidhi (2887), Sunan Abi Dawud (3121)",
+    "ruling": "Venerated in classical scholarship for reflecting deeply on Tawhid, the Messenger's mission, the signs of resurrection, and the ultimate accountability before Allah.",
+    "recommended_time": "Morning / Friday / Times of Need"
+  },
+  "al_waqiah_night": {
+    "title": "Surah Al-Waqi'ah (The Inevitable)",
+    "surah_number": 56,
+    "classification": "Venerated for Contemplation / Specific Poverty Hadith is Da'if",
+    "source": "Ibn Sunni, Bayhaqi; reviewed in Silsilah Da'ifah (289)",
+    "ruling": "A masterclass in eschatology sorting humanity into the Foremost (Muqarrabun), the Companions of the Right (Ashab al-Yameen), and the Companions of the Left. Recitation earns continuous reward.",
+    "recommended_time": "Evening / Reflection on Akhirah"
+  },
+  "al_muawwidhat": {
+    "title": "Al-Mu'awwidhat (Surah Ikhlas, Falaq, Nas)",
+    "surah_number": 112,
+    "classification": "Sahih",
+    "source": "Sahih al-Bukhari (5017), Sunan Abi Dawud (5082), Sunan an-Nasa'i",
+    "ruling": "Established Sunnah: Reciting Surah Al-Ikhlas equals one-third of the Quran. Reciting all three 3 times morning and evening protects from all harm, evil eye, and whispers.",
+    "recommended_time": "3x Morning, 3x Evening, After Every Prayer & Before Sleep"
+  },
+  "al_jumuah_friday": {
+    "title": "Surah Al-Jumu'ah (Friday Congregation)",
+    "surah_number": 62,
+    "classification": "Sahih",
+    "source": "Sahih Muslim (877)",
+    "ruling": "Sunnah to recite during Friday congregational prayer (Jummah). Reminds believers of abandoning trade when called to prayer and hastening to the remembrance of Allah.",
+    "recommended_time": "Friday Prayer"
+  }
+}
