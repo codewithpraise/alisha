@@ -6,7 +6,7 @@ import { motion } from 'framer-motion';
 import { Bookmark, Copy, Loader2, Play, Search } from 'lucide-react';
 import { toast } from 'sonner';
 import { CURATED_DUAS, DUA_CATEGORIES } from '@/lib/adhkar-knowledge';
-import { RABBANA_DUAS } from '@/lib/extra-duas';
+import { EXTRA_SAHIH_DUAS, RABBANA_DUAS } from '@/lib/extra-duas';
 import { fetchHisnDuas, type HisnData } from '@/lib/offline-data';
 import { useQuranAudio } from '@/lib/quran-audio-context';
 import { loadDuaBookmarks, toggleDuaBookmark } from '@/lib/storage';
@@ -15,7 +15,7 @@ import { CraftSurface } from '@/components/ui/CraftSurface';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-const ALL_CURATED = [...CURATED_DUAS, ...RABBANA_DUAS];
+const ALL_CURATED = [...CURATED_DUAS, ...RABBANA_DUAS, ...EXTRA_SAHIH_DUAS];
 const ALL_CATEGORIES = [
   ...DUA_CATEGORIES.slice(0, 2),
   { id: 'rabbana_quranic', name: '40 Rabbana (Qur’an)', nameAr: 'ربنا' },
@@ -108,7 +108,7 @@ function DuasContent() {
       className="space-y-5"
     >
       <EditorialHeader
-        eyebrow={`Offline · ${ALL_CURATED.length} Curated & 40 Rabbana · 267 Hisn al-Muslim (361 total)`}
+        eyebrow={`${ALL_CURATED.length} Core, Sahih & 40 Rabbana · 267 Hisn al-Muslim (${ALL_CURATED.length + 267} total)`}
         title="Duas"
         arabicWatermark="الأدعية"
         rightSlot={
@@ -146,7 +146,7 @@ function DuasContent() {
               : 'border-hairline bg-surface text-muted hover:text-ivory'
           )}
         >
-          Curated & 40 Rabbana ({ALL_CURATED.length})
+          Sahih, Core & 40 Rabbana ({ALL_CURATED.length})
         </button>
         <button
           onClick={() => setMode('hisn')}

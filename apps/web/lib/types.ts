@@ -129,6 +129,41 @@ export interface AppSettings {
   audio: AudioSettings;
   energyMode: 'light' | 'normal' | 'focused';
   qazaDailyTarget: number;
+  showWomensFiqh: boolean;
+}
+
+export type FastKind =
+  | 'ramadan'
+  | 'qaza'
+  | 'shawwal'
+  | 'shaban'
+  | 'white_day'
+  | 'mon_thu'
+  | 'arafah'
+  | 'ashura'
+  | 'dhul_hijjah'
+  | 'voluntary';
+
+export interface FastLogEntry {
+  date: string;
+  kind: FastKind;
+  note?: string;
+}
+
+export interface PurityCycle {
+  id: string;
+  kind: 'hayd' | 'nifas';
+  startDate: string; // YYYY-MM-DD
+  endDate: string | null; // null = currently active
+  startTimeIso: string;
+  endTimeIso?: string | null;
+  note?: string;
+}
+
+export interface PurityState {
+  cycles: PurityCycle[];
+  qazaFastsCleared: number;
+  manualQazaFastsOffset: number;
 }
 
 export interface DailyPrayerLog {

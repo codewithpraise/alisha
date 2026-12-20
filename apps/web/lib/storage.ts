@@ -6,8 +6,12 @@ import type {
   AppSettings,
   DailyPrayerLog,
   DhikrHistoryEntry,
+  FastKind,
+  FastLogEntry,
   MuhasabahEntry,
   ObligatoryKey,
+  PurityCycle,
+  PurityState,
   QazaLedgerItem,
   QazaUmriCounts,
   QuranPlannerItem,
@@ -26,6 +30,8 @@ const KEYS = {
   qazaUmri: 'alisha_v1_qaza_umri',
   qazaArchive: 'alisha_v1_qaza_archive',
   fastLogs: 'alisha_v1_fast_logs',
+  fastEntries: 'alisha_v2_fast_entries',
+  purityState: 'alisha_v2_purity_state',
   tasks: 'alisha_v1_tasks',
   taskHistory: 'alisha_v1_task_history',
   dhikrCounts: 'alisha_v1_dhikr_history',
@@ -63,6 +69,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   uiScale: 'normal',
   energyMode: 'normal',
   qazaDailyTarget: 1,
+  showWomensFiqh: true,
   visual: {
     accent: 'brass',
     motion: 'full',
@@ -459,7 +466,7 @@ export function runMidnightQazaRollover(now: Date, timeZone?: string): void {
     while (cursor.getTime() < stopMs && guard < 60) {
       const k = cursor.toISOString().slice(0, 10);
       const dayLog = logs[k];
-      if (dayLog) {
+      if (dayLog && !isDateExcusedForPrayer(k)) {
         for (const p of OBLIGATORY_KEYS) {
           if (!dayLog.prayed[p]) {
             addQazaEntry(k, p, 'missed_window');
@@ -494,14 +501,137 @@ export function runMidnightQazaRollover(now: Date, timeZone?: string): void {
   window.localStorage.setItem(KEYS.lastRolloverDate, todayKey);
 }
 
-// Fasting log (Sunnah Mon/Thu, White Days, Ramadan, Shawwal, etc.)
+// Fasting log v2 (categorized Ramadan, Qaza, Shawwal, Sha'ban, White Days, Mon/Thu, Arafah, Ashura, Voluntary)
 export function loadFastLogs(): Record<string, boolean> {
-  return readJson<Record<string, boolean>>(KEYS.fastLogs, {});
+  const legacy = readJson<Record<string, boolean>>(KEYS.fastLogs, {});
+  const v2 = readJson<Record<string, FastLogEntry>>(KEYS.fastEntries, {});
+  const merged: Record<string, boolean> = { ...legacy };
+  for (const k of Object.keys(v2)) merged[k] = true;
+  return merged;
 }
-export function toggleFastLog(dateKey: string): Record<string, boolean> {
+export function loadFastEntries(): Record<string, FastLogEntry> {
+  const v2 = readJson<Record<string, FastLogEntry>>(KEYS.fastEntries, {});
+  const legacy = readJson<Record<string, boolean>>(KEYS.fastLogs, {});
+  const out: Record<string, FastLogEntry> = { ...v2 };
+  for (const [date, kept] of Object.entries(legacy)) {
+    if (kept && !out[date]) out[date] = { date, kind: 'voluntary' };
+  }
+  return out;
+}
+export function saveFastEntry(dateKey: string, kind: FastKind, note?: string): Record<string, FastLogEntry> {
+  const entries = loadFastEntries();
+  entries[dateKey] = { date: dateKey, kind, note };
+  writeJson(KEYS.fastEntries, entries);
+  const legacy = readJson<Record<string, boolean>>(KEYS.fastLogs, {});
+  legacy[dateKey] = true;
+  writeJson(KEYS.fastLogs, legacy);
+  if (isClient()) window.dispatchEvent(new CustomEvent('alisha:fasts-changed'));
+  return entries;
+}
+export function removeFastEntry(dateKey: string): Record<string, FastLogEntry> {
+  const entries = loadFastEntries();
+  delete entries[dateKey];
+  writeJson(KEYS.fastEntries, entries);
+  const legacy = readJson<Record<string, boolean>>(KEYS.fastLogs, {});
+  delete legacy[dateKey];
+  writeJson(KEYS.fastLogs, legacy);
+  if (isClient()) window.dispatchEvent(new CustomEvent('alisha:fasts-changed'));
+  return entries;
+}
+export function toggleFastLog(dateKey: string, kind: FastKind = 'voluntary'): Record<string, boolean> {
   const cur = loadFastLogs();
-  const next = { ...cur, [dateKey]: !cur[dateKey] };
-  writeJson(KEYS.fastLogs, next);
+  if (cur[dateKey]) {
+    removeFastEntry(dateKey);
+    return loadFastLogs();
+  }
+  saveFastEntry(dateKey, kind);
+  return loadFastLogs();
+}
+
+// Women's Fiqh: Hayd (Menstruation) & Nifas (Post-Natal) private local-only tracker
+export const EMPTY_PURITY: PurityState = {
+  cycles: [],
+  qazaFastsCleared: 0,
+  manualQazaFastsOffset: 0,
+};
+
+export function loadPurityState(): PurityState {
+  const saved = readJson<Partial<PurityState>>(KEYS.purityState, {});
+  return {
+    cycles: Array.isArray(saved.cycles) ? saved.cycles : [],
+    qazaFastsCleared: typeof saved.qazaFastsCleared === 'number' ? saved.qazaFastsCleared : 0,
+    manualQazaFastsOffset: typeof saved.manualQazaFastsOffset === 'number' ? saved.manualQazaFastsOffset : 0,
+  };
+}
+
+export function savePurityState(next: PurityState): void {
+  writeJson(KEYS.purityState, next);
+  if (isClient()) window.dispatchEvent(new CustomEvent('alisha:purity-changed'));
+}
+
+export function getActivePurityCycle(): PurityCycle | null {
+  const st = loadPurityState();
+  return st.cycles.find((c) => !c.endDate) || null;
+}
+
+export function isDateExcusedForPrayer(dateKey: string): PurityCycle | null {
+  const st = loadPurityState();
+  for (const c of st.cycles) {
+    if (dateKey >= c.startDate && (!c.endDate || dateKey <= c.endDate)) {
+      return c;
+    }
+  }
+  return null;
+}
+
+export function startPurityCycle(dateKey: string, kind: 'hayd' | 'nifas' = 'hayd', note?: string): PurityState {
+  const st = loadPurityState();
+  // End any stale open cycle first safely
+  const closed = st.cycles.map((c) =>
+    c.endDate ? c : { ...c, endDate: dateKey, endTimeIso: new Date().toISOString() }
+  );
+  const newCycle: PurityCycle = {
+    id: `${kind}-${Date.now().toString(36)}`,
+    kind,
+    startDate: dateKey,
+    endDate: null,
+    startTimeIso: new Date().toISOString(),
+    endTimeIso: null,
+    note,
+  };
+  const next: PurityState = { ...st, cycles: [newCycle, ...closed] };
+  savePurityState(next);
+  return next;
+}
+
+export function endActivePurityCycle(endDateKey: string): PurityState {
+  const st = loadPurityState();
+  const next: PurityState = {
+    ...st,
+    cycles: st.cycles.map((c) =>
+      !c.endDate
+        ? { ...c, endDate: endDateKey < c.startDate ? c.startDate : endDateKey, endTimeIso: new Date().toISOString() }
+        : c
+    ),
+  };
+  savePurityState(next);
+  return next;
+}
+
+export function updatePurityCycle(id: string, patch: Partial<Pick<PurityCycle, 'startDate' | 'endDate' | 'note' | 'kind'>>): PurityState {
+  const st = loadPurityState();
+  const next: PurityState = {
+    ...st,
+    cycles: st.cycles.map((c) => (c.id === id ? { ...c, ...patch } : c)),
+  };
+  savePurityState(next);
+  return next;
+}
+
+export function deletePurityCycle(id: string): PurityState {
+  const st = loadPurityState();
+  const next: PurityState = { ...st, cycles: st.cycles.filter((c) => c.id !== id) };
+  savePurityState(next);
   return next;
 }
 

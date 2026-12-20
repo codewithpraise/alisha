@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 import {
   AlertTriangle,
   Archive,
@@ -9,9 +10,9 @@ import {
   Bell,
   Check,
   Compass,
+  Droplets,
   Loader2,
   MapPin,
-  Navigation,
   Plus,
   RotateCcw,
 } from 'lucide-react';
@@ -21,7 +22,6 @@ import { useQuranAudio } from '@/lib/quran-audio-context';
 import { getHijriParts } from '@/lib/hijri-calendar';
 import {
   getPrayerLabel,
-  getQiblaCardinal,
   PRESET_LOCATIONS,
 } from '@/lib/salah-engine';
 import {
@@ -37,6 +37,7 @@ import {
 } from '@/lib/storage';
 import { SolarArcCanvas } from '@/components/salah/SolarArcCanvas';
 import { DayTimelineRibbon } from '@/components/salah/DayTimelineRibbon';
+import { QiblaCompass } from '@/components/salah/QiblaCompass';
 import { EditorialHeader } from '@/components/ui/EditorialHeader';
 import { CraftSurface } from '@/components/ui/CraftSurface';
 import { Button } from '@/components/ui/button';
@@ -51,6 +52,7 @@ export default function SalahPage() {
     todayLog,
     salahState,
     qazaLedger,
+    activePurityCycle,
     dateKey,
     markPrayer,
     updateSettings,
@@ -59,7 +61,6 @@ export default function SalahPage() {
   } = useApp();
   const audio = useQuranAudio();
   const [locating, setLocating] = useState(false);
-  const [deviceHeading, setDeviceHeading] = useState<number | null>(null);
   const [qazaTab, setQazaTab] = useState<'pending' | 'archive'>('pending');
   const [umri, setUmri] = useState<QazaUmriCounts>(EMPTY_UMRI);
   const [showUmriSetup, setShowUmriSetup] = useState(false);
@@ -92,25 +93,6 @@ export default function SalahPage() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [salahState.remainingSeconds, salahState.shortBadge]);
 
-  const enableCompassHeading = () => {
-    if (typeof window === 'undefined') return;
-    const listener = (e: DeviceOrientationEvent & { webkitCompassHeading?: number }) => {
-      const h = e.webkitCompassHeading ?? (typeof e.alpha === 'number' ? 360 - e.alpha : null);
-      if (h !== null) setDeviceHeading(h);
-    };
-    const devOrd = DeviceOrientationEvent as unknown as {
-      requestPermission?: () => Promise<'granted' | 'denied'>;
-    };
-    if (typeof devOrd.requestPermission === 'function') {
-      devOrd.requestPermission().then((res) => {
-        if (res === 'granted') window.addEventListener('deviceorientation', listener as EventListener);
-      });
-    } else {
-      window.addEventListener('deviceorientation', listener as EventListener);
-    }
-    toast.success('Compass listening (move phone in a figure-8 if needed)');
-  };
-
   const handleGps = async () => {
     setLocating(true);
     const ok = await refreshLocationFromGps();
@@ -138,8 +120,6 @@ export default function SalahPage() {
 
   const sch = salahState.schedule;
   const tz = settings.location.timeZone;
-  const qiblaDeg = sch.qiblaBearing;
-  const arrowAngle = deviceHeading !== null ? qiblaDeg - deviceHeading : qiblaDeg;
 
   const scheduleRows: { key: ObligatoryKey; label: string; entry: string; end: string; rakahs: string }[] = [
     { key: 'fajr', label: 'Fajr', entry: formatClock(sch.fajr, tz, settings.hour12), end: formatClock(sch.sunrise, tz, settings.hour12), rakahs: '2 Sunnah · 2 Fard' },
@@ -221,6 +201,30 @@ export default function SalahPage() {
           </>
         }
       />
+
+      {/* Calm Period / Post-Natal Excused Banner */}
+      {mounted && activePurityCycle && (
+        <CraftSurface className="border-sacred/45 bg-sacred/10 p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-start gap-3">
+              <Droplets className="mt-0.5 h-5 w-5 shrink-0 text-sacred" />
+              <div>
+                <div className="text-sm font-semibold text-ivory">
+                  Salah Automatically Excused · {activePurityCycle.kind === 'nifas' ? 'Post-Natal (Nifas)' : 'Menstruation (Hayd)'}
+                </div>
+                <p className="mt-0.5 text-xs text-muted">
+                  Zero Qaza is owed for these prayers (Sahih al-Bukhari 321). Dhikr, Duas, Istighfar, and listening to Qur’an remain deeply rewarded.
+                </p>
+              </div>
+            </div>
+            <Link href="/purity">
+              <Button variant="sacred" size="xs">
+                Manage & Pain Duas →
+              </Button>
+            </Link>
+          </div>
+        </CraftSurface>
+      )}
 
       {/* Full-Day Live Timeline Ribbon */}
       {mounted && (
@@ -383,44 +387,15 @@ export default function SalahPage() {
 
         {/* Right Stack: Qibla Dial + 3 Forbidden Windows */}
         <div className="flex flex-col gap-5">
-          {/* Qibla Compass Dial */}
-          <section className="instrument-card rounded-3xl p-5 sm:p-6">
-            <div className="flex items-center justify-between">
-              <h2 className="font-serif text-2xl text-ivory">Qibla Direction</h2>
-              <span className="font-mono text-sm font-semibold text-brass">
-                {mounted ? `${qiblaDeg.toFixed(1)}° ${getQiblaCardinal(qiblaDeg)}` : '--°'}
-              </span>
-            </div>
-            <div className="my-4 flex items-center justify-center">
-              <div className="relative flex h-44 w-44 items-center justify-center rounded-full border border-hairline bg-deep/70">
-                <div className="absolute inset-3 rounded-full border border-dashed border-hairline/70" />
-                <span className="absolute top-2 font-mono text-[10px] text-brass">N</span>
-                <span className="absolute bottom-2 font-mono text-[10px] text-subtle">S</span>
-                <span className="absolute right-2.5 font-mono text-[10px] text-subtle">E</span>
-                <span className="absolute left-2.5 font-mono text-[10px] text-subtle">W</span>
-                <div
-                  className="flex h-32 w-32 items-center justify-center transition-transform duration-300"
-                  style={{ transform: `rotate(${arrowAngle}deg)` }}
-                >
-                  <div className="flex flex-col items-center">
-                    <Navigation className="h-8 w-8 fill-brass text-brass" />
-                    <span
-                      className="mt-1 rounded bg-brass/20 px-1.5 py-0.5 font-mono text-[9px] text-brass"
-                      style={{ transform: `rotate(${-arrowAngle}deg)` }}
-                    >
-                      Ka’bah
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="flex items-center justify-between gap-2 text-xs text-muted">
-              <span>{deviceHeading !== null ? `Heading ${Math.round(deviceHeading)}°` : 'Bearing from true North'}</span>
-              <Button variant="subtle" size="xs" onClick={enableCompassHeading}>
-                Live Compass
-              </Button>
-            </div>
-          </section>
+          {/* Survey-Grade Qibla Compass + Sun Check Verification */}
+          <CraftSurface className="rounded-3xl p-5 sm:p-6">
+            <QiblaCompass
+              lat={settings.location.lat}
+              lon={settings.location.lon}
+              now={now}
+              locationLabel={settings.location.label}
+            />
+          </CraftSurface>
 
           {/* 3 Prohibited Hanafi Windows Reference */}
           <section className="instrument-card rounded-3xl p-5 sm:p-6">

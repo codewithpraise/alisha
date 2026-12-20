@@ -160,8 +160,8 @@ export function SolarArcCanvas({
           opacity="0.9"
         />
 
-        {/* Asr marker dot */}
-        {asrP > 0 && asrP < 1 && (() => {
+        {/* Asr marker dot — only during daylight to avoid night ambiguity */}
+        {sunProgress >= 0 && asrP > 0 && asrP < 1 && (() => {
           const ap = pointOnArc(asrP, r);
           return (
             <g>

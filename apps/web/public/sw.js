@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'alisha-shell-v3';
-const DATA_CACHE = 'alisha-data-v3';
+const SHELL_CACHE = 'alisha-shell-v4';
+const DATA_CACHE = 'alisha-data-v4';
 
 const APP_SHELL = [
   '/',
@@ -10,6 +10,8 @@ const APP_SHELL = [
   '/hadith/',
   '/names/',
   '/calendar/',
+  '/knowledge/',
+  '/purity/',
   '/tasks/',
   '/muhasabah/',
   '/sakinah/',

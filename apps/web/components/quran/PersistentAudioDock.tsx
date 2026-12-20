@@ -102,8 +102,8 @@ export function PersistentAudioDock() {
           className="fixed inset-x-3 bottom-[88px] z-40 transition-[left] duration-300 md:left-[calc(var(--sidebar-w,248px)+20px)] md:right-6 md:bottom-5"
         >
           <div className="instrument-card brass-frame mx-auto max-w-4xl overflow-hidden rounded-2xl">
-            {/* Top slim scrub progress line */}
-            <div className="h-[2.5px] w-full bg-raised/90">
+            {/* Top slim scrub progress line cleanly clipped inside rounded top border */}
+            <div className="mx-3 mt-0 h-[2px] overflow-hidden rounded-full bg-raised/75">
               <div
                 className="h-full bg-brass transition-[width] duration-150"
                 style={{ width: `${pct}%` }}

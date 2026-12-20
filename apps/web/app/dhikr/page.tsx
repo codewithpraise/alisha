@@ -11,6 +11,7 @@ import {
   LIFE_SITUATIONS,
   type DhikrItem,
 } from '@/lib/adhkar-knowledge';
+import { SPECIAL_DAYS_ADHKAR } from '@/lib/special-days-adhkar';
 import { useApp } from '@/lib/app-context';
 import { useQuranAudio } from '@/lib/quran-audio-context';
 import {
@@ -22,6 +23,7 @@ import {
 } from '@/lib/storage';
 import { TasbihInstrument } from '@/components/dhikr/TasbihInstrument';
 import { CraftSurface } from '@/components/ui/CraftSurface';
+import { CraftTabs } from '@/components/ui/CraftTabs';
 import { EditorialHeader } from '@/components/ui/EditorialHeader';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -31,6 +33,7 @@ function DhikrContent() {
   const { mounted, dateKey } = useApp();
   const audio = useQuranAudio();
 
+  const [viewMode, setViewMode] = useState<'daily' | 'special'>('daily');
   const [category, setCategory] = useState('all');
   const [selectedSituation, setSelectedSituation] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState(ADHKAR_LIBRARY[0].id);
@@ -122,6 +125,38 @@ function DhikrContent() {
         }
       />
 
+      {/* Shared-Element Mode Switch: Daily Tasbih vs Special Days Adhkar */}
+      <CraftTabs
+        layoutKey="dhikr-mode"
+        value={viewMode}
+        onChange={setViewMode}
+        items={[
+          { id: 'daily', label: 'Daily Adhkar & Tasbih', badge: ADHKAR_LIBRARY.length },
+          { id: 'special', label: 'Special Days & Occasions', badge: SPECIAL_DAYS_ADHKAR.length },
+        ]}
+      />
+
+      {viewMode === 'special' ? (
+        <div className="grid items-start gap-4 lg:grid-cols-2">
+          {SPECIAL_DAYS_ADHKAR.map((item) => (
+            <CraftSurface key={item.id} className="rounded-3xl p-5 sm:p-6 space-y-3.5">
+              <div>
+                <div className="font-mono text-[10.5px] uppercase tracking-wider text-brass">
+                  {item.when}
+                </div>
+                <h3 className="mt-1 font-serif text-2xl text-ivory">{item.occasion}</h3>
+              </div>
+              <p className="font-arabic-script selectable text-right text-2xl text-ivory">{item.arabic}</p>
+              <p className="text-xs italic text-brass/90">{item.transliteration}</p>
+              <p className="selectable text-sm leading-relaxed text-ivory/90">{item.translation}</p>
+              <p className="border-t border-hairline/40 pt-2.5 text-xs leading-relaxed text-muted">
+                {item.note} <span className="font-mono text-[11px] text-subtle">({item.reference})</span>
+              </p>
+            </CraftSurface>
+          ))}
+        </div>
+      ) : (
+      <>
       {/* Life-Situation Prescription Finder */}
       <section className="space-y-2.5">
         <div className="flex items-center justify-between">
@@ -388,6 +423,8 @@ function DhikrContent() {
           })}
         </div>
       </section>
+      </>
+      )}
     </motion.div>
   );
 }

@@ -21,9 +21,11 @@ import {
 import {
   addQazaEntry,
   DEFAULT_SETTINGS,
+  getActivePurityCycle,
   getDayPrayerLog,
   getTodayDhikrCounts,
   incrementDhikr,
+  isDateExcusedForPrayer,
   loadQazaLedger,
   loadSettings,
   loadTasks,
@@ -33,8 +35,13 @@ import {
   togglePrayerLogged,
 } from './storage';
 import { ADHKAR_LIBRARY } from './adhkar-knowledge';
-import type { AppSettings, DailyPrayerLog, ObligatoryKey, QazaLedgerItem } from './types';
+import type { AppSettings, DailyPrayerLog, ObligatoryKey, PurityCycle, QazaLedgerItem } from './types';
 import { formatClock, formatCountdown, getDateKey } from './utils';
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+}
 
 interface AppContextValue {
   mounted: boolean;
@@ -44,8 +51,12 @@ interface AppContextValue {
   todayLog: DailyPrayerLog;
   salahState: ActiveSalahState;
   qazaLedger: QazaLedgerItem[];
+  activePurityCycle: PurityCycle | null;
   pendingQazaCount: number;
   pendingTasksCount: number;
+  canInstallPwa: boolean;
+  isStandalone: boolean;
+  triggerPwaInstall: () => Promise<'accepted' | 'dismissed' | 'unavailable'>;
   searchOpen: boolean;
   setSearchOpen: (open: boolean) => void;
   updateSettings: (next: AppSettings) => void;
@@ -62,6 +73,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [settings, setSettings] = useState<AppSettings>(DEFAULT_SETTINGS);
   const [version, setVersion] = useState(0);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [isStandalone, setIsStandalone] = useState(false);
 
   const refreshAll = useCallback(() => {
     setSettings(loadSettings());
@@ -97,7 +110,26 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     window.addEventListener('alisha:salah-changed', onDataChange);
     window.addEventListener('alisha:tasks-changed', onDataChange);
     window.addEventListener('alisha:dhikr-changed', onDataChange);
+    window.addEventListener('alisha:purity-changed', onDataChange);
+    window.addEventListener('alisha:fasts-changed', onDataChange);
     window.addEventListener('keydown', onKeyDown);
+
+    // PWA Installability capture
+    const standalone =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      Boolean((window.navigator as unknown as { standalone?: boolean }).standalone);
+    setIsStandalone(standalone);
+
+    const onBeforeInstall = (e: Event) => {
+      e.preventDefault();
+      setInstallPrompt(e as BeforeInstallPromptEvent);
+    };
+    const onAppInstalled = () => {
+      setInstallPrompt(null);
+      setIsStandalone(true);
+    };
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    window.addEventListener('appinstalled', onAppInstalled);
 
     // 1-second clock tick for live Salah countdown & window transitions
     const timer = window.setInterval(() => setNow(new Date()), 1000);
@@ -107,6 +139,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       window.removeEventListener('alisha:salah-changed', onDataChange);
       window.removeEventListener('alisha:tasks-changed', onDataChange);
       window.removeEventListener('alisha:dhikr-changed', onDataChange);
+      window.removeEventListener('alisha:purity-changed', onDataChange);
+      window.removeEventListener('alisha:fasts-changed', onDataChange);
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+      window.removeEventListener('appinstalled', onAppInstalled);
       window.removeEventListener('keydown', onKeyDown);
       window.clearInterval(timer);
     };
@@ -159,6 +195,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     return loadQazaLedger();
   }, [mounted, version]);
 
+  const activePurityCycle = useMemo(() => {
+    if (!mounted) return null;
+    void version;
+    return getActivePurityCycle() || isDateExcusedForPrayer(dateKey);
+  }, [mounted, version, dateKey]);
+
   const pendingQazaCount = useMemo(
     () => qazaLedger.filter((i) => !i.completedAt).length,
     [qazaLedger]
@@ -208,9 +250,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
   }, [mounted, pendingQazaCount]);
 
-  // Auto-log missed prayer today when its window closes (only after user has interacted with Salah at least once)
+  // Auto-log missed prayer today when its window closes — AUTOMATICALLY SKIPPED during Hayd/Nifas!
   useEffect(() => {
-    if (!mounted) return;
+    if (!mounted || activePurityCycle) return;
     const hasStartedAnyToday = Object.values(todayLog.prayed).some(Boolean);
     if (!hasStartedAnyToday && qazaLedger.length === 0) return;
     let added = false;
@@ -221,7 +263,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       }
     }
     if (added) setVersion((v) => v + 1);
-  }, [dateKey, mounted, qazaLedger.length, salahState.missedSinceLastCheck, todayLog]);
+  }, [activePurityCycle, dateKey, mounted, qazaLedger.length, salahState.missedSinceLastCheck, todayLog]);
 
   // Sync Native Android Widgets + Live Notification + AlarmManager (throttled on state/data change)
   const syncSignature = `${dateKey}-${salahState.kind}-${salahState.targetEnd.getTime()}-${pendingQazaCount}-${pendingTasksCount}-${version}-${settings.location.label}-${settings.method}-${settings.madhab}-${settings.notifications.liveShadeCountdown}`;
@@ -322,6 +364,63 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     return () => window.clearInterval(id);
   }, [mounted, settings]);
 
+  // Live Current-Salah Countdown in Web/PWA Notification Center (updates silently every 60s when ON; closes cleanly when OFF)
+  const liveNotifBucket = Math.floor(now.getTime() / 60_000);
+  useEffect(() => {
+    if (!mounted || isNativeAndroid()) return;
+    if (typeof window === 'undefined' || !('Notification' in window)) return;
+    if (Notification.permission !== 'granted') return;
+
+    const tag = 'alisha-live-salah';
+    navigator.serviceWorker?.getRegistration().then(async (reg) => {
+      if (!reg) return;
+      if (!settings.notifications.liveShadeCountdown) {
+        const existing = await reg.getNotifications({ tag });
+        existing.forEach((n) => n.close());
+        return;
+      }
+      const minsLeft = Math.max(0, Math.round(salahState.remainingSeconds / 60));
+      const h = Math.floor(minsLeft / 60);
+      const m = minsLeft % 60;
+      const leftStr = h > 0 ? `${h}h ${m}m left` : `${m}m left`;
+      const title = activePurityCycle
+        ? `Excused (${activePurityCycle.kind === 'nifas' ? 'Nifas' : 'Hayd'}) · No Qaza owed`
+        : `${salahState.shortBadge} · ${leftStr}`;
+      const body = activePurityCycle
+        ? `Dhikr, Duas & listening to Qur’an remain rewarded. Next window: ${getPrayerLabel(salahState.nextPrayer)} at ${formatClock(salahState.nextPrayerTime, settings.location.timeZone, settings.hour12)}.`
+        : `${settings.location.label} · Next: ${getPrayerLabel(salahState.nextPrayer)} at ${formatClock(salahState.nextPrayerTime, settings.location.timeZone, settings.hour12)}`;
+      try {
+        await reg.showNotification(title, {
+          body,
+          tag,
+          silent: true,
+          requireInteraction: false,
+          icon: '/icons/icon-192.png',
+          badge: '/icons/badge-96.png',
+          data: { url: activePurityCycle ? '/purity/' : '/salah/' },
+        });
+      } catch {
+        // ignore unsupported browser flags
+      }
+    }).catch(() => {});
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mounted, liveNotifBucket, settings.notifications.liveShadeCountdown, activePurityCycle, salahState.shortBadge]);
+
+  const triggerPwaInstall = useCallback(async (): Promise<'accepted' | 'dismissed' | 'unavailable'> => {
+    if (!installPrompt) return 'unavailable';
+    try {
+      await installPrompt.prompt();
+      const choice = await installPrompt.userChoice;
+      if (choice.outcome === 'accepted') {
+        setInstallPrompt(null);
+        setIsStandalone(true);
+      }
+      return choice.outcome;
+    } catch {
+      return 'unavailable';
+    }
+  }, [installPrompt]);
+
   const updateSettings = useCallback((next: AppSettings) => {
     setSettings(next);
     saveSettings(next);
@@ -364,8 +463,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         todayLog,
         salahState,
         qazaLedger,
+        activePurityCycle,
         pendingQazaCount,
         pendingTasksCount,
+        canInstallPwa: Boolean(installPrompt),
+        isStandalone,
+        triggerPwaInstall,
         searchOpen,
         setSearchOpen,
         updateSettings,

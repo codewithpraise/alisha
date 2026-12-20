@@ -1,139 +1,220 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useApp } from '@/lib/app-context';
+import { useEffect, useRef } from 'react';
 
+/**
+ * Featherweight live HTML5 Canvas Celestial Astrolabe:
+ * - Rotating engraved antique-brass celestial rings & meridian ticks.
+ * - Multi-depth warm starfield dust responding subtly to pointer & scroll drift.
+ * - Reads live CSS custom properties (--accent-rgb, --sky-glow-rgb) so it blends
+ *   into all 6 solar sky phases and Daylight Parchment automatically.
+ * - Capped at ~30fps, pauses when tab hidden, and respects prefers-reduced-motion.
+ */
 export function AstrolabeAmbient() {
-  const { salahState } = useApp();
-  const { scrollYProgress } = useScroll();
-  const slowRotate = useTransform(scrollYProgress, [0, 1], [0, 38]);
-  const counterRotate = useTransform(scrollYProgress, [0, 1], [0, -24]);
-  const [pointer, setPointer] = useState({ x: 50, y: 18 });
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    if (typeof window === 'undefined' || window.matchMedia('(pointer: coarse)').matches) return;
-    let raf = 0;
-    const onMove = (e: MouseEvent) => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        setPointer({
-          x: (e.clientX / window.innerWidth) * 100,
-          y: (e.clientY / window.innerHeight) * 100,
-        });
-      });
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const resize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    window.addEventListener('mousemove', onMove, { passive: true });
+    resize();
+
+    // Deterministic gentle star dust particles (zero randomness flicker on redraw)
+    const starCount = width < 768 ? 28 : 54;
+    const stars = Array.from({ length: starCount }, (_, i) => ({
+      x: ((i * 73.137) % 100) / 100,
+      y: ((i * 41.913) % 100) / 100,
+      r: 0.6 + (i % 4) * 0.42,
+      depth: 0.25 + (i % 5) * 0.16,
+      phase: i * 1.31,
+    }));
+
+    let pointerX = 0.5;
+    let pointerY = 0.25;
+    let smoothX = 0.5;
+    let smoothY = 0.25;
+    let scrollY = window.scrollY || 0;
+
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      pointerX = e.clientX / Math.max(1, width);
+      pointerY = e.clientY / Math.max(1, height);
+    };
+    const onScroll = () => {
+      scrollY = window.scrollY || 0;
+    };
+
+    window.addEventListener('resize', resize);
+    window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    let accentRgb = '214, 172, 92';
+    let glowRgb = '110, 128, 184';
+    let isLight = false;
+    let colorTick = 0;
+
+    const readPalette = () => {
+      const cs = getComputedStyle(document.documentElement);
+      const a = cs.getPropertyValue('--accent-rgb').trim().replace(/\s+/g, ', ');
+      const g = cs.getPropertyValue('--sky-glow-rgb').trim().replace(/\s+/g, ', ');
+      if (a) accentRgb = a;
+      if (g) glowRgb = g;
+      isLight = document.documentElement.getAttribute('data-theme') === 'parchment';
+    };
+    readPalette();
+
+    let rafId = 0;
+    let lastDraw = 0;
+    let startTime = performance.now();
+
+    const draw = (now: number) => {
+      if (document.hidden) {
+        rafId = requestAnimationFrame(draw);
+        return;
+      }
+      if (!reduced && now - lastDraw < 32) {
+        rafId = requestAnimationFrame(draw);
+        return;
+      }
+      lastDraw = now;
+
+      if (colorTick++ % 30 === 0) readPalette();
+
+      const t = reduced ? 0 : (now - startTime) * 0.001;
+      smoothX += (pointerX - smoothX) * 0.04;
+      smoothY += (pointerY - smoothY) * 0.04;
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Soft zenith atmospheric glow shifting gently with pointer
+      const gx = width * (0.5 + (smoothX - 0.5) * 0.14);
+      const gy = -height * 0.08 + smoothY * 60;
+      const grad = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(width, height) * 0.72);
+      grad.addColorStop(0, `rgba(${glowRgb}, ${isLight ? 0.16 : 0.22})`);
+      grad.addColorStop(0.55, `rgba(${accentRgb}, ${isLight ? 0.04 : 0.045})`);
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
+
+      // Rotating engraved astrolabe celestial rings anchored near upper-right zenith
+      const cx = width * (width < 768 ? 0.85 : 0.78) + (smoothX - 0.5) * -18;
+      const cy = height * 0.14 - Math.min(scrollY * 0.08, 120) + (smoothY - 0.5) * -14;
+      const baseR = Math.min(width, height) * (width < 768 ? 0.42 : 0.34);
+
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      // Outer graduated ring
+      ctx.save();
+      ctx.rotate(t * 0.018);
+      ctx.strokeStyle = `rgba(${accentRgb}, ${isLight ? 0.14 : 0.11})`;
+      ctx.lineWidth = 0.75;
+      ctx.beginPath();
+      ctx.arc(0, 0, baseR, 0, Math.PI * 2);
+      ctx.stroke();
+
+      for (let i = 0; i < 36; i++) {
+        const ang = (i * Math.PI * 2) / 36;
+        const len = i % 3 === 0 ? 9 : 4;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(ang) * (baseR - len), Math.sin(ang) * (baseR - len));
+        ctx.lineTo(Math.cos(ang) * baseR, Math.sin(ang) * baseR);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Inner counter-rotating dashed orbital ring
+      ctx.save();
+      ctx.rotate(-t * 0.012);
+      ctx.setLineDash([4, 10]);
+      ctx.strokeStyle = `rgba(${accentRgb}, ${isLight ? 0.12 : 0.085})`;
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.arc(0, 0, baseR * 0.72, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Two delicate orthogonal meridian crosshairs
+      ctx.beginPath();
+      ctx.moveTo(-baseR * 1.15, 0);
+      ctx.lineTo(baseR * 1.15, 0);
+      ctx.moveTo(0, -baseR * 1.15);
+      ctx.lineTo(0, baseR * 1.15);
+      ctx.strokeStyle = `rgba(${accentRgb}, ${isLight ? 0.06 : 0.04})`;
+      ctx.stroke();
+      ctx.restore();
+
+      // Innermost hairline 8-point Rub el Hizb geometric whisper
+      ctx.save();
+      ctx.rotate(t * 0.008);
+      ctx.strokeStyle = `rgba(${accentRgb}, ${isLight ? 0.11 : 0.075})`;
+      ctx.lineWidth = 0.7;
+      const sq = baseR * 0.32;
+      ctx.strokeRect(-sq, -sq, sq * 2, sq * 2);
+      ctx.rotate(Math.PI / 4);
+      ctx.strokeRect(-sq, -sq, sq * 2, sq * 2);
+      ctx.restore();
+
+      ctx.restore();
+
+      // Subtle floating starlight dust particles (only dark themes)
+      if (!isLight) {
+        for (const s of stars) {
+          const twinkle = reduced ? 0.45 : 0.22 + 0.35 * (0.5 + 0.5 * Math.sin(t * 0.85 + s.phase));
+          const sx = (s.x * width + (smoothX - 0.5) * -24 * s.depth + width) % width;
+          const sy = (s.y * height - scrollY * 0.06 * s.depth + height * 4) % height;
+          ctx.fillStyle = `rgba(${accentRgb}, ${twinkle * 0.48})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      if (!reduced) {
+        rafId = requestAnimationFrame(draw);
+      }
+    };
+
+    rafId = requestAnimationFrame(draw);
+
     return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener('mousemove', onMove);
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('scroll', onScroll);
     };
   }, []);
 
-  const isDay = salahState.skyPhase === 'duha' || salahState.skyPhase === 'day';
-  const starOpacity = isDay ? 0.08 : 0.42;
-
   return (
-    <div
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-      aria-hidden="true"
-    >
-      {/* Dynamic pointer-reactive warm atmospheric horizon bloom */}
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      <canvas ref={canvasRef} className="block h-full w-full" />
+      <div className="manuscript-grain" />
+      {/* Subtle architectural vignette framing */}
       <div
-        className="absolute inset-0 transition-[background] duration-700"
+        className="fixed inset-0"
         style={{
-          background: `radial-gradient(640px circle at ${pointer.x}% ${pointer.y}%, rgb(var(--accent-rgb) / 0.08), transparent 62%), radial-gradient(ellipse 95% 58% at 50% -12%, rgb(var(--sky-glow-rgb) / var(--sky-glow-alpha)), transparent 68%), radial-gradient(ellipse 70% 45% at 88% 102%, rgb(var(--accent-rgb) / 0.06), transparent 65%)`,
+          background:
+            'radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,0.22) 100%)',
         }}
       />
-
-      {/* Fine drifting celestial starfield coordinates */}
-      <svg
-        className="absolute inset-0 h-full w-full"
-        style={{ opacity: starOpacity, transition: 'opacity 1.2s ease' }}
-      >
-        {[
-          [8, 12, 1.3], [19, 26, 1], [31, 8, 1.5], [44, 19, 1], [57, 11, 1.2],
-          [69, 24, 1.4], [82, 9, 1.1], [93, 21, 1.3], [14, 48, 0.9], [77, 42, 1.1],
-          [62, 58, 0.9], [28, 66, 1], [86, 68, 1.2], [5, 78, 1], [49, 82, 0.9],
-        ].map(([x, y, r], i) => (
-          <circle
-            key={i}
-            cx={`${x}%`}
-            cy={`${y}%`}
-            r={r}
-            fill="rgb(var(--text-rgb))"
-            opacity={i % 3 === 0 ? 0.75 : 0.35}
-          />
-        ))}
-      </svg>
-
-      {/* Oversized engraved brass astrolabe rings rotating with scroll */}
-      <motion.div
-        style={{ rotate: slowRotate }}
-        className="absolute -right-[260px] -top-[240px] h-[680px] w-[680px] opacity-[0.14] md:-right-[200px] md:-top-[220px] md:h-[820px] md:w-[820px]"
-      >
-        <svg viewBox="0 0 800 800" className="h-full w-full">
-          <circle cx="400" cy="400" r="380" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="0.9" />
-          <circle cx="400" cy="400" r="335" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="0.6" strokeDasharray="4 10" />
-          <circle cx="400" cy="400" r="268" fill="none" stroke="rgb(var(--border-rgb))" strokeWidth="0.8" />
-          <circle cx="400" cy="400" r="185" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="0.7" />
-          <line x1="20" y1="400" x2="780" y2="400" stroke="rgb(var(--accent-rgb))" strokeWidth="0.5" />
-          <line x1="400" y1="20" x2="400" y2="780" stroke="rgb(var(--accent-rgb))" strokeWidth="0.5" />
-          {Array.from({ length: 36 }, (_, i) => {
-            const ang = (i * 10 * Math.PI) / 180;
-            const x1 = 400 + Math.cos(ang) * 366;
-            const y1 = 400 + Math.sin(ang) * 366;
-            const x2 = 400 + Math.cos(ang) * (i % 3 === 0 ? 388 : 378);
-            const y2 = 400 + Math.sin(ang) * (i % 3 === 0 ? 388 : 378);
-            return (
-              <line
-                key={i}
-                x1={x1}
-                y1={y1}
-                x2={x2}
-                y2={y2}
-                stroke="rgb(var(--accent-rgb))"
-                strokeWidth={i % 3 === 0 ? 1.4 : 0.7}
-              />
-            );
-          })}
-          {/* Rub el Hizb centered inside */}
-          <rect
-            x="290"
-            y="290"
-            width="220"
-            height="220"
-            fill="none"
-            stroke="rgb(var(--accent-rgb))"
-            strokeWidth="0.6"
-          />
-          <rect
-            x="290"
-            y="290"
-            width="220"
-            height="220"
-            transform="rotate(45 400 400)"
-            fill="none"
-            stroke="rgb(var(--accent-rgb))"
-            strokeWidth="0.6"
-          />
-        </svg>
-      </motion.div>
-
-      {/* Counter-rotating subtle bottom-left geometric arc */}
-      <motion.div
-        style={{ rotate: counterRotate }}
-        className="absolute -bottom-[280px] -left-[220px] hidden h-[540px] w-[540px] opacity-[0.09] lg:block"
-      >
-        <svg viewBox="0 0 600 600" className="h-full w-full">
-          <circle cx="300" cy="300" r="280" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="1" strokeDasharray="2 12" />
-          <circle cx="300" cy="300" r="210" fill="none" stroke="rgb(var(--border-rgb))" strokeWidth="0.8" />
-          <circle cx="300" cy="300" r="140" fill="none" stroke="rgb(var(--accent-rgb))" strokeWidth="0.7" />
-        </svg>
-      </motion.div>
-
-      {/* Ultra-fine film / manuscript grain */}
-      <div className="manuscript-grain" />
     </div>
   );
 }

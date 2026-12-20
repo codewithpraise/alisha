@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { Bell, Calendar, Download, Loader2, MapPin, ShieldCheck, Trash2, Upload } from 'lucide-react';
+import { Bell, Calendar, Check, Download, Loader2, MapPin, ShieldCheck, Smartphone, Trash2, Upload } from 'lucide-react';
 import { toast } from 'sonner';
 import { useApp } from '@/lib/app-context';
 import { useQuranAudio } from '@/lib/quran-audio-context';
@@ -49,7 +49,16 @@ const ACCENT_SWATCHES: { id: AccentPaletteId; label: string; color: string }[] =
 ];
 
 export default function SettingsPage() {
-  const { now, settings, updateSettings, refreshLocationFromGps, refreshAll } = useApp();
+  const {
+    now,
+    settings,
+    updateSettings,
+    refreshLocationFromGps,
+    refreshAll,
+    canInstallPwa,
+    isStandalone,
+    triggerPwaInstall,
+  } = useApp();
   const audio = useQuranAudio();
   const [locating, setLocating] = useState(false);
   const [showSchedule, setShowSchedule] = useState(false);
@@ -143,10 +152,89 @@ export default function SettingsPage() {
       className="space-y-6"
     >
       <EditorialHeader
-        eyebrow="Preferences, prayer calculation, notifications & offline storage"
+        eyebrow="Preferences, installation, alerts, prayer calculation & local backup"
         title="Settings"
         arabicWatermark="الإعدادات"
       />
+
+      {/* Install App on Phone Card */}
+      <section className="instrument-card brass-frame rounded-3xl p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-start gap-3.5 min-w-0">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-brass/45 bg-brass/15 text-brass">
+              <Smartphone className="h-5 w-5" />
+            </div>
+            <div className="min-w-0">
+              <h2 className="font-serif text-2xl text-ivory">Install Alisha on Your Phone</h2>
+              <p className="mt-0.5 text-xs leading-relaxed text-muted">
+                {isStandalone
+                  ? 'Alisha is already installed as an app on this device.'
+                  : canInstallPwa
+                  ? 'Add Alisha straight to your home screen for full-screen offline access, faster startup, and live notification center reminders.'
+                  : 'On Android Chrome/Edge: tap menu (⋮) → “Install app” / “Add to Home screen”. On iPhone Safari: tap Share → “Add to Home Screen”.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex shrink-0 flex-wrap gap-2">
+            {isStandalone ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-sacred/45 bg-sacred/14 px-3.5 py-2 text-xs font-semibold text-sacred">
+                <Check className="h-3.5 w-3.5" /> Installed
+              </span>
+            ) : canInstallPwa ? (
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={async () => {
+                  const res = await triggerPwaInstall();
+                  if (res === 'accepted') toast.success('Installing Alisha on your device');
+                  else if (res === 'unavailable') toast('Use browser menu → Add to Home screen');
+                }}
+              >
+                <Download className="h-4 w-4" /> Install App on Phone
+              </Button>
+            ) : (
+              <Button
+                variant="subtle"
+                size="sm"
+                onClick={() =>
+                  toast('Android Chrome: ⋮ → Install app · iPhone Safari: Share → Add to Home Screen')
+                }
+              >
+                How to Install
+              </Button>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Women's Fiqh / Period Mode Menu Toggle */}
+      <section className="instrument-card flex flex-wrap items-center justify-between gap-4 rounded-3xl p-5 sm:p-6">
+        <div className="min-w-0">
+          <h2 className="font-serif text-xl text-ivory">Women’s Purity & Period Section</h2>
+          <p className="mt-0.5 text-xs text-muted">
+            Shows the private Hayd/Nifas tracker, auto-skipping prayers (no Qaza owed), Ramadan fast linking, and period pain Duas in the menu.
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          <Link href="/purity" className="text-xs text-brass hover:underline">
+            Open →
+          </Link>
+          <button
+            onClick={() =>
+              updateSettings({ ...settings, showWomensFiqh: settings.showWomensFiqh === false })
+            }
+            className={cn(
+              'rounded-full border px-3 py-1 font-mono text-[10px] font-semibold',
+              settings.showWomensFiqh !== false
+                ? 'border-brass bg-brass text-brass-contrast'
+                : 'border-hairline bg-raised text-subtle'
+            )}
+          >
+            {settings.showWomensFiqh !== false ? 'SHOWN' : 'HIDDEN'}
+          </button>
+        </div>
+      </section>
 
       {/* Location & Calculation Method */}
       <section className="instrument-card rounded-3xl p-5 sm:p-6 space-y-5">
