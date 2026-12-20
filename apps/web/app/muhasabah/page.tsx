@@ -13,6 +13,7 @@ import {
   saveMuhasabah,
 } from '@/lib/storage';
 import { Button } from '@/components/ui/button';
+import { EditorialHeader } from '@/components/ui/EditorialHeader';
 import { cn } from '@/lib/utils';
 import type { AkhlaqLogEntry, MuhasabahEntry } from '@/lib/types';
 
@@ -82,14 +83,11 @@ export default function MuhasabahPage() {
       transition={{ duration: 0.35 }}
       className="space-y-6"
     >
-      <div>
-        <p className="text-xs uppercase tracking-[0.16em] text-muted">
-          Private to this device · Honest accountability without despair
-        </p>
-        <h1 className="mt-1 font-serif text-4xl leading-none text-ivory sm:text-5xl">
-          Muhasabah
-        </h1>
-      </div>
+      <EditorialHeader
+        eyebrow="Private to this device · Honest accountability without despair"
+        title="Muhasabah"
+        arabicWatermark="المحاسبة"
+      />
 
       {/* Mercy Anchor Verse (39:53) */}
       <section className="instrument-card brass-frame rounded-3xl p-5 sm:p-6">
@@ -127,7 +125,7 @@ export default function MuhasabahPage() {
       </div>
 
       {tab === 'tawbah' ? (
-        <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr]">
+        <div className="grid items-start gap-5 lg:grid-cols-[1.1fr_1fr]">
           <form onSubmit={submitRecovery} className="instrument-card rounded-3xl p-6 space-y-4">
             <h2 className="font-serif text-2xl text-ivory">Record a Reset</h2>
             <label className="block text-xs text-muted">
@@ -213,7 +211,7 @@ export default function MuhasabahPage() {
           </div>
         </div>
       ) : (
-        <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr]">
+        <div className="grid items-start gap-5 lg:grid-cols-[1.1fr_1fr]">
           <form onSubmit={submitAkhlaq} className="instrument-card rounded-3xl p-6 space-y-4">
             <h2 className="font-serif text-2xl text-ivory">Log Character Practice</h2>
             <label className="block text-xs text-muted">

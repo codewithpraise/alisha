@@ -9,9 +9,25 @@ interface SalahBridgeInterface {
   scheduleAlerts(payload: { alertsJson: string }): Promise<{ ok: boolean; count?: number }>;
   setLiveNotificationEnabled(payload: { enabled: boolean }): Promise<{ ok: boolean }>;
   consumePendingActions(): Promise<{ actionsJson: string }>;
+  requestNotificationPermissions(): Promise<{ granted: boolean; exactAlarms: boolean }>;
 }
 
 const SalahBridge = registerPlugin<SalahBridgeInterface>('SalahBridge');
+
+export async function requestNativeNotificationPermissions(): Promise<{
+  granted: boolean;
+  exactAlarms: boolean;
+}> {
+  if (!isNativeAndroid()) {
+    const perm = await requestWebNotificationPermission();
+    return { granted: perm === 'granted', exactAlarms: false };
+  }
+  try {
+    return await SalahBridge.requestNotificationPermissions();
+  } catch {
+    return { granted: false, exactAlarms: false };
+  }
+}
 
 export function isNativeAndroid(): boolean {
   try {

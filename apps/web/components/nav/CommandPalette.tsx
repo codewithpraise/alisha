@@ -5,11 +5,13 @@ import { Command } from 'cmdk';
 import { useRouter } from 'next/navigation';
 import {
   BookOpen,
+  CalendarDays,
   Compass,
   HandHeart,
   HeartHandshake,
   ListChecks,
   MapPin,
+  MoonStar,
   Scale,
   ScrollText,
   Search,
@@ -21,6 +23,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '@/lib/app-context';
 import { ADHKAR_LIBRARY, CURATED_DUAS, LIFE_SITUATIONS } from '@/lib/adhkar-knowledge';
+import { ASMA_AL_HUSNA } from '@/lib/names-99';
 import { fetchSurahMeta } from '@/lib/offline-data';
 import { PRESET_LOCATIONS } from '@/lib/salah-engine';
 import type { SurahMeta } from '@/lib/types';
@@ -85,6 +88,8 @@ export function CommandPalette() {
                 { label: 'Adhkar & Tasbih', href: '/dhikr', icon: HandHeart },
                 { label: 'Duas (Supplications)', href: '/duas', icon: ScrollText },
                 { label: 'Hadith & Tafsir Library', href: '/hadith', icon: Scale },
+                { label: '99 Names of Allah (Asma al-Husna)', href: '/names', icon: MoonStar },
+                { label: 'Hijri Calendar & Fasting', href: '/calendar', icon: CalendarDays },
                 { label: 'Daily Tasks', href: '/tasks', icon: ListChecks },
                 { label: 'Muhasabah & Akhlaq', href: '/muhasabah', icon: HeartHandshake },
                 { label: 'Sakinah (Breathing & Tadabbur)', href: '/sakinah', icon: Wind },
@@ -141,6 +146,27 @@ export function CommandPalette() {
                   <span className="shrink-0 font-mono text-[11px] text-brass">
                     {d.rootLetters}
                   </span>
+                </Command.Item>
+              ))}
+            </Command.Group>
+
+            <Command.Group
+              heading="99 Names of Allah"
+              className="px-2 pb-1 pt-3 text-[11px] font-medium uppercase tracking-wider text-subtle"
+            >
+              {ASMA_AL_HUSNA.map((n) => (
+                <Command.Item
+                  key={n.num}
+                  value={`name ${n.num} ${n.en} ${n.meaning} ${n.cat} ${n.callUpon}`}
+                  onSelect={() => go(`/names?q=${encodeURIComponent(n.en)}`)}
+                  className="flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-ivory data-[selected=true]:bg-raised"
+                >
+                  <div className="min-w-0 pr-3">
+                    <div className="truncate font-medium">
+                      {n.num}. {n.en} — {n.meaning}
+                    </div>
+                  </div>
+                  <span className="shrink-0 font-arabic text-base text-brass">{n.ar}</span>
                 </Command.Item>
               ))}
             </Command.Group>

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   AlertTriangle,
+  Archive,
   Ban,
   Bell,
   Check,
@@ -11,28 +12,40 @@ import {
   Loader2,
   MapPin,
   Navigation,
-  Trash2,
+  Plus,
+  RotateCcw,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useApp } from '@/lib/app-context';
 import { useQuranAudio } from '@/lib/quran-audio-context';
+import { getHijriParts } from '@/lib/hijri-calendar';
 import {
   getPrayerLabel,
   getQiblaCardinal,
   PRESET_LOCATIONS,
 } from '@/lib/salah-engine';
 import {
+  addQazaEntry,
+  bulkSetQazaUmriDays,
   completeQazaEntry,
-  removeQazaEntry,
+  loadQazaUmri,
+  logQazaUmriDone,
+  OBLIGATORY_KEYS,
+  reopenQazaEntry,
+  updateQazaUmriRemaining,
 } from '@/lib/storage';
 import { SolarArcCanvas } from '@/components/salah/SolarArcCanvas';
+import { DayTimelineRibbon } from '@/components/salah/DayTimelineRibbon';
+import { EditorialHeader } from '@/components/ui/EditorialHeader';
+import { CraftSurface } from '@/components/ui/CraftSurface';
 import { Button } from '@/components/ui/button';
 import { cn, formatClock, formatCountdown } from '@/lib/utils';
-import type { ObligatoryKey } from '@/lib/types';
+import type { ObligatoryKey, QazaUmriCounts } from '@/lib/types';
 
 export default function SalahPage() {
   const {
     mounted,
+    now,
     settings,
     todayLog,
     salahState,
@@ -46,6 +59,23 @@ export default function SalahPage() {
   const audio = useQuranAudio();
   const [locating, setLocating] = useState(false);
   const [deviceHeading, setDeviceHeading] = useState<number | null>(null);
+  const [qazaTab, setQazaTab] = useState<'pending' | 'archive'>('pending');
+  const [umri, setUmri] = useState<QazaUmriCounts>(() => loadQazaUmri());
+  const [showUmriSetup, setShowUmriSetup] = useState(false);
+  const [bulkYears, setBulkYears] = useState(0);
+  const [bulkMonths, setBulkMonths] = useState(0);
+  const [bulkDays, setBulkDays] = useState(0);
+  const [manualDate, setManualDate] = useState(dateKey);
+  const [manualPrayer, setManualPrayer] = useState<ObligatoryKey>('fajr');
+
+  useEffect(() => {
+    if (!mounted) return;
+    setManualDate(dateKey);
+    const sync = () => setUmri(loadQazaUmri());
+    sync();
+    window.addEventListener('alisha:salah-changed', sync);
+    return () => window.removeEventListener('alisha:salah-changed', sync);
+  }, [mounted, dateKey]);
 
   // Sync live companion MediaSession countdown if pinned in browser
   useEffect(() => {
@@ -120,6 +150,12 @@ export default function SalahPage() {
   ];
 
   const pendingQaza = qazaLedger.filter((i) => !i.completedAt);
+  const completedQaza = qazaLedger.filter((i) => Boolean(i.completedAt));
+  const hijriToday = mounted ? getHijriParts(now, settings.hijriOffsetDays || 0) : null;
+  const umriTotalRemaining = OBLIGATORY_KEYS.reduce((s, k) => s + (umri.remaining[k] || 0), 0);
+  const umriTotalDone = OBLIGATORY_KEYS.reduce((s, k) => s + (umri.completed[k] || 0), 0);
+  const dailyPace = Math.max(1, settings.qazaDailyTarget || 1);
+  const umriEtaDays = Math.ceil(umriTotalRemaining / dailyPace);
 
   const bannerTone =
     salahState.severity === 'forbidden'
@@ -137,53 +173,60 @@ export default function SalahPage() {
       transition={{ duration: 0.35 }}
       className="space-y-6"
     >
-      {/* Header + Location Controls */}
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-xs uppercase tracking-[0.16em] text-muted">
-            {mounted ? `${sch.methodLabel} · ${settings.madhab === 'hanafi' ? 'Hanafi' : 'Shafi’i'}` : 'Prayer windows'}
-          </p>
-          <h1 className="mt-1 font-serif text-4xl leading-none text-ivory sm:text-5xl">
-            Salah
-          </h1>
-        </div>
+      {/* Editorial Header + Location Controls */}
+      <EditorialHeader
+        eyebrow={
+          mounted
+            ? `${sch.methodLabel} · ${settings.madhab === 'hanafi' ? 'Hanafi' : 'Shafi’i'}${hijriToday ? ` · ${hijriToday.formatted}` : ''}`
+            : 'Hanafi prayer windows'
+        }
+        title="Salah"
+        arabicWatermark="الصلاة"
+        rightSlot={
+          <>
+            <Button variant="subtle" size="sm" onClick={handleGps} disabled={locating}>
+              {locating ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <MapPin className="h-3.5 w-3.5 text-brass" />}
+              {locating ? 'Locating…' : 'Update GPS'}
+            </Button>
+            <select
+              aria-label="Select city preset"
+              value={PRESET_LOCATIONS.find((l) => l.label === settings.location.label)?.label || ''}
+              onChange={(e) => {
+                const found = PRESET_LOCATIONS.find((l) => l.label === e.target.value);
+                if (found) {
+                  updateSettings({ ...settings, location: { ...found, updatedAt: new Date().toISOString() } });
+                  toast.success(`Switched to ${found.label}`);
+                }
+              }}
+              className="h-8 max-w-full rounded-full border border-hairline bg-raised px-3 text-xs text-ivory focus:border-brass focus:outline-none"
+            >
+              {!PRESET_LOCATIONS.some((l) => l.label === settings.location.label) && (
+                <option value="">{settings.location.label}</option>
+              )}
+              {PRESET_LOCATIONS.map((loc) => (
+                <option key={loc.label} value={loc.label}>
+                  {loc.label}
+                </option>
+              ))}
+            </select>
+            <Button
+              variant={audio.companion?.kind === 'salah' ? 'primary' : 'outline'}
+              size="sm"
+              onClick={pinLiveShade}
+            >
+              <Bell className="h-3.5 w-3.5" />
+              {audio.companion?.kind === 'salah' ? 'Shade Active' : 'Pin Shade'}
+            </Button>
+          </>
+        }
+      />
 
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="subtle" size="sm" onClick={handleGps} disabled={locating}>
-            {locating ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <MapPin className="h-3.5 w-3.5 text-brass" />}
-            {locating ? 'Locating…' : 'Update GPS'}
-          </Button>
-          <select
-            aria-label="Select city preset"
-            value={PRESET_LOCATIONS.find((l) => l.label === settings.location.label)?.label || ''}
-            onChange={(e) => {
-              const found = PRESET_LOCATIONS.find((l) => l.label === e.target.value);
-              if (found) {
-                updateSettings({ ...settings, location: { ...found, updatedAt: new Date().toISOString() } });
-                toast.success(`Switched to ${found.label}`);
-              }
-            }}
-            className="h-8 rounded-full border border-hairline bg-raised px-3 text-xs text-ivory focus:border-brass focus:outline-none"
-          >
-            {!PRESET_LOCATIONS.some((l) => l.label === settings.location.label) && (
-              <option value="">{settings.location.label}</option>
-            )}
-            {PRESET_LOCATIONS.map((loc) => (
-              <option key={loc.label} value={loc.label}>
-                {loc.label}
-              </option>
-            ))}
-          </select>
-          <Button
-            variant={audio.companion?.kind === 'salah' ? 'primary' : 'outline'}
-            size="sm"
-            onClick={pinLiveShade}
-          >
-            <Bell className="h-3.5 w-3.5" />
-            {audio.companion?.kind === 'salah' ? 'Shade Active' : 'Pin Shade Timer'}
-          </Button>
-        </div>
-      </div>
+      {/* Full-Day Live Timeline Ribbon */}
+      {mounted && (
+        <CraftSurface className="p-4 sm:p-5">
+          <DayTimelineRibbon salahState={salahState} now={now} timeZone={tz} hour12={settings.hour12} />
+        </CraftSurface>
+      )}
 
       {/* Live Status Banner + Solar Arc */}
       <section className={cn('instrument-card rounded-3xl border p-5 sm:p-7', bannerTone)}>
@@ -252,8 +295,8 @@ export default function SalahPage() {
         </div>
       </section>
 
-      {/* Main Grid: Prayer Checklist + Qibla & Forbidden Windows */}
-      <div className="grid gap-5 lg:grid-cols-[1.25fr_1fr]">
+      {/* Main Grid: Prayer Checklist + Qibla & Forbidden Windows (items-start stops stretching!) */}
+      <div className="grid items-start gap-5 lg:grid-cols-[1.25fr_1fr]">
         {/* Daily Prayer Times & Check-off */}
         <section className="instrument-card rounded-3xl p-5 sm:p-6">
           <div className="mb-4 flex items-center justify-between">
@@ -414,36 +457,212 @@ export default function SalahPage() {
         </div>
       </div>
 
-      {/* Qaza Ledger */}
-      <section className="instrument-card rounded-3xl p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      {/* Qaza-e-Umri (Lifetime Backlog Tracker — All 6 Prayers, Never Deleted) */}
+      <CraftSurface className="rounded-3xl p-5 sm:p-6 space-y-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="font-serif text-2xl text-ivory">Qaza Ledger</h2>
+            <h2 className="font-serif text-2xl text-ivory">Qaza-e-Umri (Lifetime Backlog)</h2>
             <p className="mt-0.5 text-xs text-muted">
-              Missed prayers roll here automatically when a window ends. Makeup button locks automatically during forbidden windows.
+              Tracks all 6 obligatory prayers (including Wajib Witr). Cleared prayers increment permanently — history is never erased.
             </p>
           </div>
-          <span className="rounded-full border border-hairline bg-raised px-3 py-1 font-mono text-xs text-ivory">
-            {pendingQaza.length} pending
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-full border border-brass/40 bg-brass/10 px-3 py-1 font-mono text-xs text-brass">
+              {umriTotalRemaining.toLocaleString()} left · {umriTotalDone.toLocaleString()} cleared
+            </span>
+            <Button variant="subtle" size="xs" onClick={() => setShowUmriSetup((v) => !v)}>
+              {showUmriSetup ? 'Hide Setup' : 'Bulk Setup'}
+            </Button>
+          </div>
         </div>
 
-        {pendingQaza.length === 0 ? (
-          <p className="mt-4 rounded-2xl border border-dashed border-hairline/70 px-4 py-6 text-center text-sm text-muted">
-            No pending Qaza prayers recorded.
-          </p>
-        ) : (
-          <div className="mt-4 grid gap-2 sm:grid-cols-2">
-            {pendingQaza.map((item) => (
-              <div
-                key={item.id}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-danger/35 bg-danger/10 px-4 py-3"
+        {showUmriSetup && (
+          <div className="rounded-2xl border border-hairline/70 bg-raised/45 p-4 space-y-3">
+            <div className="text-xs text-muted">
+              Estimate past missed days (applied equally to all 6 prayers). Or adjust individual prayers directly below.
+            </div>
+            <div className="flex flex-wrap items-end gap-3 text-xs text-muted">
+              <label>
+                Years
+                <input
+                  type="number"
+                  min={0}
+                  max={60}
+                  value={bulkYears}
+                  onChange={(e) => setBulkYears(Math.max(0, Number(e.target.value) || 0))}
+                  className="ml-2 h-9 w-16 rounded-xl border border-hairline bg-deep px-2 font-mono text-ivory"
+                />
+              </label>
+              <label>
+                Months
+                <input
+                  type="number"
+                  min={0}
+                  max={11}
+                  value={bulkMonths}
+                  onChange={(e) => setBulkMonths(Math.max(0, Number(e.target.value) || 0))}
+                  className="ml-2 h-9 w-16 rounded-xl border border-hairline bg-deep px-2 font-mono text-ivory"
+                />
+              </label>
+              <label>
+                Days
+                <input
+                  type="number"
+                  min={0}
+                  max={30}
+                  value={bulkDays}
+                  onChange={(e) => setBulkDays(Math.max(0, Number(e.target.value) || 0))}
+                  className="ml-2 h-9 w-16 rounded-xl border border-hairline bg-deep px-2 font-mono text-ivory"
+                />
+              </label>
+              <Button
+                variant="primary"
+                size="xs"
+                onClick={() => {
+                  const total = bulkYears * 365 + bulkMonths * 30 + bulkDays;
+                  setUmri(bulkSetQazaUmriDays(total));
+                  setShowUmriSetup(false);
+                  toast.success(`Set Qaza-e-Umri remaining to ${total.toLocaleString()} per prayer`);
+                }}
               >
-                <div>
-                  <div className="text-sm font-semibold text-ivory">{getPrayerLabel(item.prayer)}</div>
-                  <div className="font-mono text-[11px] text-muted">{item.date}</div>
+                Apply ({(bulkYears * 365 + bulkMonths * 30 + bulkDays).toLocaleString()} each)
+              </Button>
+            </div>
+          </div>
+        )}
+
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+          {OBLIGATORY_KEYS.map((k) => {
+            const rem = umri.remaining[k] || 0;
+            const done = umri.completed[k] || 0;
+            return (
+              <div key={k} className="rounded-2xl border border-hairline/65 bg-raised/35 p-3 space-y-2">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-semibold text-ivory">{k === 'witr' ? 'Witr' : getPrayerLabel(k)}</span>
+                  <span className="font-mono text-[10px] text-sacred">+{done}</span>
                 </div>
-                <div className="flex items-center gap-1.5">
+                <input
+                  type="number"
+                  min={0}
+                  aria-label={`${k} remaining Qaza-e-Umri`}
+                  value={rem}
+                  onChange={(e) => setUmri(updateQazaUmriRemaining(k, Number(e.target.value) || 0))}
+                  className="h-9 w-full rounded-xl border border-hairline/60 bg-deep px-2 text-center font-mono text-sm font-semibold text-ivory focus:border-brass focus:outline-none"
+                />
+                <Button
+                  variant={salahState.qazaAllowed && rem > 0 ? 'sacred' : 'subtle'}
+                  size="xs"
+                  className="w-full"
+                  disabled={!salahState.qazaAllowed || rem <= 0}
+                  onClick={() => {
+                    setUmri(logQazaUmriDone(k, 1));
+                    toast.success(`Logged 1 Qaza ${k === 'witr' ? 'Witr' : getPrayerLabel(k)}`);
+                  }}
+                >
+                  {!salahState.qazaAllowed ? 'Locked' : rem > 0 ? '-1 Prayed' : 'Clear'}
+                </Button>
+              </div>
+            );
+          })}
+        </div>
+
+        {umriTotalRemaining > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-hairline/45 pt-3 text-xs text-muted">
+            <span>
+              At your daily pace of <strong className="text-ivory">{dailyPace}</strong> makeup prayer{dailyPace === 1 ? '' : 's'}/day (adjustable in Settings):
+            </span>
+            <span className="font-mono text-brass">
+              Estimated completion in ~{umriEtaDays.toLocaleString()} day{umriEtaDays === 1 ? '' : 's'}
+            </span>
+          </div>
+        )}
+      </CraftSurface>
+
+      {/* Daily Qaza Ledger (Non-Deleting: Pending + Completed Archive) */}
+      <CraftSurface className="rounded-3xl p-5 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-serif text-2xl text-ivory">Qaza Ledger & Permanent Archive</h2>
+            <p className="mt-0.5 text-xs text-muted">
+              Missed prayers roll here automatically across missed days. Completed entries move to Archive — nothing is deleted.
+            </p>
+          </div>
+          <div className="flex gap-1.5">
+            <button
+              onClick={() => setQazaTab('pending')}
+              className={cn(
+                'rounded-full border px-3 py-1 font-mono text-xs',
+                qazaTab === 'pending'
+                  ? 'border-brass bg-brass text-brass-contrast font-semibold'
+                  : 'border-hairline text-muted hover:text-ivory'
+              )}
+            >
+              Pending ({pendingQaza.length})
+            </button>
+            <button
+              onClick={() => setQazaTab('archive')}
+              className={cn(
+                'inline-flex items-center gap-1 rounded-full border px-3 py-1 font-mono text-xs',
+                qazaTab === 'archive'
+                  ? 'border-sacred bg-sacred text-sacred-contrast font-semibold'
+                  : 'border-hairline text-muted hover:text-ivory'
+              )}
+            >
+              <Archive className="h-3 w-3" /> Archive ({completedQaza.length})
+            </button>
+          </div>
+        </div>
+
+        {/* Manual Past Missed Entry */}
+        <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-hairline/55 bg-raised/35 p-3 text-xs">
+          <span className="text-muted">Log missed prayer:</span>
+          <input
+            type="date"
+            value={manualDate}
+            onChange={(e) => setManualDate(e.target.value)}
+            className="h-8 rounded-lg border border-hairline bg-deep px-2 font-mono text-ivory"
+          />
+          <select
+            value={manualPrayer}
+            onChange={(e) => setManualPrayer(e.target.value as ObligatoryKey)}
+            className="h-8 rounded-lg border border-hairline bg-deep px-2 text-ivory"
+          >
+            {OBLIGATORY_KEYS.map((k) => (
+              <option key={k} value={k}>
+                {k === 'witr' ? 'Witr (Wajib)' : getPrayerLabel(k)}
+              </option>
+            ))}
+          </select>
+          <Button
+            variant="subtle"
+            size="xs"
+            onClick={() => {
+              if (!manualDate) return;
+              addQazaEntry(manualDate, manualPrayer, 'manual');
+              refreshAll();
+              toast.success(`Added ${getPrayerLabel(manualPrayer)} (${manualDate}) to Qaza ledger`);
+            }}
+          >
+            <Plus className="h-3.5 w-3.5" /> Add Entry
+          </Button>
+        </div>
+
+        {qazaTab === 'pending' ? (
+          pendingQaza.length === 0 ? (
+            <p className="rounded-2xl border border-dashed border-hairline/70 px-4 py-6 text-center text-sm text-muted">
+              No pending Qaza prayers in the daily ledger.
+            </p>
+          ) : (
+            <div className="grid gap-2 sm:grid-cols-2">
+              {pendingQaza.map((item) => (
+                <div
+                  key={item.id}
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-danger/35 bg-danger/10 px-4 py-3"
+                >
+                  <div>
+                    <div className="text-sm font-semibold text-ivory">{item.prayer === 'witr' ? 'Witr (Wajib)' : getPrayerLabel(item.prayer)}</div>
+                    <div className="font-mono text-[11px] text-muted">{item.date} · {item.reason}</div>
+                  </div>
                   <Button
                     variant={salahState.qazaAllowed ? 'sacred' : 'subtle'}
                     size="xs"
@@ -451,27 +670,48 @@ export default function SalahPage() {
                     onClick={() => {
                       completeQazaEntry(item.id);
                       refreshAll();
-                      toast.success(`Completed Qaza for ${getPrayerLabel(item.prayer)} (${item.date})`);
+                      toast.success(`Archived cleared Qaza: ${getPrayerLabel(item.prayer)} (${item.date})`);
                     }}
                   >
                     {salahState.qazaAllowed ? 'Prayed Qaza' : 'Locked now'}
                   </Button>
-                  <button
-                    onClick={() => {
-                      removeQazaEntry(item.id);
-                      refreshAll();
-                    }}
-                    className="flex h-7 w-7 items-center justify-center rounded-full text-muted hover:text-danger"
-                    aria-label="Remove entry"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
                 </div>
+              ))}
+            </div>
+          )
+        ) : completedQaza.length === 0 ? (
+          <p className="rounded-2xl border border-dashed border-hairline/70 px-4 py-6 text-center text-sm text-muted">
+            Cleared Qaza prayers will be permanently recorded here.
+          </p>
+        ) : (
+          <div className="grid gap-2 sm:grid-cols-2">
+            {completedQaza.map((item) => (
+              <div
+                key={item.id}
+                className="flex items-center justify-between gap-3 rounded-2xl border border-sacred/35 bg-sacred/10 px-4 py-3"
+              >
+                <div>
+                  <div className="text-sm font-semibold text-ivory">{item.prayer === 'witr' ? 'Witr (Wajib)' : getPrayerLabel(item.prayer)}</div>
+                  <div className="font-mono text-[11px] text-muted">
+                    Missed {item.date} · Cleared {item.completedAt?.slice(0, 10)}
+                  </div>
+                </div>
+                <Button
+                  variant="ghost"
+                  size="xs"
+                  onClick={() => {
+                    reopenQazaEntry(item.id);
+                    refreshAll();
+                    toast('Moved back to Pending');
+                  }}
+                >
+                  <RotateCcw className="h-3.5 w-3.5" /> Reopen
+                </Button>
               </div>
             ))}
           </div>
         )}
-      </section>
+      </CraftSurface>
     </motion.div>
   );
 }

@@ -9,8 +9,10 @@ public class SalahPrefs {
     public static final String PREF_NAME = "alisha_sanctuary_native";
     public static final String KEY_STATE = "state_json";
     public static final String KEY_ALERTS = "alerts_json";
+    public static final String KEY_ALARM_IDS = "scheduled_alarm_ids_json";
     public static final String KEY_LIVE_ENABLED = "live_notification_enabled";
     public static final String KEY_PENDING_ACTIONS = "pending_actions_json";
+    public static final String KEY_PENDING_ROUTE = "pending_route";
 
     public static SharedPreferences prefs(Context ctx) {
         return ctx.getApplicationContext().getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
@@ -32,6 +34,29 @@ public class SalahPrefs {
 
     public static void saveAlerts(Context ctx, String alertsJson) {
         prefs(ctx).edit().putString(KEY_ALERTS, alertsJson).apply();
+    }
+
+    public static void saveScheduledIds(Context ctx, JSONArray ids) {
+        prefs(ctx).edit().putString(KEY_ALARM_IDS, ids.toString()).apply();
+    }
+
+    public static JSONArray loadScheduledIds(Context ctx) {
+        try {
+            return new JSONArray(prefs(ctx).getString(KEY_ALARM_IDS, "[]"));
+        } catch (Exception e) {
+            return new JSONArray();
+        }
+    }
+
+    public static void savePendingRoute(Context ctx, String route) {
+        prefs(ctx).edit().putString(KEY_PENDING_ROUTE, route == null ? "" : route).apply();
+    }
+
+    public static String consumePendingRoute(Context ctx) {
+        SharedPreferences p = prefs(ctx);
+        String route = p.getString(KEY_PENDING_ROUTE, "");
+        if (!route.isEmpty()) p.edit().putString(KEY_PENDING_ROUTE, "").apply();
+        return route;
     }
 
     public static JSONArray loadAlerts(Context ctx) {

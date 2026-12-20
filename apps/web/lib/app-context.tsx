@@ -5,8 +5,11 @@ import {
   acquireGpsLocation,
   drainPendingNativeActions,
   hapticTap,
+  isNativeAndroid,
+  playAcousticCue,
   scheduleNativeAlerts,
   setNativeLiveNotification,
+  showWebNotification,
   syncNativeWidgets,
 } from './native-bridge';
 import {
@@ -65,7 +68,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setVersion((v) => v + 1);
   }, []);
 
-  // Initial mount hydration + event listeners
+  // Restore from IndexedDB mirror if localStorage was ever cleared by an update
   useEffect(() => {
     const loaded = loadSettings();
     setSettings(loaded);
@@ -73,6 +76,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setNow(currentNow);
     runMidnightQazaRollover(currentNow, loaded.location.timeZone);
     setMounted(true);
+
+    import('./storage').then((m) => m.hydrateFromMirrorIfNeeded()).catch(() => {});
 
     // Register service worker cleanly
     if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
@@ -177,7 +182,20 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       html.setAttribute('data-sky', salahState.skyPhase);
     }
     html.setAttribute('data-ui-scale', settings.uiScale);
-  }, [mounted, salahState.skyPhase, settings.theme, settings.uiScale]);
+    html.setAttribute('data-arabic-font', settings.audio.arabicFont || 'scheherazade');
+    html.setAttribute('data-accent', settings.visual?.accent || 'brass');
+    html.setAttribute('data-motion', settings.visual?.motion || 'full');
+    html.setAttribute('data-touch-glow', (settings.visual?.touchGlow ?? true) ? 'on' : 'off');
+  }, [
+    mounted,
+    salahState.skyPhase,
+    settings.theme,
+    settings.uiScale,
+    settings.audio.arabicFont,
+    settings.visual?.accent,
+    settings.visual?.motion,
+    settings.visual?.touchGlow,
+  ]);
 
   // Update home screen PWA badge when supported
   useEffect(() => {
@@ -256,6 +274,53 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     scheduleNativeAlerts(buildUpcomingAlerts(new Date(), settings));
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [syncSignature, mounted]);
+
+  // Foreground web/PWA reminder dispatcher (fires due Salah & Adhkar alerts while tab is active)
+  useEffect(() => {
+    if (!mounted || isNativeAndroid()) return;
+    if (typeof window === 'undefined' || !('Notification' in window)) return;
+
+    const checkDue = () => {
+      if (Notification.permission !== 'granted') return;
+      const nowMs = Date.now();
+      const windowLookbackMs = 90_000;
+      const upcoming = buildUpcomingAlerts(new Date(nowMs - windowLookbackMs), settings);
+      let fired: string[] = [];
+      try {
+        fired = JSON.parse(window.localStorage.getItem('alisha_fired_alerts_v1') || '[]');
+      } catch {
+        fired = [];
+      }
+      const firedSet = new Set(fired);
+      let changed = false;
+
+      for (const item of upcoming) {
+        const key = `${item.title}@${Math.floor(item.at / 60_000)}`;
+        if (item.at <= nowMs && item.at >= nowMs - windowLookbackMs && !firedSet.has(key)) {
+          firedSet.add(key);
+          changed = true;
+          showWebNotification(item.title, item.body, item.url || '/salah');
+          if (item.sound === 'takbir') playAcousticCue('takbir');
+          else if (item.sound === 'chime') playAcousticCue('chime');
+        }
+      }
+
+      if (changed) {
+        try {
+          window.localStorage.setItem(
+            'alisha_fired_alerts_v1',
+            JSON.stringify(Array.from(firedSet).slice(-120))
+          );
+        } catch {
+          // ignore
+        }
+      }
+    };
+
+    checkDue();
+    const id = window.setInterval(checkDue, 15_000);
+    return () => window.clearInterval(id);
+  }, [mounted, settings]);
 
   const updateSettings = useCallback((next: AppSettings) => {
     setSettings(next);

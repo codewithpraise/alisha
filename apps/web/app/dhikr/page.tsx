@@ -21,6 +21,7 @@ import {
   setDhikrCount,
 } from '@/lib/storage';
 import { TasbihInstrument } from '@/components/dhikr/TasbihInstrument';
+import { EditorialHeader } from '@/components/ui/EditorialHeader';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -84,6 +85,11 @@ function DhikrContent() {
     setCounts({ ...next });
   };
 
+  const handleDecrement = () => {
+    const next = incrementDhikr(dateKey, activeDhikr.id, -1);
+    setCounts({ ...next });
+  };
+
   const handleReset = () => {
     const next = setDhikrCount(dateKey, activeDhikr.id, 0);
     setCounts({ ...next });
@@ -102,22 +108,18 @@ function DhikrContent() {
       transition={{ duration: 0.35 }}
       className="space-y-6"
     >
-      {/* Header */}
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="text-xs uppercase tracking-[0.16em] text-muted">
-            Remembrance, Arabic roots & verified perspectives
-          </p>
-          <h1 className="mt-1 font-serif text-4xl leading-none text-ivory sm:text-5xl">
-            Adhkar
-          </h1>
-        </div>
-        <Link href="/duas">
-          <Button variant="subtle" size="sm">
-            Open Duas Library →
-          </Button>
-        </Link>
-      </div>
+      <EditorialHeader
+        eyebrow="Remembrance, Arabic roots & verified perspectives"
+        title="Adhkar"
+        arabicWatermark="الأذكار"
+        rightSlot={
+          <Link href="/duas">
+            <Button variant="subtle" size="sm">
+              Open Duas →
+            </Button>
+          </Link>
+        }
+      />
 
       {/* Life-Situation Prescription Finder */}
       <section className="space-y-2.5">
@@ -134,7 +136,7 @@ function DhikrContent() {
             </button>
           )}
         </div>
-        <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-2">
           {LIFE_SITUATIONS.map((sit) => {
             const active = selectedSituation === sit.id;
             return (
@@ -150,14 +152,14 @@ function DhikrContent() {
                   }
                 }}
                 className={cn(
-                  'shrink-0 rounded-2xl border px-3.5 py-2 text-left transition-colors',
+                  'min-w-0 rounded-2xl border px-3 py-2.5 text-left transition-all hover:border-brass/50',
                   active
                     ? 'border-brass bg-brass text-brass-contrast'
-                    : 'border-hairline/70 bg-surface text-ivory hover:border-brass/45'
+                    : 'border-hairline/70 bg-surface/85 text-ivory'
                 )}
               >
-                <div className="text-xs font-semibold">{sit.label}</div>
-                <div className={cn('text-[11px]', active ? 'text-brass-contrast/80' : 'text-muted')}>
+                <div className="truncate text-xs font-semibold">{sit.label}</div>
+                <div className={cn('text-[10.5px]', active ? 'text-brass-contrast/80' : 'text-muted')}>
                   {sit.dhikrIds.length} adhkar
                 </div>
               </button>
@@ -197,10 +199,10 @@ function DhikrContent() {
         </div>
       )}
 
-      {/* Main Studio Grid: Tasbih + Multi-Perspective Wisdom */}
-      <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr]">
-        {/* Left: Active Dhikr & Brass Tasbih Instrument */}
-        <section className="instrument-card brass-frame flex flex-col justify-between rounded-3xl p-5 sm:p-7">
+      {/* Main Studio Grid — items-start prevents sibling cards stretching unevenly */}
+      <div className="grid items-start gap-5 lg:grid-cols-[1.08fr_1fr]">
+        {/* Left: Active Dhikr & Brass Tasbih Instrument (sticky on desktop!) */}
+        <section className="instrument-card brass-frame flex flex-col justify-between rounded-3xl p-5 sm:p-7 lg:sticky lg:top-8">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="rounded-full border border-sacred/40 bg-sacred/12 px-3 py-1 text-[11px] font-medium text-sacred">
@@ -223,7 +225,7 @@ function DhikrContent() {
               )}
             </div>
 
-            <p className="font-arabic-script selectable mt-6 text-center text-3xl text-ivory sm:text-4xl">
+            <p className="font-arabic-script selectable mt-6 break-words text-center text-2xl text-ivory sm:text-4xl">
               {activeDhikr.arabic}
             </p>
             <p className="mt-3 text-center text-sm font-medium text-brass">
@@ -241,6 +243,7 @@ function DhikrContent() {
               soundEnabled={soundEnabled}
               onToggleSound={() => setSoundEnabled((s) => !s)}
               onTap={handleTap}
+              onDecrement={handleDecrement}
               onReset={handleReset}
             />
 

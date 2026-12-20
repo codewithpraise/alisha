@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import { useApp } from '@/lib/app-context';
 import { addSakinahSession } from '@/lib/storage';
 import { Button } from '@/components/ui/button';
+import { EditorialHeader } from '@/components/ui/EditorialHeader';
 import { cn } from '@/lib/utils';
 
 const PATTERNS = [
@@ -100,14 +101,11 @@ export default function SakinahPage() {
       transition={{ duration: 0.35 }}
       className="space-y-6"
     >
-      <div>
-        <p className="text-xs uppercase tracking-[0.16em] text-muted">
-          Slow breathing & contemplative reflection
-        </p>
-        <h1 className="mt-1 font-serif text-4xl leading-none text-ivory sm:text-5xl">
-          Sakinah
-        </h1>
-      </div>
+      <EditorialHeader
+        eyebrow="Slow breathing & contemplative reflection"
+        title="Sakinah"
+        arabicWatermark="السكينة"
+      />
 
       <div className="flex gap-2">
         <button
@@ -161,18 +159,24 @@ export default function SakinahPage() {
 
           <p className="mt-3 max-w-md text-xs text-muted">{pattern.note}</p>
 
-          <div className="relative my-10 flex h-60 w-60 items-center justify-center">
+          <div className="relative my-10 flex h-64 w-64 items-center justify-center">
+            {/* Geometric Rub el Hizb Sacred Breath Lotus */}
             <motion.div
-              animate={{ scale: orbScale }}
-              transition={{ duration: phase === 'Inhale' ? pattern.inhale : phase === 'Exhale' ? pattern.exhale : 0.6, ease: 'easeInOut' }}
-              className="absolute h-48 w-48 rounded-full border border-brass/50 bg-brass/10"
+              animate={{ scale: orbScale, rotate: running ? 90 : 0 }}
+              transition={{ duration: phase === 'Inhale' ? pattern.inhale : phase === 'Exhale' ? pattern.exhale : 0.7, ease: 'easeInOut' }}
+              className="absolute h-44 w-44 rounded-3xl border border-brass/45 bg-brass/10"
             />
             <motion.div
-              animate={{ scale: orbScale * 0.85 }}
-              transition={{ duration: phase === 'Inhale' ? pattern.inhale : phase === 'Exhale' ? pattern.exhale : 0.6, ease: 'easeInOut' }}
-              className="relative flex h-40 w-40 flex-col items-center justify-center rounded-full border border-brass/65 bg-surface shadow-instrument"
+              animate={{ scale: orbScale, rotate: running ? -45 : 45 }}
+              transition={{ duration: phase === 'Inhale' ? pattern.inhale : phase === 'Exhale' ? pattern.exhale : 0.7, ease: 'easeInOut' }}
+              className="absolute h-44 w-44 rounded-3xl border border-brass/35 bg-sky-radial"
+            />
+            <motion.div
+              animate={{ scale: orbScale * 0.92 }}
+              transition={{ duration: phase === 'Inhale' ? pattern.inhale : phase === 'Exhale' ? pattern.exhale : 0.7, ease: 'easeInOut' }}
+              className="relative flex h-36 w-36 flex-col items-center justify-center rounded-full border border-brass/70 bg-surface/95 shadow-instrument"
             >
-              <span className="text-xs uppercase tracking-[0.16em] text-brass">
+              <span className="text-[11px] uppercase tracking-[0.18em] text-brass">
                 {running ? phase : 'Ready'}
               </span>
               <span className="mt-1 font-mono text-5xl font-semibold tabular-nums text-ivory">

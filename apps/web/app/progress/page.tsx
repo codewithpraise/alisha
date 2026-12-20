@@ -14,14 +14,19 @@ import { useApp } from '@/lib/app-context';
 import {
   loadDhikrHistory,
   loadDuaBookmarks,
+  loadFastLogs,
   loadFocusMinutes,
   loadHadithBookmarks,
   loadMuhasabah,
+  loadNamesCounts,
   loadPrayerLogs,
+  loadQazaUmri,
   loadQuranBookmarks,
   loadSakinahSessions,
   loadTasks,
+  OBLIGATORY_KEYS,
 } from '@/lib/storage';
+import { EditorialHeader } from '@/components/ui/EditorialHeader';
 import { getDateKey } from '@/lib/utils';
 
 export default function ProgressPage() {
@@ -82,6 +87,11 @@ export default function ProgressPage() {
 
     const qazaPending = qazaLedger.filter((q) => !q.completedAt).length;
     const qazaCompleted = qazaLedger.filter((q) => Boolean(q.completedAt)).length;
+    const umri = loadQazaUmri();
+    const umriRemaining = OBLIGATORY_KEYS.reduce((s, k) => s + (umri.remaining[k] || 0), 0);
+    const umriCompleted = OBLIGATORY_KEYS.reduce((s, k) => s + (umri.completed[k] || 0), 0);
+    const fastsKept = Object.values(loadFastLogs()).filter(Boolean).length;
+    const namesTotal = Object.values(loadNamesCounts()).reduce((a, b) => a + b, 0);
     const completedTasks = tasks.filter((t) => t.completed).length;
 
     return {
@@ -91,6 +101,10 @@ export default function ProgressPage() {
       totalFocus,
       qazaPending,
       qazaCompleted,
+      umriRemaining,
+      umriCompleted,
+      fastsKept,
+      namesTotal,
       completedTasks,
       totalTasks: tasks.length,
       muhasabahCount: muhasabah.length,
@@ -112,31 +126,28 @@ export default function ProgressPage() {
       transition={{ duration: 0.35 }}
       className="space-y-6"
     >
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="text-xs uppercase tracking-[0.16em] text-muted">
-            100% real activity logged on this device
-          </p>
-          <h1 className="mt-1 font-serif text-4xl leading-none text-ivory sm:text-5xl">
-            Progress
-          </h1>
-        </div>
-        <div className="flex gap-1.5">
-          {([7, 28] as const).map((r) => (
-            <button
-              key={r}
-              onClick={() => setRange(r)}
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium ${
-                range === r
-                  ? 'border-brass bg-brass text-brass-contrast font-semibold'
-                  : 'border-hairline bg-surface text-muted hover:text-ivory'
-              }`}
-            >
-              Last {r} days
-            </button>
-          ))}
-        </div>
-      </div>
+      <EditorialHeader
+        eyebrow="100% real activity logged on this device"
+        title="Progress"
+        arabicWatermark="الاستقامة"
+        rightSlot={
+          <div className="flex gap-1.5">
+            {([7, 28] as const).map((r) => (
+              <button
+                key={r}
+                onClick={() => setRange(r)}
+                className={`rounded-full border px-3.5 py-1.5 text-xs font-medium ${
+                  range === r
+                    ? 'border-brass bg-brass text-brass-contrast font-semibold'
+                    : 'border-hairline bg-surface text-muted hover:text-ivory'
+                }`}
+              >
+                Last {r} days
+              </button>
+            ))}
+          </div>
+        }
+      />
 
       {/* Real Metric Cards */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -162,7 +173,7 @@ export default function ProgressPage() {
           <h2 className="font-serif text-2xl text-ivory">Salah Consistency ({range} Days)</h2>
           <span className="text-xs text-muted">0 → 6 prayers (incl. Witr)</span>
         </div>
-        <div className="grid grid-cols-7 gap-2">
+        <div className="grid grid-cols-7 gap-1 sm:gap-2">
           {stats.days.map((d) => {
             const intensity =
               d.prayers === 0
@@ -212,14 +223,29 @@ export default function ProgressPage() {
       </section>
 
       {/* Reflection & Saved Knowledge Summary */}
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
         <div className="instrument-card rounded-2xl p-5">
-          <div className="text-xs text-muted">Muhasabah Entries</div>
-          <div className="mt-1.5 font-mono text-2xl font-semibold text-ivory">{stats.muhasabahCount}</div>
+          <div className="text-xs text-muted">Qaza-e-Umri</div>
+          <div className="mt-1.5 font-mono text-2xl font-semibold text-ivory">
+            {stats.umriCompleted.toLocaleString()}
+          </div>
+          <div className="mt-0.5 text-[11px] text-subtle">
+            cleared · {stats.umriRemaining.toLocaleString()} left
+          </div>
         </div>
         <div className="instrument-card rounded-2xl p-5">
-          <div className="text-xs text-muted">Sakinah Sessions</div>
-          <div className="mt-1.5 font-mono text-2xl font-semibold text-ivory">{stats.sakinahCount}</div>
+          <div className="text-xs text-muted">Fasts Kept</div>
+          <div className="mt-1.5 font-mono text-2xl font-semibold text-ivory">{stats.fastsKept}</div>
+        </div>
+        <div className="instrument-card rounded-2xl p-5">
+          <div className="text-xs text-muted">99 Names Invoked</div>
+          <div className="mt-1.5 font-mono text-2xl font-semibold text-ivory">{stats.namesTotal.toLocaleString()}</div>
+        </div>
+        <div className="instrument-card rounded-2xl p-5">
+          <div className="text-xs text-muted">Muhasabah / Sakinah</div>
+          <div className="mt-1.5 font-mono text-2xl font-semibold text-ivory">
+            {stats.muhasabahCount} / {stats.sakinahCount}
+          </div>
         </div>
         <div className="instrument-card rounded-2xl p-5">
           <div className="text-xs text-muted">Saved Bookmarks</div>

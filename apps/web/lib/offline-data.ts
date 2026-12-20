@@ -2,6 +2,7 @@ import type { AyahItem, SurahMeta } from './types';
 
 let metaCache: SurahMeta[] | null = null;
 const surahCache = new Map<number, AyahItem[]>();
+const tajweedCache = new Map<number, Record<string, string>>();
 const tafsirCache = new Map<string, Record<string, string>>();
 const hadithCache = new Map<string, HadithCollectionData>();
 
@@ -58,17 +59,124 @@ export async function fetchSurahVerses(surah: number): Promise<AyahItem[]> {
   return data;
 }
 
+export async function fetchTajweedSurah(surah: number): Promise<Record<string, string>> {
+  if (tajweedCache.has(surah)) return tajweedCache.get(surah)!;
+  try {
+    const res = await fetch(`/data/quran/tajweed/${surah}.json`);
+    if (!res.ok) return {};
+    const data = (await res.json()) as Record<string, string>;
+    tajweedCache.set(surah, data);
+    return data;
+  } catch {
+    return {};
+  }
+}
+
+export type TafsirEdition = 'mukhtasar' | 'maarif' | 'ibnkathir' | 'jalalayn' | 'asbab';
+
+type PackedTafsirV2 = { _v: 2; p: string[]; m: Record<string, number> };
+
+function unpackTafsir(raw: Record<string, string> | PackedTafsirV2): Record<string, string> {
+  if (raw && (raw as PackedTafsirV2)._v === 2 && Array.isArray((raw as PackedTafsirV2).p)) {
+    const packed = raw as PackedTafsirV2;
+    const out: Record<string, string> = {};
+    for (const [k, idx] of Object.entries(packed.m || {})) {
+      if (typeof packed.p[idx] === 'string') out[k] = packed.p[idx];
+    }
+    return out;
+  }
+  return raw as Record<string, string>;
+}
+
 export async function fetchTafsir(
-  edition: 'mukhtasar' | 'maarif',
+  edition: TafsirEdition,
   surah: number
 ): Promise<Record<string, string>> {
   const key = `${edition}:${surah}`;
   if (tafsirCache.has(key)) return tafsirCache.get(key)!;
-  const res = await fetch(`/data/tafsir/${edition}/${surah}.json`);
-  if (!res.ok) return {};
-  const data = (await res.json()) as Record<string, string>;
-  tafsirCache.set(key, data);
-  return data;
+  try {
+    const res = await fetch(`/data/tafsir/${edition}/${surah}.json`);
+    if (!res.ok) return {};
+    const raw = (await res.json()) as Record<string, string> | PackedTafsirV2;
+    const data = unpackTafsir(raw);
+    tafsirCache.set(key, data);
+    return data;
+  } catch {
+    return {};
+  }
+}
+
+export async function fetchHadeethEncOnline(
+  catId: string,
+  page = 1,
+  perPage = 20
+): Promise<{ items: ExplainedHadith[]; hasMore: boolean }> {
+  const listRes = await fetch(
+    `https://hadeethenc.com/api/v1/hadeeths/list/?language=en&category_id=${encodeURIComponent(catId)}&page=${page}&per_page=${perPage}`
+  );
+  if (!listRes.ok) throw new Error('Online Hadith library unreachable');
+  const listJson = (await listRes.json()) as {
+    data?: { id: string; title: string }[];
+    meta?: { last_page?: string | number; current_page?: string | number };
+  };
+  const stubs = listJson.data || [];
+  const items: ExplainedHadith[] = [];
+  for (const stub of stubs) {
+    try {
+      const detRes = await fetch(
+        `https://hadeethenc.com/api/v1/hadeeths/one/?language=en&id=${encodeURIComponent(stub.id)}`
+      );
+      if (!detRes.ok) continue;
+      const d = (await detRes.json()) as {
+        id: string;
+        title?: string;
+        hadeeth_ar?: string;
+        hadeeth?: string;
+        attribution?: string;
+        grade?: string;
+        explanation?: string;
+        hints?: string[];
+        words_meanings?: { word: string; meaning: string }[];
+      };
+      items.push({
+        id: String(d.id || stub.id),
+        catId,
+        catTitle: '',
+        title: d.title || stub.title,
+        ar: d.hadeeth_ar || '',
+        en: d.hadeeth || '',
+        attribution: d.attribution || '',
+        grade: d.grade || 'Authentic',
+        explanation: d.explanation || '',
+        hints: Array.isArray(d.hints) ? d.hints : [],
+        words: Array.isArray(d.words_meanings) ? d.words_meanings : [],
+      });
+    } catch {
+      // skip single unreachable record
+    }
+  }
+  const curPage = Number(listJson.meta?.current_page || page);
+  const lastPage = Number(listJson.meta?.last_page || page);
+  return { items, hasMore: curPage < lastPage };
+}
+
+/**
+ * Detects when a classical tafsir (e.g. Ma'ariful Qur'an or Ibn Kathir) stores
+ * the same passage commentary across consecutive ayahs, so we can transparently
+ * label "Passage commentary covering verses X–Y" rather than repeating blindly.
+ */
+export function getPassageRangeForAyah(
+  map: Record<string, string>,
+  ayahNum: number,
+  totalVerses: number
+): { start: number; end: number; text: string } | null {
+  const text = map[String(ayahNum)];
+  if (!text) return null;
+  let start = ayahNum;
+  let end = ayahNum;
+  while (start > 1 && map[String(start - 1)] === text) start--;
+  while (end < totalVerses && map[String(end + 1)] === text) end++;
+  return { start, end, text };
 }
 
 export async function fetchTransliteration(surah: number): Promise<Record<string, string>> {

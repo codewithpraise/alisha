@@ -8,6 +8,8 @@ import { toast } from 'sonner';
 import { CURATED_DUAS, DUA_CATEGORIES } from '@/lib/adhkar-knowledge';
 import { useQuranAudio } from '@/lib/quran-audio-context';
 import { loadDuaBookmarks, toggleDuaBookmark } from '@/lib/storage';
+import { EditorialHeader } from '@/components/ui/EditorialHeader';
+import { CraftSurface } from '@/components/ui/CraftSurface';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -60,45 +62,33 @@ function DuasContent() {
       transition={{ duration: 0.35 }}
       className="space-y-5"
     >
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="text-xs uppercase tracking-[0.16em] text-muted">
-            Offline · {CURATED_DUAS.length} Prophetic & Qur’anic supplications
-          </p>
-          <h1 className="mt-1 font-serif text-4xl leading-none text-ivory sm:text-5xl">
-            Duas
-          </h1>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-1.5">
-          {(['md', 'lg', 'xl'] as const).map((sz) => (
-            <button
-              key={sz}
-              onClick={() => setArabicSize(sz)}
-              className={cn(
-                'rounded-full border px-2.5 py-1 text-xs',
-                arabicSize === sz ? 'border-brass bg-brass text-brass-contrast font-semibold' : 'border-hairline text-muted'
-              )}
-            >
-              {sz === 'md' ? 'A' : sz === 'lg' ? 'A+' : 'A++'}
-            </button>
-          ))}
-          <Button
-            variant={showTranslit ? 'subtle' : 'ghost'}
-            size="xs"
-            onClick={() => setShowTranslit((v) => !v)}
-          >
-            Translit {showTranslit ? 'On' : 'Off'}
-          </Button>
-          <Button
-            variant={savedOnly ? 'primary' : 'subtle'}
-            size="xs"
-            onClick={() => setSavedOnly((v) => !v)}
-          >
-            Saved ({savedIds.length})
-          </Button>
-        </div>
-      </div>
+      <EditorialHeader
+        eyebrow={`Offline · ${CURATED_DUAS.length} Prophetic & Qur’anic supplications`}
+        title="Duas"
+        arabicWatermark="الأدعية"
+        rightSlot={
+          <>
+            {(['md', 'lg', 'xl'] as const).map((sz) => (
+              <button
+                key={sz}
+                onClick={() => setArabicSize(sz)}
+                className={cn(
+                  'rounded-full border px-2.5 py-1 text-xs',
+                  arabicSize === sz ? 'border-brass bg-brass text-brass-contrast font-semibold' : 'border-hairline text-muted'
+                )}
+              >
+                {sz === 'md' ? 'A' : sz === 'lg' ? 'A+' : 'A++'}
+              </button>
+            ))}
+            <Button variant={showTranslit ? 'subtle' : 'ghost'} size="xs" onClick={() => setShowTranslit((v) => !v)}>
+              Translit {showTranslit ? 'On' : 'Off'}
+            </Button>
+            <Button variant={savedOnly ? 'primary' : 'subtle'} size="xs" onClick={() => setSavedOnly((v) => !v)}>
+              Saved ({savedIds.length})
+            </Button>
+          </>
+        }
+      />
 
       {/* Search */}
       <div className="relative">
@@ -137,11 +127,11 @@ function DuasContent() {
           No supplications matched your filter.
         </div>
       ) : (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid items-start gap-4 lg:grid-cols-2">
           {filtered.map((d) => {
             const isSaved = savedIds.includes(d.id);
             return (
-              <article key={d.id} className="instrument-card flex flex-col justify-between rounded-3xl p-5 sm:p-6">
+              <CraftSurface key={d.id} className="flex flex-col justify-between rounded-3xl p-5 sm:p-6">
                 <div>
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
@@ -224,7 +214,7 @@ function DuasContent() {
                     </Button>
                   )}
                 </div>
-              </article>
+              </CraftSurface>
             );
           })}
         </div>

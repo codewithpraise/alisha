@@ -7,12 +7,14 @@ import { QuranAudioProvider } from '@/lib/quran-audio-context';
 import { AppShell } from '@/components/nav/AppShell';
 import { CommandPalette } from '@/components/nav/CommandPalette';
 import { PersistentAudioDock } from '@/components/quran/PersistentAudioDock';
+import { ScrollProgressRail } from '@/components/ui/ScrollProgressRail';
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
       <AppProvider>
         <QuranAudioProvider>
+          <ScrollProgressRail />
           <AppShell>{children}</AppShell>
           <CommandPalette />
           <PersistentAudioDock />

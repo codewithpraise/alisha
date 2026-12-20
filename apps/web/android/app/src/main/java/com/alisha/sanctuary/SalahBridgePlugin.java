@@ -1,21 +1,32 @@
 package com.alisha.sanctuary;
 
+import android.Manifest;
 import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.Build;
+import androidx.core.content.ContextCompat;
 import com.getcapacitor.JSObject;
+import com.getcapacitor.PermissionState;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import com.getcapacitor.annotation.Permission;
+import com.getcapacitor.annotation.PermissionCallback;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-@CapacitorPlugin(name = "SalahBridge")
+@CapacitorPlugin(
+    name = "SalahBridge",
+    permissions = {
+        @Permission(strings = { Manifest.permission.POST_NOTIFICATIONS }, alias = "notifications")
+    }
+)
 public class SalahBridgePlugin extends Plugin {
 
     @PluginMethod
@@ -67,6 +78,40 @@ public class SalahBridgePlugin extends Plugin {
         call.resolve(ret);
     }
 
+    @PluginMethod
+    public void requestNotificationPermissions(PluginCall call) {
+        if (Build.VERSION.SDK_INT >= 33) {
+            if (getPermissionState("notifications") != PermissionState.GRANTED) {
+                requestPermissionForAlias("notifications", call, "notificationsPermCallback");
+                return;
+            }
+        }
+        resolvePermissionStatus(call);
+    }
+
+    @PermissionCallback
+    private void notificationsPermCallback(PluginCall call) {
+        resolvePermissionStatus(call);
+    }
+
+    private void resolvePermissionStatus(PluginCall call) {
+        Context ctx = getContext();
+        boolean granted = true;
+        if (Build.VERSION.SDK_INT >= 33) {
+            granted = ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS)
+                == PackageManager.PERMISSION_GRANTED;
+        }
+        boolean exact = true;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
+            exact = am != null && am.canScheduleExactAlarms();
+        }
+        JSObject ret = new JSObject();
+        ret.put("granted", granted);
+        ret.put("exactAlarms", exact);
+        call.resolve(ret);
+    }
+
     public static void refreshAllWidgets(Context ctx) {
         AppWidgetManager mgr = AppWidgetManager.getInstance(ctx);
         Class<?>[] providers = new Class<?>[] {
@@ -88,7 +133,27 @@ public class SalahBridgePlugin extends Plugin {
     public static int scheduleFromStorage(Context ctx) {
         AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
         if (am == null) return 0;
+
+        // Cancel previously scheduled alarms so toggled-off reminders never fire as ghosts
+        JSONArray prevIds = SalahPrefs.loadScheduledIds(ctx);
+        for (int i = 0; i < prevIds.length(); i++) {
+            int oldId = prevIds.optInt(i, -1);
+            if (oldId < 0) continue;
+            Intent cancelIntent = new Intent(ctx, SalahAlarmReceiver.class);
+            PendingIntent oldPi = PendingIntent.getBroadcast(
+                ctx,
+                oldId,
+                cancelIntent,
+                PendingIntent.FLAG_NO_CREATE | PendingIntent.FLAG_IMMUTABLE
+            );
+            if (oldPi != null) {
+                am.cancel(oldPi);
+                oldPi.cancel();
+            }
+        }
+
         JSONArray alerts = SalahPrefs.loadAlerts(ctx);
+        JSONArray newIds = new JSONArray();
         long now = System.currentTimeMillis();
         int count = 0;
 
@@ -103,6 +168,10 @@ public class SalahBridgePlugin extends Plugin {
                 intent.putExtra("body", a.optString("body", ""));
                 intent.putExtra("id", id);
                 intent.putExtra("sound", a.optString("sound", "chime"));
+                intent.putExtra("kind", a.optString("kind", "entry"));
+                intent.putExtra("url", a.optString("url", "/salah"));
+                intent.putExtra("actionLabel", a.optString("actionLabel", ""));
+                intent.putExtra("prayerKey", a.optString("prayerKey", ""));
 
                 PendingIntent pi = PendingIntent.getBroadcast(
                     ctx,
@@ -120,9 +189,11 @@ public class SalahBridgePlugin extends Plugin {
                 } else {
                     am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
                 }
+                newIds.put(id);
                 count++;
             } catch (Exception ignored) {}
         }
+        SalahPrefs.saveScheduledIds(ctx, newIds);
         return count;
     }
 }

@@ -116,7 +116,12 @@ export function resolveEffectiveMethod(settings: AppSettings): Exclude<CalcMetho
   return inferRegionMethod(settings.location);
 }
 
-function buildParams(methodId: Exclude<CalcMethodId, 'auto'>, madhab: AppSettings['madhab'], lat: number): CalculationParameters {
+function buildParams(
+  methodId: Exclude<CalcMethodId, 'auto'>,
+  madhab: AppSettings['madhab'],
+  lat: number,
+  highLatRule: AppSettings['highLatRule'] = 'auto'
+): CalculationParameters {
   let params: CalculationParameters;
   switch (methodId) {
     case 'karachi':
@@ -139,7 +144,13 @@ function buildParams(methodId: Exclude<CalcMethodId, 'auto'>, madhab: AppSetting
       break;
   }
   params.madhab = madhab === 'shafi' ? Madhab.Shafi : Madhab.Hanafi;
-  if (Math.abs(lat) >= 48) {
+  if (highLatRule === 'seventh') {
+    params.highLatitudeRule = HighLatitudeRule.SeventhOfTheNight;
+  } else if (highLatRule === 'middle') {
+    params.highLatitudeRule = HighLatitudeRule.MiddleOfTheNight;
+  } else if (highLatRule === 'twilight') {
+    params.highLatitudeRule = HighLatitudeRule.TwilightAngle;
+  } else if (Math.abs(lat) >= 48) {
     params.highLatitudeRule = HighLatitudeRule.SeventhOfTheNight;
   } else {
     params.highLatitudeRule = HighLatitudeRule.MiddleOfTheNight;
@@ -174,7 +185,7 @@ export interface ComputedDaySchedule {
 export function computeDaySchedule(date: Date, settings: AppSettings): ComputedDaySchedule {
   const coords = new Coordinates(settings.location.lat, settings.location.lon);
   const effectiveMethod = resolveEffectiveMethod(settings);
-  const params = buildParams(effectiveMethod, settings.madhab, settings.location.lat);
+  const params = buildParams(effectiveMethod, settings.madhab, settings.location.lat, settings.highLatRule);
 
   const todayTimes = new PrayerTimes(coords, date, params);
   const tomorrowDate = new Date(date.getTime() + 86_400_000);
@@ -750,21 +761,60 @@ export interface AlertScheduleItem {
   body: string;
   kind: 'entry' | 'warning' | 'makruh' | 'qaza' | 'adhkar' | 'tahajjud' | 'task';
   sound: 'chime' | 'takbir' | 'vibrate' | 'silent';
+  url?: string;
+  actionLabel?: string;
+  prayerKey?: ObligatoryKey;
+}
+
+function buildLocalDateAtHHMM(baseDay: Date, hhmm: string, timeZone: string): Date | null {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(hhmm || '');
+  if (!m) return null;
+  const targetH = Math.max(0, Math.min(23, Number(m[1])));
+  const targetM = Math.max(0, Math.min(59, Number(m[2])));
+  try {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+      timeZone,
+    }).formatToParts(baseDay);
+    const curH = Number(parts.find((p) => p.type === 'hour')?.value ?? 12);
+    const curM = Number(parts.find((p) => p.type === 'minute')?.value ?? 0);
+    const diffMin = targetH * 60 + targetM - (curH * 60 + curM);
+    return new Date(baseDay.getTime() + diffMin * 60_000);
+  } catch {
+    const copy = new Date(baseDay);
+    copy.setHours(targetH, targetM, 0, 0);
+    return copy;
+  }
 }
 
 export function buildUpcomingAlerts(now: Date, settings: AppSettings): AlertScheduleItem[] {
   const alerts: AlertScheduleItem[] = [];
   const tNow = now.getTime();
+  const tz = settings.location.timeZone || 'UTC';
   let idCounter = 1000;
+
   const pushIfFuture = (
     date: Date,
     title: string,
     body: string,
     kind: AlertScheduleItem['kind'],
-    sound: AlertScheduleItem['sound'] = 'chime'
+    sound: AlertScheduleItem['sound'] = 'chime',
+    extra?: { url?: string; actionLabel?: string; prayerKey?: ObligatoryKey }
   ) => {
     if (date.getTime() > tNow + 5_000) {
-      alerts.push({ id: idCounter++, at: date.getTime(), title, body, kind, sound });
+      alerts.push({
+        id: idCounter++,
+        at: date.getTime(),
+        title,
+        body,
+        kind,
+        sound,
+        url: extra?.url || '/salah',
+        actionLabel: extra?.actionLabel,
+        prayerKey: extra?.prayerKey,
+      });
     }
   };
 
@@ -773,40 +823,192 @@ export function buildUpcomingAlerts(now: Date, settings: AppSettings): AlertSche
     const s = computeDaySchedule(dayDate, settings);
     const warnMs = settings.warningLeadMinutes * 60_000;
 
+    // 1. All 5 Obligatory Salah Entries
     if (settings.notifications.onEntry) {
-      pushIfFuture(s.fajr, 'Fajr Entered', `Time for Fajr in ${settings.location.label}.`, 'entry', settings.notifications.prayerSound.fajr);
-      pushIfFuture(s.dhuhr, 'Dhuhr Entered', `Time for Dhuhr in ${settings.location.label}.`, 'entry', settings.notifications.prayerSound.dhuhr);
-      pushIfFuture(s.asr, 'Asr Entered', `Time for Asr (${settings.madhab === 'hanafi' ? 'Hanafi 2× shadow' : 'Shafi’i'}).`, 'entry', settings.notifications.prayerSound.asr);
-      pushIfFuture(s.maghrib, 'Maghrib Entered', `Sunset — pray Maghrib promptly.`, 'entry', settings.notifications.prayerSound.maghrib);
-      pushIfFuture(s.isha, 'Isha Entered', `Time for Isha Fard & Wajib Witr.`, 'entry', settings.notifications.prayerSound.isha);
+      pushIfFuture(
+        s.fajr,
+        'Fajr Entered',
+        `2 Sunnah Mu’akkadah + 2 Fard in ${settings.location.label}. Say "Alhamdulillahilladhi ahyana ba’da ma amatana" on waking.`,
+        'entry',
+        settings.notifications.prayerSound.fajr,
+        { url: '/salah', actionLabel: 'Mark Fajr Prayed', prayerKey: 'fajr' }
+      );
+      pushIfFuture(
+        s.dhuhr,
+        'Dhuhr Entered',
+        `4 Sunnah + 4 Fard + 2 Sunnah in ${settings.location.label}.`,
+        'entry',
+        settings.notifications.prayerSound.dhuhr,
+        { url: '/salah', actionLabel: 'Mark Dhuhr Prayed', prayerKey: 'dhuhr' }
+      );
+      pushIfFuture(
+        s.asr,
+        'Asr Entered',
+        `4 Fard (${settings.madhab === 'hanafi' ? 'Hanafi 2× shadow' : 'Shafi’i 1× shadow'}). Evening Adhkar opens shortly.`,
+        'entry',
+        settings.notifications.prayerSound.asr,
+        { url: '/salah', actionLabel: 'Mark Asr Prayed', prayerKey: 'asr' }
+      );
+      pushIfFuture(
+        s.maghrib,
+        'Maghrib Entered',
+        'Sunset — pray 3 Fard + 2 Sunnah promptly while the twilight is fresh.',
+        'entry',
+        settings.notifications.prayerSound.maghrib,
+        { url: '/salah', actionLabel: 'Mark Maghrib Prayed', prayerKey: 'maghrib' }
+      );
+      pushIfFuture(
+        s.isha,
+        'Isha Entered',
+        '4 Fard + 2 Sunnah + 3 Wajib Witr. Preferred before Islamic midnight.',
+        'entry',
+        settings.notifications.prayerSound.isha,
+        { url: '/salah', actionLabel: 'Mark Isha Prayed', prayerKey: 'isha' }
+      );
     }
 
+    // 2. Post-Salah Adhkar Reminders (+15m after each obligatory prayer)
+    if (settings.notifications.postSalahAdhkar) {
+      const postBody =
+        'Astaghfirullah (3×), Ayat al-Kursi, SubhanAllah (33×), Alhamdulillah (33×), Allahu Akbar (34×).';
+      pushIfFuture(addMinutes(s.fajr, 15), 'Post-Fajr Adhkar', postBody, 'adhkar', 'chime', { url: '/dhikr?situation=post_salah', actionLabel: 'Open Adhkar' });
+      pushIfFuture(addMinutes(s.dhuhr, 15), 'Post-Dhuhr Adhkar', postBody, 'adhkar', 'chime', { url: '/dhikr?situation=post_salah', actionLabel: 'Open Adhkar' });
+      pushIfFuture(addMinutes(s.asr, 15), 'Post-Asr & Evening Adhkar', postBody, 'adhkar', 'chime', { url: '/dhikr?situation=post_salah', actionLabel: 'Open Adhkar' });
+      pushIfFuture(addMinutes(s.maghrib, 15), 'Post-Maghrib Adhkar', postBody, 'adhkar', 'chime', { url: '/dhikr?situation=post_salah', actionLabel: 'Open Adhkar' });
+      pushIfFuture(addMinutes(s.isha, 15), 'Post-Isha Adhkar', postBody, 'adhkar', 'chime', { url: '/dhikr?situation=post_salah', actionLabel: 'Open Adhkar' });
+    }
+
+    // 3. Cutoff Warnings before windows expire
     if (settings.notifications.warning10m) {
-      pushIfFuture(new Date(s.sunrise.getTime() - warnMs), `${settings.warningLeadMinutes}m Left · Fajr`, 'Complete Fajr before sunrise or it becomes invalid (Hanafi).', 'warning', 'chime');
-      pushIfFuture(new Date(s.asr.getTime() - warnMs), `${settings.warningLeadMinutes}m Left · Dhuhr`, 'Dhuhr closes shortly as Asr enters.', 'warning', 'chime');
-      pushIfFuture(new Date(s.isfirarStart.getTime() - warnMs), `${settings.warningLeadMinutes}m Before Isfirar`, 'Pray Asr before the Makruh Tahrimi pre-sunset window.', 'warning', 'chime');
-      pushIfFuture(new Date(s.isha.getTime() - warnMs), `${settings.warningLeadMinutes}m Left · Maghrib`, 'Maghrib closes shortly as Isha enters.', 'warning', 'chime');
-      pushIfFuture(new Date(s.islamicMidnight.getTime() - warnMs), `${settings.warningLeadMinutes}m to Midnight`, 'Preferred Isha & Witr window ends at Islamic midnight.', 'warning', 'chime');
+      pushIfFuture(new Date(s.sunrise.getTime() - warnMs), `${settings.warningLeadMinutes}m Left · Fajr`, 'Complete Fajr before sunrise or it becomes invalid (Hanafi).', 'warning', 'chime', { url: '/salah', prayerKey: 'fajr' });
+      pushIfFuture(new Date(s.asr.getTime() - warnMs), `${settings.warningLeadMinutes}m Left · Dhuhr`, 'Dhuhr closes shortly as Asr enters.', 'warning', 'chime', { url: '/salah', prayerKey: 'dhuhr' });
+      pushIfFuture(new Date(s.isfirarStart.getTime() - warnMs), `${settings.warningLeadMinutes}m Before Isfirar`, 'Pray Asr before the Makruh Tahrimi pre-sunset window.', 'warning', 'chime', { url: '/salah', prayerKey: 'asr' });
+      pushIfFuture(new Date(s.isha.getTime() - warnMs), `${settings.warningLeadMinutes}m Left · Maghrib`, 'Maghrib closes shortly as Isha enters.', 'warning', 'chime', { url: '/salah', prayerKey: 'maghrib' });
+      pushIfFuture(new Date(s.islamicMidnight.getTime() - warnMs), `${settings.warningLeadMinutes}m to Midnight`, 'Preferred Isha & Wajib Witr window ends at Islamic midnight.', 'warning', 'chime', { url: '/salah', prayerKey: 'witr' });
     }
 
+    // 4. Forbidden & Makruh Windows
     if (settings.notifications.makruhStart) {
-      pushIfFuture(s.sunrise, 'Forbidden Window · Sunrise', 'Tulu’ ash-Shams: all salah including Qaza is invalid until Ishraq.', 'makruh', 'vibrate');
-      pushIfFuture(s.zawalStart, 'Forbidden Window · Zawal', 'Solar zenith: all salah including Qaza is invalid until Dhuhr.', 'makruh', 'vibrate');
-      pushIfFuture(s.isfirarStart, 'Makruh Window · Isfirar', 'Only today’s Asr Fard may be prayed now; Nafl and old Qaza are invalid.', 'makruh', 'vibrate');
+      pushIfFuture(s.sunrise, 'Forbidden Window · Sunrise (Tulu’)', 'All salah including Qaza is invalid until Ishraq clears.', 'makruh', 'vibrate', { url: '/salah' });
+      pushIfFuture(s.zawalStart, 'Forbidden Window · Zawal (Istiwa’)', 'Solar zenith: all salah including Qaza is invalid until Dhuhr.', 'makruh', 'vibrate', { url: '/salah' });
+      pushIfFuture(s.isfirarStart, 'Makruh Window · Isfirar', 'Only today’s Asr Fard may be prayed now; Nafl and old Qaza are invalid.', 'makruh', 'vibrate', { url: '/salah' });
     }
 
+    // 5. Ishraq / Duha Prayer
+    if (settings.notifications.ishraqReminder) {
+      pushIfFuture(s.ishraqEnd, 'Ishraq & Duha Open', 'Sunrise forbidden window cleared — 2–4 rak’ahs of Ishraq / Duha & morning Qaza valid.', 'entry', 'chime', { url: '/salah' });
+    }
+
+    // 6. Morning Adhkar (Full Sunnah Set)
     if (settings.notifications.morningAdhkar) {
-      pushIfFuture(s.ishraqEnd, 'Morning Adhkar', 'Ishraq is open — take two quiet minutes for morning protection.', 'adhkar', 'chime');
+      pushIfFuture(
+        addMinutes(s.ishraqEnd, 2),
+        'Morning Adhkar (Full Set)',
+        'Sayyidul Istighfar, Bismillahilladhi la yadurru (3×), Hasbiyallah (7×), and 3 Quls (3×).',
+        'adhkar',
+        'chime',
+        { url: '/dhikr?situation=morning', actionLabel: 'Open Adhkar' }
+      );
     }
+
+    // 7. Midday Istighfar & Tawakkul Check-in
+    if (settings.notifications.middayIstighfar) {
+      const middayMs = s.ishraqEnd.getTime() + (s.zawalStart.getTime() - s.ishraqEnd.getTime()) * 0.5;
+      if (middayMs > s.ishraqEnd.getTime() + 30 * 60_000) {
+        pushIfFuture(
+          new Date(middayMs),
+          'Midday Istighfar & Rizq Check',
+          'Pause 60 seconds: Astaghfirullah wa atubu ilayh — shield against anxiety and trust in Ar-Razzaq (71:10–12).',
+          'adhkar',
+          'chime',
+          { url: '/dhikr?id=astaghfirullah', actionLabel: 'Open Tasbih' }
+        );
+      }
+    }
+
+    // 8. Evening Adhkar (Classic Hanafi Window after Asr)
     if (settings.notifications.eveningAdhkar) {
-      pushIfFuture(addMinutes(s.asr, 15), 'Evening Adhkar', 'Anchor the evening with gratitude, protection, and Istighfar.', 'adhkar', 'chime');
+      pushIfFuture(
+        addMinutes(s.asr, 25),
+        'Evening Adhkar (Full Set)',
+        'Sayyidul Istighfar, A’udhu bikalimatillah (3×), Bismillahilladhi la yadurru (3×), and 3 Quls (3×).',
+        'adhkar',
+        'chime',
+        { url: '/dhikr?situation=evening', actionLabel: 'Open Adhkar' }
+      );
     }
+
+    // 9. Friday (Jumu’ah) Surah Al-Kahf & Salawat
+    if (settings.notifications.fridayAdhkar) {
+      let isFriday = dayDate.getDay() === 5;
+      try {
+        const wd = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: tz }).format(dayDate);
+        isFriday = wd === 'Fri';
+      } catch {
+        // fallback already set
+      }
+      if (isFriday) {
+        pushIfFuture(
+          addMinutes(s.ishraqEnd, 60),
+          'Jumu’ah · Surah Al-Kahf & Salawat',
+          'Read Surah Al-Kahf and send abundant Salawat upon the Prophet ﷺ today.',
+          'adhkar',
+          'chime',
+          { url: '/quran?surah=18', actionLabel: 'Read Al-Kahf' }
+        );
+        pushIfFuture(
+          addMinutes(s.maghrib, -45),
+          'Jumu’ah · Hour of Acceptance',
+          'Final hour before Maghrib — gather your heartfelt Duas and Salawat.',
+          'adhkar',
+          'chime',
+          { url: '/duas', actionLabel: 'Open Duas' }
+        );
+      }
+    }
+
+    // 10. Witr (Wajib) Reminder (45m before Islamic Midnight)
+    if (settings.notifications.witrReminder) {
+      pushIfFuture(
+        addMinutes(s.islamicMidnight, -45),
+        'Witr (Wajib) Reminder',
+        'Pray 3 rak’ahs of Wajib Witr before midnight (Hanafi).',
+        'entry',
+        'chime',
+        { url: '/salah', actionLabel: 'Mark Witr Prayed', prayerKey: 'witr' }
+      );
+    }
+
+    // 11. Before-Sleep Adhkar & Surah Al-Mulk
+    if (settings.notifications.sleepAdhkar) {
+      const targetBed = buildLocalDateAtHHMM(dayDate, settings.notifications.sleepReminderTime || '22:30', tz);
+      const minAfterIsha = addMinutes(s.isha, 35);
+      const sleepAt =
+        targetBed && targetBed.getTime() >= minAfterIsha.getTime() ? targetBed : minAfterIsha;
+      pushIfFuture(
+        sleepAt,
+        'Before Sleep · Adhkar & Al-Mulk',
+        'Surah Al-Mulk (67), Ayat al-Kursi, Al-Baqarah 2:285–286, Tasbih Fatimah (33/33/34), and 3 Quls.',
+        'adhkar',
+        'chime',
+        { url: '/quran?surah=67', actionLabel: 'Read Al-Mulk' }
+      );
+    }
+
+    // 12. Last Third · Tahajjud & Pre-Dawn Istighfar
     if (settings.notifications.tahajjudWindow) {
-      pushIfFuture(s.lastThirdStart, 'Last Third · Tahajjud', 'The final third of the night has begun before Fajr.', 'tahajjud', 'silent');
+      pushIfFuture(
+        s.lastThirdStart,
+        'Last Third · Tahajjud & Istighfar',
+        'The blessed final third of the night before Fajr — Duas answered and "wal-mustaghfirina bil-ashar" (51:18).',
+        'tahajjud',
+        'silent',
+        { url: '/dhikr?id=astaghfirullah', actionLabel: 'Open Istighfar' }
+      );
     }
   }
 
-  return alerts.sort((a, b) => a.at - b.at).slice(0, 48);
+  return alerts.sort((a, b) => a.at - b.at).slice(0, 120);
 }
 
 export function generateSalahIcs(now: Date, settings: AppSettings): string {

@@ -1,3 +1,4 @@
+import { openDB, type IDBPDatabase } from 'idb';
 import { z } from 'zod';
 import { PRESET_LOCATIONS } from './salah-engine';
 import type {
@@ -8,18 +9,27 @@ import type {
   MuhasabahEntry,
   ObligatoryKey,
   QazaLedgerItem,
+  QazaUmriCounts,
   SakinahSession,
   TaskItem,
 } from './types';
 import { getDateKey } from './utils';
 
+export const STORAGE_SCHEMA_VERSION = 2;
+
 const KEYS = {
+  schemaVersion: 'alisha_schema_version',
   settings: 'alisha_v1_settings',
   prayerLogs: 'alisha_v1_prayer_logs',
   qazaLedger: 'alisha_v1_qaza_ledger',
+  qazaUmri: 'alisha_v1_qaza_umri',
+  qazaArchive: 'alisha_v1_qaza_archive',
+  fastLogs: 'alisha_v1_fast_logs',
   tasks: 'alisha_v1_tasks',
+  taskHistory: 'alisha_v1_task_history',
   dhikrCounts: 'alisha_v1_dhikr_history',
   dhikrGoals: 'alisha_v1_dhikr_goals',
+  namesCounts: 'alisha_v1_names_counts',
   bookmarks: 'alisha_v1_bookmarks',
   duaBookmarks: 'alisha_v1_dua_bookmarks',
   hadithBookmarks: 'alisha_v1_hadith_bookmarks',
@@ -33,10 +43,14 @@ const KEYS = {
   lastRolloverDate: 'alisha_v1_last_rollover',
 };
 
+export const OBLIGATORY_KEYS: ObligatoryKey[] = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'witr'];
+
 export const DEFAULT_SETTINGS: AppSettings = {
   location: PRESET_LOCATIONS[0],
   method: 'auto',
   madhab: 'hanafi',
+  highLatRule: 'auto',
+  hijriOffsetDays: 0,
   offsets: { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 },
   sunriseForbiddenMinutes: 20,
   zawalForbiddenMinutes: 10,
@@ -46,15 +60,29 @@ export const DEFAULT_SETTINGS: AppSettings = {
   theme: 'auto',
   uiScale: 'normal',
   energyMode: 'normal',
+  qazaDailyTarget: 1,
+  visual: {
+    accent: 'brass',
+    motion: 'full',
+    cardDensity: 'balanced',
+    touchGlow: true,
+  },
   notifications: {
     liveShadeCountdown: true,
     onEntry: true,
     warning10m: true,
     makruhStart: true,
     qazaMissed: true,
+    witrReminder: true,
+    ishraqReminder: true,
     morningAdhkar: true,
+    middayIstighfar: true,
     eveningAdhkar: true,
-    tahajjudWindow: false,
+    postSalahAdhkar: true,
+    sleepAdhkar: true,
+    sleepReminderTime: '22:30',
+    fridayAdhkar: true,
+    tahajjudWindow: true,
     taskReminders: true,
     prayerSound: {
       fajr: 'takbir',
@@ -71,6 +99,9 @@ export const DEFAULT_SETTINGS: AppSettings = {
     showTransliteration: false,
     showWordByWord: false,
     arabicScale: 'md',
+    arabicFont: 'scheherazade',
+    tajweedColors: true,
+    autoScroll: true,
   },
 };
 
@@ -81,6 +112,13 @@ export const DEFAULT_TASKS: TaskItem[] = [
     note: 'Anchor deep work between Salah rather than letting meetings cut through prayer.',
     anchorPrayer: 'dhuhr',
     durationMinutes: 15,
+    priority: 'critical',
+    category: 'Work',
+    recurringDaily: true,
+    subtasks: [
+      { id: 'st-1', title: 'Write down 1 must-finish task before Dhuhr', done: false },
+      { id: 'st-2', title: 'Block 45 minutes phone-free', done: false },
+    ],
     completed: false,
     createdAt: new Date(0).toISOString(),
     isPriority: true,
@@ -88,9 +126,16 @@ export const DEFAULT_TASKS: TaskItem[] = [
   {
     id: 'starter-2',
     title: 'Read one page of Al-Qur’an with translation & reflection',
-    note: 'Slow, attentive reading with Ma’ariful Qur’an on a single verse.',
+    note: 'Slow, attentive reading with Ma’ariful Qur’an or Ibn Kathir on a single verse.',
     anchorPrayer: 'fajr',
     durationMinutes: 15,
+    priority: 'important',
+    category: 'Deen',
+    recurringDaily: true,
+    subtasks: [
+      { id: 'st-3', title: 'Read Arabic with Tajweed colors', done: false },
+      { id: 'st-4', title: 'Open Tafsir on 1 ayah that stands out', done: false },
+    ],
     completed: false,
     createdAt: new Date(0).toISOString(),
   },
@@ -100,13 +145,39 @@ export const DEFAULT_TASKS: TaskItem[] = [
     note: 'Anchor gratitude, protection, and Istighfar as the day closes.',
     anchorPrayer: 'asr',
     durationMinutes: 10,
+    priority: 'important',
+    category: 'Deen',
+    recurringDaily: true,
+    subtasks: [],
     completed: false,
     createdAt: new Date(0).toISOString(),
   },
 ];
 
+export const EMPTY_UMRI: QazaUmriCounts = {
+  remaining: { fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0, witr: 0 },
+  completed: { fajr: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0, witr: 0 },
+  lastUpdated: new Date(0).toISOString(),
+};
+
 function isClient(): boolean {
   return typeof window !== 'undefined';
+}
+
+// IndexedDB durability mirror so data survives webview/cache resets across app updates
+let dbPromise: Promise<IDBPDatabase> | null = null;
+function getMirrorDb() {
+  if (!isClient()) return null;
+  if (!dbPromise) {
+    dbPromise = openDB('alisha_mirror_db', 1, {
+      upgrade(db) {
+        if (!db.objectStoreNames.contains('kv')) {
+          db.createObjectStore('kv');
+        }
+      },
+    });
+  }
+  return dbPromise;
 }
 
 function readJson<T>(key: string, fallback: T): T {
@@ -123,9 +194,43 @@ function readJson<T>(key: string, fallback: T): T {
 function writeJson<T>(key: string, value: T): void {
   if (!isClient()) return;
   try {
-    window.localStorage.setItem(key, JSON.stringify(value));
+    const serialized = JSON.stringify(value);
+    window.localStorage.setItem(key, serialized);
+    window.localStorage.setItem(KEYS.schemaVersion, String(STORAGE_SCHEMA_VERSION));
+    // Mirror asynchronously into IndexedDB without blocking UI
+    getMirrorDb()
+      ?.then((db) => db.put('kv', serialized, key))
+      .catch(() => {});
   } catch {
     // storage quota guard
+  }
+}
+
+/** Restore any keys missing from localStorage using the IndexedDB durability mirror */
+export async function hydrateFromMirrorIfNeeded(): Promise<boolean> {
+  if (!isClient()) return false;
+  try {
+    const db = await getMirrorDb();
+    if (!db) return false;
+    let restored = false;
+    for (const key of Object.values(KEYS)) {
+      if (window.localStorage.getItem(key) === null) {
+        const val = await db.get('kv', key);
+        if (typeof val === 'string') {
+          window.localStorage.setItem(key, val);
+          restored = true;
+        }
+      }
+    }
+    if (restored) {
+      window.dispatchEvent(new CustomEvent('alisha:settings-changed', { detail: loadSettings() }));
+      window.dispatchEvent(new CustomEvent('alisha:salah-changed'));
+      window.dispatchEvent(new CustomEvent('alisha:tasks-changed'));
+      window.dispatchEvent(new CustomEvent('alisha:dhikr-changed'));
+    }
+    return restored;
+  } catch {
+    return false;
   }
 }
 
@@ -134,8 +239,11 @@ export function loadSettings(): AppSettings {
   return {
     ...DEFAULT_SETTINGS,
     ...saved,
-    location: saved.location ? { ...DEFAULT_SETTINGS.location, ...saved.location } : DEFAULT_SETTINGS.location,
+    location: saved.location
+      ? { ...DEFAULT_SETTINGS.location, ...saved.location }
+      : DEFAULT_SETTINGS.location,
     offsets: { ...DEFAULT_SETTINGS.offsets, ...(saved.offsets || {}) },
+    visual: { ...DEFAULT_SETTINGS.visual, ...(saved.visual || {}) },
     notifications: {
       ...DEFAULT_SETTINGS.notifications,
       ...(saved.notifications || {}),
@@ -169,13 +277,27 @@ export function loadPrayerLogs(): Record<string, DailyPrayerLog> {
 
 export function getDayPrayerLog(dateKey: string): DailyPrayerLog {
   const logs = loadPrayerLogs();
-  return logs[dateKey] ?? emptyDayLog(dateKey);
+  const base = emptyDayLog(dateKey);
+  const existing = logs[dateKey];
+  if (!existing) return base;
+  return {
+    date: dateKey,
+    prayed: { ...base.prayed, ...(existing.prayed || {}) },
+    qazaMarked: { ...base.qazaMarked, ...(existing.qazaMarked || {}) },
+  };
 }
 
 export function togglePrayerLogged(dateKey: string, prayer: ObligatoryKey, forceValue?: boolean): DailyPrayerLog {
   const logs = loadPrayerLogs();
-  const current = logs[dateKey] ?? emptyDayLog(dateKey);
-  const nextVal = forceValue !== undefined ? (forceValue ? new Date().toISOString() : null) : current.prayed[prayer] ? null : new Date().toISOString();
+  const current = getDayPrayerLog(dateKey);
+  const nextVal =
+    forceValue !== undefined
+      ? forceValue
+        ? new Date().toISOString()
+        : null
+      : current.prayed[prayer]
+      ? null
+      : new Date().toISOString();
   const updated: DailyPrayerLog = {
     ...current,
     prayed: { ...current.prayed, [prayer]: nextVal },
@@ -184,7 +306,7 @@ export function togglePrayerLogged(dateKey: string, prayer: ObligatoryKey, force
   logs[dateKey] = updated;
   writeJson(KEYS.prayerLogs, logs);
 
-  // If marked prayed, also close any matching pending Qaza ledger item for that date & prayer
+  // Never delete Qaza records — mark them completed (archived) so full history is preserved!
   if (nextVal) {
     const ledger = loadQazaLedger();
     let changed = false;
@@ -197,22 +319,28 @@ export function togglePrayerLogged(dateKey: string, prayer: ObligatoryKey, force
     });
     if (changed) writeJson(KEYS.qazaLedger, nextLedger);
   }
+
   if (isClient()) {
     window.dispatchEvent(new CustomEvent('alisha:salah-changed'));
   }
   return updated;
 }
 
+// Persistent Qaza Ledger (ALL prayers tracked, NOTHING removed automatically!)
 export function loadQazaLedger(): QazaLedgerItem[] {
   return readJson<QazaLedgerItem[]>(KEYS.qazaLedger, []);
 }
 
-export function addQazaEntry(date: string, prayer: ObligatoryKey, reason: QazaLedgerItem['reason'] = 'missed_window'): QazaLedgerItem[] {
+export function addQazaEntry(
+  date: string,
+  prayer: ObligatoryKey,
+  reason: QazaLedgerItem['reason'] = 'missed_window'
+): QazaLedgerItem[] {
   const ledger = loadQazaLedger();
-  const exists = ledger.some((i) => i.date === date && i.prayer === prayer);
+  const exists = ledger.some((i) => i.date === date && i.prayer === prayer && reason !== 'manual');
   if (exists) return ledger;
   const item: QazaLedgerItem = {
-    id: `${date}-${prayer}`,
+    id: `${date}-${prayer}-${Date.now().toString(36)}`,
     date,
     prayer,
     reason,
@@ -222,37 +350,95 @@ export function addQazaEntry(date: string, prayer: ObligatoryKey, reason: QazaLe
   const next = [item, ...ledger];
   writeJson(KEYS.qazaLedger, next);
   const logs = loadPrayerLogs();
-  const day = logs[date] ?? emptyDayLog(date);
+  const day = getDayPrayerLog(date);
   day.qazaMarked[prayer] = true;
   logs[date] = day;
   writeJson(KEYS.prayerLogs, logs);
+  if (isClient()) window.dispatchEvent(new CustomEvent('alisha:salah-changed'));
   return next;
 }
 
 export function completeQazaEntry(id: string): QazaLedgerItem[] {
   const ledger = loadQazaLedger();
+  const nowIso = new Date().toISOString();
   const next = ledger.map((item) =>
-    item.id === id ? { ...item, completedAt: new Date().toISOString() } : item
+    item.id === id ? { ...item, completedAt: nowIso } : item
   );
   writeJson(KEYS.qazaLedger, next);
-  if (isClient()) {
-    window.dispatchEvent(new CustomEvent('alisha:salah-changed'));
-  }
+  if (isClient()) window.dispatchEvent(new CustomEvent('alisha:salah-changed'));
+  return next;
+}
+
+export function reopenQazaEntry(id: string): QazaLedgerItem[] {
+  const ledger = loadQazaLedger();
+  const next = ledger.map((item) =>
+    item.id === id ? { ...item, completedAt: null } : item
+  );
+  writeJson(KEYS.qazaLedger, next);
+  if (isClient()) window.dispatchEvent(new CustomEvent('alisha:salah-changed'));
   return next;
 }
 
 export function removeQazaEntry(id: string): QazaLedgerItem[] {
   const next = loadQazaLedger().filter((item) => item.id !== id);
   writeJson(KEYS.qazaLedger, next);
-  if (isClient()) {
-    window.dispatchEvent(new CustomEvent('alisha:salah-changed'));
-  }
+  if (isClient()) window.dispatchEvent(new CustomEvent('alisha:salah-changed'));
+  return next;
+}
+
+// Qaza-e-Umri (Lifetime Bulk Backlog Tracker for ALL 6 prayers)
+export function loadQazaUmri(): QazaUmriCounts {
+  const saved = readJson<Partial<QazaUmriCounts>>(KEYS.qazaUmri, {});
+  return {
+    remaining: { ...EMPTY_UMRI.remaining, ...(saved.remaining || {}) },
+    completed: { ...EMPTY_UMRI.completed, ...(saved.completed || {}) },
+    lastUpdated: saved.lastUpdated || EMPTY_UMRI.lastUpdated,
+  };
+}
+
+export function updateQazaUmriRemaining(prayer: ObligatoryKey, value: number): QazaUmriCounts {
+  const cur = loadQazaUmri();
+  const next: QazaUmriCounts = {
+    ...cur,
+    remaining: { ...cur.remaining, [prayer]: Math.max(0, Math.floor(value)) },
+    lastUpdated: new Date().toISOString(),
+  };
+  writeJson(KEYS.qazaUmri, next);
+  if (isClient()) window.dispatchEvent(new CustomEvent('alisha:salah-changed'));
+  return next;
+}
+
+export function bulkSetQazaUmriDays(days: number): QazaUmriCounts {
+  const safe = Math.max(0, Math.floor(days));
+  const next: QazaUmriCounts = {
+    remaining: { fajr: safe, dhuhr: safe, asr: safe, maghrib: safe, isha: safe, witr: safe },
+    completed: loadQazaUmri().completed,
+    lastUpdated: new Date().toISOString(),
+  };
+  writeJson(KEYS.qazaUmri, next);
+  if (isClient()) window.dispatchEvent(new CustomEvent('alisha:salah-changed'));
+  return next;
+}
+
+export function logQazaUmriDone(prayer: ObligatoryKey, count = 1): QazaUmriCounts {
+  const cur = loadQazaUmri();
+  const done = Math.max(1, Math.min(cur.remaining[prayer], Math.floor(count)));
+  if (cur.remaining[prayer] <= 0) return cur;
+  const next: QazaUmriCounts = {
+    remaining: { ...cur.remaining, [prayer]: Math.max(0, cur.remaining[prayer] - done) },
+    completed: { ...cur.completed, [prayer]: cur.completed[prayer] + done },
+    lastUpdated: new Date().toISOString(),
+  };
+  writeJson(KEYS.qazaUmri, next);
+  if (isClient()) window.dispatchEvent(new CustomEvent('alisha:salah-changed'));
   return next;
 }
 
 /**
- * Automatically records any missed prayers from yesterday when rolling into a new day,
- * ONLY if the user has started tracking (i.e. has at least one prayer log entry on or before yesterday).
+ * Non-destructive day rollover:
+ * - Walks EVERY date from lastRollover up to yesterday (so missing days without opening the app are NOT skipped!)
+ * - Logs unprayed prayers into Qaza Ledger cleanly
+ * - Resets recurring daily tasks while keeping yesterday's completed counts in taskHistory
  */
 export function runMidnightQazaRollover(now: Date, timeZone?: string): void {
   if (!isClient()) return;
@@ -261,26 +447,80 @@ export function runMidnightQazaRollover(now: Date, timeZone?: string): void {
   if (lastRoll === todayKey) return;
 
   const logs = loadPrayerLogs();
-  const loggedDates = Object.keys(logs).sort();
-  if (loggedDates.length > 0 && lastRoll && lastRoll < todayKey) {
-    const yesterday = logs[lastRoll];
-    if (yesterday) {
-      const obligatory: ObligatoryKey[] = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'witr'];
-      for (const p of obligatory) {
-        if (!yesterday.prayed[p]) {
-          addQazaEntry(lastRoll, p, 'missed_window');
+  if (lastRoll && lastRoll < todayKey && Object.keys(logs).length > 0) {
+    // Walk up to 60 days back max so we never freeze the UI
+    let cursor = new Date(`${lastRoll}T12:00:00Z`);
+    const stopMs = new Date(`${todayKey}T12:00:00Z`).getTime();
+    let guard = 0;
+    while (cursor.getTime() < stopMs && guard < 60) {
+      const k = cursor.toISOString().slice(0, 10);
+      const dayLog = logs[k];
+      if (dayLog) {
+        for (const p of OBLIGATORY_KEYS) {
+          if (!dayLog.prayed[p]) {
+            addQazaEntry(k, p, 'missed_window');
+          }
         }
       }
+      cursor = new Date(cursor.getTime() + 86_400_000);
+      guard++;
     }
+
+    // Snapshot task history & reset recurring tasks cleanly
+    const tasks = loadTasks();
+    const completedCount = tasks.filter((t) => t.completed).length;
+    if (completedCount > 0) {
+      const hist = readJson<Record<string, number>>(KEYS.taskHistory, {});
+      hist[lastRoll] = Math.max(hist[lastRoll] || 0, completedCount);
+      writeJson(KEYS.taskHistory, hist);
+    }
+    const nextTasks = tasks.map((t) =>
+      t.recurringDaily
+        ? {
+            ...t,
+            completed: false,
+            completedAt: null,
+            subtasks: (t.subtasks || []).map((s) => ({ ...s, done: false })),
+          }
+        : t
+    );
+    saveTasks(nextTasks);
   }
+
   window.localStorage.setItem(KEYS.lastRolloverDate, todayKey);
 }
 
-// Tasks
+// Fasting log (Sunnah Mon/Thu, White Days, Ramadan, Shawwal, etc.)
+export function loadFastLogs(): Record<string, boolean> {
+  return readJson<Record<string, boolean>>(KEYS.fastLogs, {});
+}
+export function toggleFastLog(dateKey: string): Record<string, boolean> {
+  const cur = loadFastLogs();
+  const next = { ...cur, [dateKey]: !cur[dateKey] };
+  writeJson(KEYS.fastLogs, next);
+  return next;
+}
+
+// Tasks (migrates older schema items cleanly without losing user tasks!)
 export function loadTasks(): TaskItem[] {
-  const existing = readJson<TaskItem[] | null>(KEYS.tasks, null);
+  const existing = readJson<Partial<TaskItem>[] | null>(KEYS.tasks, null);
   if (existing === null) return DEFAULT_TASKS;
-  return existing;
+  return existing.map((t, i) => ({
+    id: t.id || `migrated-${i}-${Date.now()}`,
+    title: t.title || 'Untitled task',
+    note: t.note,
+    anchorPrayer: t.anchorPrayer || 'any',
+    durationMinutes: typeof t.durationMinutes === 'number' ? t.durationMinutes : 25,
+    priority: t.priority || (t.isPriority ? 'critical' : 'important'),
+    category: t.category || 'Personal',
+    recurringDaily: Boolean(t.recurringDaily),
+    subtasks: Array.isArray(t.subtasks) ? t.subtasks : [],
+    completed: Boolean(t.completed),
+    completedAt: t.completedAt || null,
+    reminderTime: t.reminderTime || null,
+    createdAt: t.createdAt || new Date().toISOString(),
+    isPriority: t.isPriority,
+  }));
 }
 export function saveTasks(tasks: TaskItem[]): void {
   writeJson(KEYS.tasks, tasks);
@@ -332,7 +572,18 @@ export function saveDhikrGoal(dhikrId: string, goal: number): void {
   writeJson(KEYS.dhikrGoals, g);
 }
 
-// Qur'an bookmarks & last read
+// 99 Names dhikr counts
+export function loadNamesCounts(): Record<number, number> {
+  return readJson<Record<number, number>>(KEYS.namesCounts, {});
+}
+export function incrementNameCount(num: number): Record<number, number> {
+  const cur = loadNamesCounts();
+  const next = { ...cur, [num]: (cur[num] || 0) + 1 };
+  writeJson(KEYS.namesCounts, next);
+  return next;
+}
+
+// Bookmarks & last read
 export function loadQuranBookmarks(): string[] {
   return readJson<string[]>(KEYS.bookmarks, []);
 }
@@ -348,8 +599,6 @@ export function loadLastRead(): { surah: number; ayah: number; name: string; upd
 export function saveLastRead(surah: number, ayah: number, name: string): void {
   writeJson(KEYS.lastRead, { surah, ayah, name, updatedAt: new Date().toISOString() });
 }
-
-// Dua & Hadith bookmarks
 export function loadDuaBookmarks(): string[] {
   return readJson<string[]>(KEYS.duaBookmarks, []);
 }
@@ -399,11 +648,11 @@ export function loadSakinahSessions(): SakinahSession[] {
   return readJson<SakinahSession[]>(KEYS.sakinahSessions, []);
 }
 export function addSakinahSession(s: SakinahSession): void {
-  const next = [s, ...loadSakinahSessions()].slice(0, 200);
+  const next = [s, ...loadSakinahSessions()].slice(0, 500);
   writeJson(KEYS.sakinahSessions, next);
 }
 
-// Offline audio manifest (reciterId:surah -> ayah count)
+// Offline audio manifest
 export function loadOfflineAudioMap(): Record<string, { reciterId: string; surah: number; count: number; savedAt: string }> {
   return readJson(KEYS.offlineSurahs, {});
 }
@@ -418,9 +667,9 @@ export function removeOfflineAudioEntry(reciterId: string, surah: number): void 
   writeJson(KEYS.offlineSurahs, map);
 }
 
-// Backup Export / Import (strictly validated with Zod)
+// Backup Export / Safe Merge Import (Zod-validated, supports v1 & v2!)
 const ExportSchema = z.object({
-  version: z.literal(1),
+  version: z.union([z.literal(1), z.literal(2)]),
   exportedAt: z.string(),
   data: z.record(z.string(), z.unknown()),
 });
@@ -439,17 +688,30 @@ export function exportAllData(): string {
       }
     }
   }
-  return JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), data }, null, 2);
+  return JSON.stringify(
+    { version: STORAGE_SCHEMA_VERSION, exportedAt: new Date().toISOString(), data },
+    null,
+    2
+  );
 }
 
-export function importAllData(jsonText: string): { ok: boolean; error?: string } {
+export function importAllData(jsonText: string, mode: 'merge' | 'replace' = 'merge'): { ok: boolean; error?: string } {
   if (!isClient()) return { ok: false, error: 'Client only' };
   try {
     const parsed = ExportSchema.parse(JSON.parse(jsonText));
     const allowed = new Set(Object.values(KEYS));
     for (const [k, v] of Object.entries(parsed.data)) {
-      if (allowed.has(k)) {
-        window.localStorage.setItem(k, JSON.stringify(v));
+      if (!allowed.has(k)) continue;
+      if (mode === 'merge' && k === KEYS.prayerLogs && typeof v === 'object' && v) {
+        const cur = loadPrayerLogs();
+        writeJson(k, { ...cur, ...(v as Record<string, DailyPrayerLog>) });
+      } else if (mode === 'merge' && k === KEYS.qazaLedger && Array.isArray(v)) {
+        const cur = loadQazaLedger();
+        const ids = new Set(cur.map((i) => i.id));
+        const merged = [...cur, ...(v as QazaLedgerItem[]).filter((i) => !ids.has(i.id))];
+        writeJson(k, merged);
+      } else {
+        writeJson(k, v);
       }
     }
     window.dispatchEvent(new CustomEvent('alisha:settings-changed', { detail: loadSettings() }));
@@ -467,6 +729,9 @@ export function resetAllLocalData(): void {
   for (const key of Object.values(KEYS)) {
     window.localStorage.removeItem(key);
   }
+  getMirrorDb()
+    ?.then((db) => db.clear('kv'))
+    .catch(() => {});
   window.dispatchEvent(new CustomEvent('alisha:settings-changed', { detail: DEFAULT_SETTINGS }));
   window.dispatchEvent(new CustomEvent('alisha:salah-changed'));
   window.dispatchEvent(new CustomEvent('alisha:tasks-changed'));

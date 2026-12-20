@@ -64,7 +64,7 @@ export function PersistentAudioDock() {
   if (!audio.isOpen && audio.companion) {
     const pct = Math.min(100, Math.round((audio.companion.elapsedSeconds / Math.max(1, audio.companion.totalSeconds)) * 100));
     return (
-      <div className="fixed bottom-[76px] right-3 z-40 left-3 md:left-auto md:bottom-5 md:right-6 md:w-80">
+      <div className="fixed bottom-[88px] right-3 z-40 left-3 md:left-auto md:bottom-5 md:right-6 md:w-80">
         <div className="instrument-card flex items-center justify-between gap-3 rounded-2xl px-4 py-2.5">
           <div className="min-w-0 flex-1">
             <div className="truncate text-xs font-semibold text-brass">{audio.companion.title}</div>
@@ -99,7 +99,7 @@ export function PersistentAudioDock() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 30, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-          className="fixed inset-x-3 bottom-[74px] z-40 md:left-[264px] md:right-6 md:bottom-5 lg:left-[276px]"
+          className="fixed inset-x-3 bottom-[88px] z-40 transition-[left] duration-300 md:left-[calc(var(--sidebar-w,248px)+20px)] md:right-6 md:bottom-5"
         >
           <div className="instrument-card brass-frame mx-auto max-w-4xl overflow-hidden rounded-2xl">
             {/* Top slim scrub progress line */}

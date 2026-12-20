@@ -179,6 +179,45 @@
     color-scheme: dark;
   }
 
+  [data-theme='lapis'] {
+    --bg-rgb: 6 11 24;
+    --deep-rgb: 10 17 36;
+    --surface-rgb: 16 26 52;
+    --raised-rgb: 24 38 72;
+    --border-rgb: 58 84 134;
+    --text-rgb: 242 244 250;
+    --muted-rgb: 170 184 212;
+    --subtle-rgb: 126 144 178;
+    --accent-rgb: 222 186 108;
+    --accent-strong-rgb: 242 212 142;
+    --accent-contrast-rgb: 10 12 22;
+    --sky-glow-rgb: 68 118 228;
+    --sky-glow-alpha: 0.28;
+    --sky-horizon-a: #060b18;
+    --sky-horizon-b: #0d1d44;
+    --sky-horizon-c: #162a5c;
+    --grain-opacity: 0.04;
+    color-scheme: dark;
+  }
+
+  /* Custom Accent Swatches */
+  html[data-accent='gold'] {
+    --accent-rgb: 234 192 84;
+    --accent-strong-rgb: 248 214 122;
+  }
+  html[data-accent='emerald'] {
+    --accent-rgb: 62 198 142;
+    --accent-strong-rgb: 106 222 172;
+  }
+  html[data-accent='sapphire'] {
+    --accent-rgb: 108 168 242;
+    --accent-strong-rgb: 148 196 250;
+  }
+  html[data-accent='copper'] {
+    --accent-rgb: 226 138 96;
+    --accent-strong-rgb: 244 170 132;
+  }
+
   [data-theme='parchment'] {
     --bg-rgb: 246 241 230;
     --deep-rgb: 238 232 218;
@@ -215,7 +254,7 @@
     font-size: 16px;
     background-color: rgb(var(--bg-rgb));
     color: rgb(var(--text-rgb));
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   html[data-ui-scale='compact'] {
@@ -230,6 +269,8 @@
 
   body {
     min-height: 100dvh;
+    width: 100%;
+    max-width: 100%;
     background: linear-gradient(
       175deg,
       var(--sky-horizon-a) 0%,
@@ -239,7 +280,7 @@
     background-attachment: fixed;
     color: rgb(var(--text-rgb));
     font-family: var(--font-sans), 'Plus Jakarta Sans', system-ui, sans-serif;
-    overflow-x: hidden;
+    overflow-x: clip;
     transition: background 1.2s ease, color 0.35s ease;
   }
 
@@ -307,11 +348,76 @@
 }
 
 .font-arabic-script {
-  font-family: var(--font-amiri), var(--font-naskh), 'Amiri', serif;
-  line-height: 2.05;
+  font-family: var(--font-scheherazade), var(--font-amiri), 'Scheherazade New', serif;
+  line-height: 2.15;
   direction: rtl;
   unicode-bidi: isolate;
 }
+
+/* Switchable Authentic Arabic Script Fonts */
+html[data-arabic-font='amiri'] .font-arabic-script {
+  font-family: var(--font-amiri), 'Amiri', serif;
+  line-height: 2.05;
+}
+html[data-arabic-font='amiri_quran'] .font-arabic-script {
+  font-family: var(--font-amiri-quran), var(--font-amiri), serif;
+  line-height: 2.25;
+}
+html[data-arabic-font='scheherazade'] .font-arabic-script {
+  font-family: var(--font-scheherazade), var(--font-amiri), serif;
+  line-height: 2.15;
+}
+html[data-arabic-font='naskh'] .font-arabic-script {
+  font-family: var(--font-naskh), var(--font-amiri), serif;
+  line-height: 2.0;
+}
+html[data-arabic-font='lateef'] .font-arabic-script {
+  font-family: var(--font-lateef), var(--font-amiri), serif;
+  line-height: 2.1;
+}
+html[data-arabic-font='nastaliq'] .font-arabic-script {
+  font-family: var(--font-nastaliq), var(--font-amiri), serif;
+  line-height: 2.6;
+}
+
+/* Scholarly Color-Coded Tajweed Palette (Dark Skies) */
+:root {
+  --tj-silent: #7b808e;
+  --tj-ghunnah: #f28c45;
+  --tj-ikhfa: #38c9a8;
+  --tj-iqlab: #4ba3f5;
+  --tj-qalqalah: #58b8ff;
+  --tj-idgham: #70d47b;
+  --tj-idgham-no: #9aa2b2;
+  --tj-madd-normal: #e2b866;
+  --tj-madd-long: #ef6b73;
+  --tj-madd-perm: #e59356;
+}
+
+/* High-contrast Tajweed Ink Palette (Daylight Parchment) */
+[data-theme='parchment'] {
+  --tj-silent: #8b8579;
+  --tj-ghunnah: #c2410c;
+  --tj-ikhfa: #0f766e;
+  --tj-iqlab: #1d4ed8;
+  --tj-qalqalah: #0369a1;
+  --tj-idgham: #15803d;
+  --tj-idgham-no: #6b7280;
+  --tj-madd-normal: #a16207;
+  --tj-madd-long: #b91c1c;
+  --tj-madd-perm: #b45309;
+}
+
+.tj-silent { color: var(--tj-silent); }
+.tj-ghunnah { color: var(--tj-ghunnah); }
+.tj-ikhfa { color: var(--tj-ikhfa); }
+.tj-iqlab { color: var(--tj-iqlab); }
+.tj-qalqalah { color: var(--tj-qalqalah); }
+.tj-idgham { color: var(--tj-idgham); }
+.tj-idgham-no { color: var(--tj-idgham-no); }
+.tj-madd-normal { color: var(--tj-madd-normal); }
+.tj-madd-long { color: var(--tj-madd-long); }
+.tj-madd-perm { color: var(--tj-madd-perm); }
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -351,6 +457,17 @@
 .selectable {
   user-select: text;
   -webkit-user-select: text;
+}
+
+html[data-touch-glow='off'] .craft-glow-layer {
+  display: none !important;
+}
+
+html[data-motion='subtle'] *,
+html[data-motion='subtle'] *::before,
+html[data-motion='subtle'] *::after {
+  animation-duration: 0.08s !important;
+  transition-duration: 0.08s !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

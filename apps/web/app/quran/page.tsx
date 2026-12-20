@@ -21,8 +21,16 @@ import {
   fetchSurahMeta,
   fetchSurahVerses,
   fetchTafsir,
+  fetchTajweedSurah,
   fetchTransliteration,
+  getPassageRangeForAyah,
+  type TafsirEdition,
 } from '@/lib/offline-data';
+import {
+  ARABIC_FONTS,
+  TAJWEED_LEGEND,
+  TajweedText,
+} from '@/components/quran/TajweedText';
 import { useQuranAudio } from '@/lib/quran-audio-context';
 import { FIRDAUS_VERSES, SPECIAL_VIRTUES } from '@/lib/adhkar-knowledge';
 import {
@@ -36,8 +44,10 @@ import {
   toggleRoutineCheck,
 } from '@/lib/storage';
 import { Button } from '@/components/ui/button';
+import { CraftSurface } from '@/components/ui/CraftSurface';
+import { EditorialHeader } from '@/components/ui/EditorialHeader';
 import { cn, toArabicDigits } from '@/lib/utils';
-import type { AyahItem, SurahMeta } from '@/lib/types';
+import type { ArabicFontId, AyahItem, SurahMeta } from '@/lib/types';
 
 const ESSENTIAL_IDS = [67, 36, 18, 55, 56, 1, 2, 94, 112, 113, 114];
 
@@ -64,8 +74,13 @@ function QuranContent() {
   const [meta, setMeta] = useState<SurahMeta[]>([]);
   const [selectedSurah, setSelectedSurah] = useState(67);
   const [verses, setVerses] = useState<AyahItem[]>([]);
+  const [tajweedMap, setTajweedMap] = useState<Record<string, string>>({});
   const [mukhtasar, setMukhtasar] = useState<Record<string, string>>({});
   const [maarif, setMaarif] = useState<Record<string, string>>({});
+  const [ibnkathir, setIbnkathir] = useState<Record<string, string>>({});
+  const [jalalayn, setJalalayn] = useState<Record<string, string>>({});
+  const [asbab, setAsbab] = useState<Record<string, string>>({});
+  const [expandedContext, setExpandedContext] = useState<Record<number, boolean>>({});
   const [translit, setTranslit] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
@@ -75,11 +90,15 @@ function QuranContent() {
 
   const [showTranslit, setShowTranslit] = useState(false);
   const [arabicScale, setArabicScale] = useState<'sm' | 'md' | 'lg' | 'xl'>('md');
+  const [arabicFont, setArabicFont] = useState<ArabicFontId>('scheherazade');
+  const [tajweedColors, setTajweedColors] = useState(true);
+  const [autoScroll, setAutoScroll] = useState(true);
+  const [showLegend, setShowLegend] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
-  // Tafsir drawer state
+  // Tafsir drawer state (5 offline editions)
   const [tafsirAyah, setTafsirAyah] = useState<AyahItem | null>(null);
-  const [tafsirEdition, setTafsirEdition] = useState<'mukhtasar' | 'maarif'>('mukhtasar');
+  const [tafsirEdition, setTafsirEdition] = useState<TafsirEdition>('mukhtasar');
 
   const verseRefs = useRef<Map<number, HTMLDivElement>>(new Map());
 
@@ -87,6 +106,9 @@ function QuranContent() {
     const s = loadSettings();
     setShowTranslit(s.audio.showTransliteration);
     setArabicScale(s.audio.arabicScale);
+    setArabicFont(s.audio.arabicFont || 'scheherazade');
+    setTajweedColors(s.audio.tajweedColors ?? true);
+    setAutoScroll(s.audio.autoScroll ?? true);
     setBookmarks(loadQuranBookmarks());
     setRoutineChecks(loadRoutineChecks());
     setLastRead(loadLastRead());
@@ -103,16 +125,25 @@ function QuranContent() {
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
+    setExpandedContext({});
     Promise.all([
       fetchSurahVerses(selectedSurah),
+      fetchTajweedSurah(selectedSurah),
       fetchTafsir('mukhtasar', selectedSurah),
       fetchTafsir('maarif', selectedSurah),
+      fetchTafsir('ibnkathir', selectedSurah),
+      fetchTafsir('jalalayn', selectedSurah),
+      fetchTafsir('asbab', selectedSurah),
     ])
-      .then(([v, mk, mf]) => {
+      .then(([v, tj, mk, mf, ik, jl, ab]) => {
         if (cancelled) return;
         setVerses(v);
+        setTajweedMap(tj);
         setMukhtasar(mk);
         setMaarif(mf);
+        setIbnkathir(ik);
+        setJalalayn(jl);
+        setAsbab(ab);
         setLoading(false);
         const targetAyah = Number(params.get('ayah'));
         if (targetAyah > 0) {
@@ -134,12 +165,12 @@ function QuranContent() {
     fetchTransliteration(selectedSurah).then(setTranslit).catch(() => {});
   }, [selectedSurah, showTranslit]);
 
-  // Smooth auto-scroll when audio tracks through this surah
+  // Smooth auto-scroll when audio tracks through this surah (respects user toggle)
   useEffect(() => {
-    if (audio.isPlaying && audio.surah === selectedSurah) {
+    if (autoScroll && audio.isPlaying && audio.surah === selectedSurah) {
       verseRefs.current.get(audio.currentAyah)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
-  }, [audio.isPlaying, audio.surah, audio.currentAyah, selectedSurah]);
+  }, [autoScroll, audio.isPlaying, audio.surah, audio.currentAyah, selectedSurah]);
 
   const activeMeta = useMemo(
     () => meta.find((m) => m.id === selectedSurah),
@@ -185,9 +216,19 @@ function QuranContent() {
     }
   };
 
-  const updateAudioPrefs = (patch: Partial<{ showTransliteration: boolean; arabicScale: 'sm' | 'md' | 'lg' | 'xl' }>) => {
+  const updateAudioPrefs = (
+    patch: Partial<{
+      showTransliteration: boolean;
+      arabicScale: 'sm' | 'md' | 'lg' | 'xl';
+      arabicFont: ArabicFontId;
+      tajweedColors: boolean;
+      autoScroll: boolean;
+    }>
+  ) => {
     const cur = loadSettings();
-    saveSettings({ ...cur, audio: { ...cur.audio, ...patch } });
+    const next = { ...cur, audio: { ...cur.audio, ...patch } };
+    saveSettings(next);
+    window.dispatchEvent(new CustomEvent('alisha:settings-changed', { detail: next }));
   };
 
   const offlineKey = `${audio.reciter.id}:${selectedSurah}`;
@@ -200,28 +241,35 @@ function QuranContent() {
       transition={{ duration: 0.35 }}
       className="space-y-5"
     >
-      {/* Header */}
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="text-xs uppercase tracking-[0.16em] text-muted">
-            Offline · Mufti Taqi Usmani · Ma’ariful Qur’an
-          </p>
-          <h1 className="mt-1 font-serif text-4xl leading-none text-ivory sm:text-5xl">
-            Al-Qur’an
-          </h1>
-        </div>
-        <div className="flex items-center gap-2">
-          <Button variant="subtle" size="sm" onClick={() => setSettingsOpen(true)}>
-            <SlidersHorizontal className="h-3.5 w-3.5 text-brass" />
-            Display
-          </Button>
-          {lastRead && tab !== 'reader' && (
-            <Button variant="primary" size="sm" onClick={() => openSurah(lastRead.surah, lastRead.ayah)}>
-              Resume {lastRead.name} {lastRead.surah}:{lastRead.ayah}
+      <EditorialHeader
+        eyebrow="Offline · 5 Classical Tafsirs · Mufti Taqi Usmani · Tajweed"
+        title="Al-Qur’an"
+        arabicWatermark="القرآن"
+        rightSlot={
+          <>
+            <Button
+              variant={tajweedColors ? 'primary' : 'subtle'}
+              size="sm"
+              onClick={() => {
+                const next = !tajweedColors;
+                setTajweedColors(next);
+                updateAudioPrefs({ tajweedColors: next });
+              }}
+            >
+              Tajweed {tajweedColors ? 'On' : 'Off'}
             </Button>
-          )}
-        </div>
-      </div>
+            <Button variant="subtle" size="sm" onClick={() => setSettingsOpen(true)}>
+              <SlidersHorizontal className="h-3.5 w-3.5 text-brass" />
+              Script & Font
+            </Button>
+            {lastRead && tab !== 'reader' && (
+              <Button variant="primary" size="sm" onClick={() => openSurah(lastRead.surah, lastRead.ayah)}>
+                Resume {lastRead.name} {lastRead.surah}:{lastRead.ayah}
+              </Button>
+            )}
+          </>
+        }
+      />
 
       {/* Tabs */}
       <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
@@ -281,8 +329,9 @@ function QuranContent() {
             </button>
           </div>
 
-          {/* Surah Header Card */}
-          <div className="instrument-card brass-frame flex flex-wrap items-center justify-between gap-4 rounded-3xl p-5 sm:p-6">
+          {/* Surah Header Card — Illuminated Manuscript Arch */}
+          <div className="instrument-card brass-frame relative flex flex-wrap items-center justify-between gap-4 overflow-hidden rounded-t-[40px] rounded-b-3xl p-5 pt-7 sm:p-8">
+            <span aria-hidden="true" className="absolute left-1/2 top-2.5 -translate-x-1/2 h-1.5 w-1.5 rotate-45 bg-brass/80" />
             <div>
               <div className="flex items-center gap-3">
                 <span className="rounded-lg border border-brass/35 bg-brass/10 px-2 py-0.5 font-mono text-xs text-brass">
@@ -362,6 +411,39 @@ function QuranContent() {
             </div>
           )}
 
+          {/* Color-Coded Tajweed Interactive Legend */}
+          {tajweedColors && (
+            <div className="rounded-2xl border border-hairline/60 bg-surface/75 px-4 py-3">
+              <button
+                onClick={() => setShowLegend((v) => !v)}
+                className="flex w-full items-center justify-between gap-2 text-left text-xs font-medium text-ivory"
+              >
+                <span className="flex flex-wrap items-center gap-2">
+                  <span>Color-Coded Tajweed Active</span>
+                  <span className="flex items-center gap-1">
+                    {['var(--tj-ghunnah)', 'var(--tj-ikhfa)', 'var(--tj-qalqalah)', 'var(--tj-idgham)', 'var(--tj-madd-long)', 'var(--tj-madd-normal)'].map((sw) => (
+                      <span key={sw} className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: sw }} />
+                    ))}
+                  </span>
+                </span>
+                <span className="shrink-0 text-brass">{showLegend ? 'Hide Guide' : 'Rule Guide'}</span>
+              </button>
+              {showLegend && (
+                <div className="mt-3 grid grid-cols-2 gap-2 border-t border-hairline/45 pt-3 text-[11px] sm:grid-cols-4">
+                  {TAJWEED_LEGEND.map((item) => (
+                    <div key={item.label} className="flex items-start gap-2">
+                      <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: item.swatch }} />
+                      <div className="min-w-0">
+                        <div className="font-semibold text-ivory">{item.label}</div>
+                        <div className="text-subtle">{item.hint}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
           {/* Verses */}
           {loading ? (
             <div className="flex items-center justify-center py-20 text-sm text-muted">
@@ -374,108 +456,159 @@ function QuranContent() {
                 const key = `${selectedSurah}:${ayah.n}`;
                 const isActive = audio.isOpen && audio.surah === selectedSurah && audio.currentAyah === ayah.n;
                 const isSaved = bookmarks.includes(key);
-                const shortTafsir = mukhtasar[String(ayah.n)];
+                const shortTafsir = mukhtasar[String(ayah.n)] || jalalayn[String(ayah.n)];
+                const hasAsbab = Boolean(asbab[String(ayah.n)]);
+                const isCtxOpen = Boolean(expandedContext[ayah.n]);
+                const totalV = activeMeta?.versesCount || verses.length;
+                const activeRange =
+                  mukhtasar[String(ayah.n)]
+                    ? getPassageRangeForAyah(mukhtasar, ayah.n, totalV)
+                    : getPassageRangeForAyah(jalalayn, ayah.n, totalV);
+                const contextSource = mukhtasar[String(ayah.n)] ? 'Al-Mukhtasar' : 'Al-Jalalayn';
 
                 return (
-                  <article
+                  <div
                     key={ayah.n}
                     ref={(el) => {
                       if (el) verseRefs.current.set(ayah.n, el as HTMLDivElement);
                     }}
-                    className={cn(
-                      'instrument-card rounded-2xl p-5 transition-colors sm:p-6',
-                      isActive && 'border-brass/75 bg-brass/10'
-                    )}
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-hairline/40">
-                      <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-full border border-brass/35 bg-brass/10 px-2.5 font-mono text-xs font-medium text-brass">
-                        {selectedSurah}:{ayah.n}
-                      </span>
-
-                      <div className="flex flex-wrap items-center gap-1">
-                        <Button
-                          variant={isActive && audio.isPlaying ? 'primary' : 'ghost'}
-                          size="xs"
-                          onClick={() => {
-                            saveLastRead(selectedSurah, ayah.n, activeMeta?.nameSimple || `Surah ${selectedSurah}`);
-                            audio.playRange({
-                              surah: selectedSurah,
-                              startAyah: ayah.n,
-                              endAyah: activeMeta?.versesCount || verses.length,
-                              totalVerses: activeMeta?.versesCount || verses.length,
-                              surahName: activeMeta?.nameSimple || `Surah ${selectedSurah}`,
-                            });
-                          }}
-                        >
-                          <Play className="h-3 w-3 fill-current" />
-                          Listen
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="xs"
-                          onClick={() => {
-                            setTafsirAyah(ayah);
-                            setTafsirEdition('maarif');
-                          }}
-                        >
-                          <BookOpen className="h-3.5 w-3.5 text-brass" />
-                          Tafsir
-                        </Button>
-                        <button
-                          onClick={() => handleCopy(ayah)}
-                          className="flex h-7 w-7 items-center justify-center rounded-full text-muted hover:bg-raised hover:text-ivory"
-                          aria-label="Copy ayah"
-                        >
-                          <Copy className="h-3.5 w-3.5" />
-                        </button>
-                        <button
-                          onClick={() => {
-                            const next = toggleQuranBookmark(key);
-                            setBookmarks(next);
-                            toast(next.includes(key) ? `Bookmarked ${key}` : `Removed bookmark ${key}`);
-                          }}
-                          className={cn(
-                            'flex h-7 w-7 items-center justify-center rounded-full hover:bg-raised',
-                            isSaved ? 'text-brass' : 'text-muted hover:text-ivory'
+                    <CraftSurface
+                      className={cn(
+                        'rounded-2xl p-5 transition-colors sm:p-6',
+                        isActive && 'border-brass/75 bg-brass/10'
+                      )}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-hairline/40">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-full border border-brass/35 bg-brass/10 px-2.5 font-mono text-xs font-medium text-brass">
+                            {selectedSurah}:{ayah.n}
+                          </span>
+                          {hasAsbab && (
+                            <button
+                              onClick={() => {
+                                setTafsirAyah(ayah);
+                                setTafsirEdition('asbab');
+                              }}
+                              className="rounded-full border border-sacred/40 bg-sacred/12 px-2.5 py-0.5 text-[10px] font-medium text-sacred transition-colors hover:bg-sacred/22"
+                            >
+                              Revelation Context
+                            </button>
                           )}
-                          aria-label="Bookmark ayah"
-                        >
-                          <Bookmark className={cn('h-3.5 w-3.5', isSaved && 'fill-current')} />
-                        </button>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-1">
+                          <Button
+                            variant={isActive && audio.isPlaying ? 'primary' : 'ghost'}
+                            size="xs"
+                            onClick={() => {
+                              saveLastRead(selectedSurah, ayah.n, activeMeta?.nameSimple || `Surah ${selectedSurah}`);
+                              audio.playRange({
+                                surah: selectedSurah,
+                                startAyah: ayah.n,
+                                endAyah: activeMeta?.versesCount || verses.length,
+                                totalVerses: activeMeta?.versesCount || verses.length,
+                                surahName: activeMeta?.nameSimple || `Surah ${selectedSurah}`,
+                              });
+                            }}
+                          >
+                            <Play className="h-3 w-3 fill-current" />
+                            Listen
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="xs"
+                            onClick={() => {
+                              setTafsirAyah(ayah);
+                              setTafsirEdition('maarif');
+                            }}
+                          >
+                            <BookOpen className="h-3.5 w-3.5 text-brass" />
+                            5 Tafsirs
+                          </Button>
+                          <button
+                            onClick={() => handleCopy(ayah)}
+                            className="flex h-7 w-7 items-center justify-center rounded-full text-muted hover:bg-raised hover:text-ivory"
+                            aria-label="Copy ayah"
+                          >
+                            <Copy className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            onClick={() => {
+                              const next = toggleQuranBookmark(key);
+                              setBookmarks(next);
+                              toast(next.includes(key) ? `Bookmarked ${key}` : `Removed bookmark ${key}`);
+                            }}
+                            className={cn(
+                              'flex h-7 w-7 items-center justify-center rounded-full hover:bg-raised',
+                              isSaved ? 'text-brass' : 'text-muted hover:text-ivory'
+                            )}
+                            aria-label="Bookmark ayah"
+                          >
+                            <Bookmark className={cn('h-3.5 w-3.5', isSaved && 'fill-current')} />
+                          </button>
+                        </div>
                       </div>
-                    </div>
 
-                    <p className={cn('font-arabic-script selectable mt-5 text-right text-ivory', ARABIC_SIZES[arabicScale])}>
-                      {ayah.ar}{' '}
-                      <span className="inline-block px-1 text-[0.7em] text-brass">
-                        ۝{toArabicDigits(ayah.n)}
-                      </span>
-                    </p>
-
-                    {showTranslit && translit[String(ayah.n)] && (
-                      <p className="mt-3 text-xs italic leading-relaxed text-brass/90">
-                        {translit[String(ayah.n)]}
+                      <p className={cn('font-arabic-script selectable mt-5 break-words text-right text-ivory', ARABIC_SIZES[arabicScale])}>
+                        {tajweedColors && tajweedMap[String(ayah.n)] ? (
+                          <TajweedText markup={tajweedMap[String(ayah.n)]} enabled={tajweedColors} />
+                        ) : (
+                          ayah.ar
+                        )}{' '}
+                        <span className="inline-block px-1 text-[0.7em] text-brass">
+                          ۝{toArabicDigits(ayah.n)}
+                        </span>
                       </p>
-                    )}
 
-                    <p className="selectable mt-4 text-[15px] leading-relaxed text-ivory/92">
-                      {ayah.en}
-                    </p>
+                      {showTranslit && translit[String(ayah.n)] && (
+                        <p className="mt-3 text-xs italic leading-relaxed text-brass/90">
+                          {translit[String(ayah.n)]}
+                        </p>
+                      )}
 
-                    {shortTafsir && (
-                      <button
-                        onClick={() => {
-                          setTafsirAyah(ayah);
-                          setTafsirEdition('mukhtasar');
-                        }}
-                        className="mt-4 block w-full rounded-xl border border-hairline/45 bg-raised/35 px-3.5 py-2.5 text-left text-xs leading-relaxed text-muted transition-colors hover:border-brass/45 hover:text-ivory"
-                      >
-                        <span className="font-semibold text-brass">Summary · </span>
-                        {shortTafsir.slice(0, 220)}
-                        {shortTafsir.length > 220 ? '… Read full tafsir' : ''}
-                      </button>
-                    )}
-                  </article>
+                      <p className="selectable mt-4 text-[15px] leading-relaxed text-ivory/92">
+                        {ayah.en}
+                      </p>
+
+                      {shortTafsir && (
+                        <div className="mt-4 rounded-xl border border-hairline/45 bg-raised/35 px-3.5 py-2.5 text-xs leading-relaxed text-muted">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="font-semibold text-brass">
+                              {contextSource}
+                              {activeRange && activeRange.start !== activeRange.end
+                                ? ` · verses ${activeRange.start}–${activeRange.end}`
+                                : ''}
+                            </span>
+                            <div className="flex items-center gap-3">
+                              {shortTafsir.length > 260 && (
+                                <button
+                                  onClick={() => setExpandedContext((p) => ({ ...p, [ayah.n]: !p[ayah.n] }))}
+                                  className="text-[11px] font-medium text-brass hover:underline"
+                                >
+                                  {isCtxOpen ? 'Collapse' : 'Show full note'}
+                                </button>
+                              )}
+                              <button
+                                onClick={() => {
+                                  setTafsirAyah(ayah);
+                                  setTafsirEdition('ibnkathir');
+                                }}
+                                className="text-[11px] font-medium text-ivory/80 hover:text-brass"
+                              >
+                                Compare 5 tafsirs →
+                              </button>
+                            </div>
+                          </div>
+                          <p className="selectable mt-1.5 whitespace-pre-line text-ivory/80">
+                            {isCtxOpen || shortTafsir.length <= 260
+                              ? shortTafsir
+                              : `${shortTafsir.slice(0, 260)}…`}
+                          </p>
+                        </div>
+                      )}
+                    </CraftSurface>
+                  </div>
                 );
               })}
             </div>
@@ -524,7 +657,7 @@ function QuranContent() {
 
       {/* VIRTUES TAB */}
       {tab === 'virtues' && (
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid items-start gap-3 sm:grid-cols-2">
           {Object.entries(SPECIAL_VIRTUES).map(([key, v]) => {
             const val = v as {
               title: string;
@@ -592,7 +725,7 @@ function QuranContent() {
               <Play className="h-3.5 w-3.5 fill-current" /> Recite 23:1–11
             </Button>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid items-start gap-3 sm:grid-cols-2">
             {(FIRDAUS_VERSES as { num: number; ar: string; en: string; quality: string }[]).map((fv) => (
               <div key={fv.num} className="instrument-card rounded-2xl p-5">
                 <div className="text-xs font-semibold uppercase tracking-wider text-brass">
@@ -653,10 +786,59 @@ function QuranContent() {
       <Drawer.Root open={settingsOpen} onOpenChange={setSettingsOpen}>
         <Drawer.Portal>
           <Drawer.Overlay className="fixed inset-0 z-50 bg-void/70 backdrop-blur-sm" />
-          <Drawer.Content className="fixed inset-x-0 bottom-0 z-50 mx-auto max-w-md rounded-t-3xl border-t border-hairline bg-deep p-6 text-ivory">
+          <Drawer.Content className="fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[86dvh] max-w-lg overflow-y-auto rounded-t-3xl border-t border-hairline bg-deep p-6 text-ivory">
             <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-hairline" />
-            <Drawer.Title className="font-serif text-2xl">Reading Display</Drawer.Title>
+            <Drawer.Title className="font-serif text-2xl">Arabic Script & Tajweed</Drawer.Title>
             <div className="mt-5 space-y-5">
+              <div>
+                <div className="mb-2 text-xs uppercase tracking-wider text-muted">Arabic Font</div>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {ARABIC_FONTS.map((f) => {
+                    const active = arabicFont === f.id;
+                    return (
+                      <button
+                        key={f.id}
+                        onClick={() => {
+                          setArabicFont(f.id);
+                          updateAudioPrefs({ arabicFont: f.id });
+                        }}
+                        className={cn(
+                          'flex flex-col items-start rounded-2xl border p-3 text-left transition-colors',
+                          active ? 'border-brass bg-brass/15' : 'border-hairline bg-surface hover:border-brass/45'
+                        )}
+                      >
+                        <span className="text-xs font-semibold text-ivory">{f.label}</span>
+                        <span className="text-[10px] text-subtle">{f.region}</span>
+                        <span
+                          className="mt-2 w-full text-right text-xl leading-relaxed text-brass"
+                          style={{ fontFamily: `${f.cssVar}, serif`, direction: 'rtl' }}
+                        >
+                          {f.sample}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between border-t border-hairline/55 pt-4">
+                <div>
+                  <div className="text-sm font-medium">Color-Coded Tajweed</div>
+                  <div className="text-xs text-muted">Highlights Ghunnah, Ikhfa, Qalqalah, Idgham, Madd & Silent letters</div>
+                </div>
+                <Button
+                  variant={tajweedColors ? 'primary' : 'subtle'}
+                  size="sm"
+                  onClick={() => {
+                    const next = !tajweedColors;
+                    setTajweedColors(next);
+                    updateAudioPrefs({ tajweedColors: next });
+                  }}
+                >
+                  {tajweedColors ? 'On' : 'Off'}
+                </Button>
+              </div>
+
               <div>
                 <div className="mb-2 text-xs uppercase tracking-wider text-muted">Arabic Size</div>
                 <div className="grid grid-cols-4 gap-2">
@@ -694,6 +876,23 @@ function QuranContent() {
                   {showTranslit ? 'On' : 'Off'}
                 </Button>
               </div>
+              <div className="flex items-center justify-between">
+                <div>
+                  <div className="text-sm font-medium">Auto-Scroll with Recitation</div>
+                  <div className="text-xs text-muted">Follows the active ayah while listening</div>
+                </div>
+                <Button
+                  variant={autoScroll ? 'primary' : 'subtle'}
+                  size="sm"
+                  onClick={() => {
+                    const next = !autoScroll;
+                    setAutoScroll(next);
+                    updateAudioPrefs({ autoScroll: next });
+                  }}
+                >
+                  {autoScroll ? 'On' : 'Off'}
+                </Button>
+              </div>
             </div>
           </Drawer.Content>
         </Drawer.Portal>
@@ -705,65 +904,91 @@ function QuranContent() {
           <Drawer.Overlay className="fixed inset-0 z-50 bg-void/75 backdrop-blur-sm" />
           <Drawer.Content className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[86dvh] max-w-2xl flex-col rounded-t-3xl border-t border-hairline bg-deep text-ivory">
             <div className="mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full bg-hairline" />
-            {tafsirAyah && (
-              <div className="overflow-y-auto px-5 pb-10 pt-4 sm:px-7">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <Drawer.Title className="font-serif text-3xl">
-                      {activeMeta?.nameSimple} · {selectedSurah}:{tafsirAyah.n}
-                    </Drawer.Title>
-                    <Drawer.Description className="text-xs text-muted">
-                      Mufti Taqi Usmani · Al-Mukhtasar · Ma’ariful Qur’an (Hanafi)
-                    </Drawer.Description>
+            {tafsirAyah && (() => {
+              const maps: Record<TafsirEdition, Record<string, string>> = {
+                mukhtasar,
+                maarif,
+                ibnkathir,
+                jalalayn,
+                asbab,
+              };
+              const activeMap = maps[tafsirEdition];
+              const totalV = activeMeta?.versesCount || verses.length;
+              const passage = getPassageRangeForAyah(activeMap, tafsirAyah.n, totalV);
+              const tabs: { id: TafsirEdition; label: string; badge?: string }[] = [
+                { id: 'mukhtasar', label: 'Plain (Al-Mukhtasar)' },
+                { id: 'maarif', label: 'Hanafi (Ma’ariful Qur’an)' },
+                { id: 'ibnkathir', label: 'Classical (Ibn Kathir)' },
+                { id: 'jalalayn', label: 'Concise (Al-Jalalayn)' },
+                { id: 'asbab', label: 'Revelation (Asbab)', badge: asbab[String(tafsirAyah.n)] ? '•' : undefined },
+              ];
+              return (
+                <div className="overflow-y-auto px-5 pb-10 pt-4 sm:px-7">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <Drawer.Title className="font-serif text-3xl">
+                        {activeMeta?.nameSimple} · {selectedSurah}:{tafsirAyah.n}
+                      </Drawer.Title>
+                      <Drawer.Description className="text-xs text-muted">
+                        5 offline scholarly sources · Mufti Taqi Usmani translation
+                      </Drawer.Description>
+                    </div>
+                    <button
+                      onClick={() => setTafsirAyah(null)}
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-hairline text-muted hover:text-ivory"
+                      aria-label="Close tafsir"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
                   </div>
-                  <button
-                    onClick={() => setTafsirAyah(null)}
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-hairline text-muted hover:text-ivory"
-                    aria-label="Close tafsir"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                </div>
 
-                <p className="font-arabic-script selectable mt-5 text-right text-2xl text-ivory">
-                  {tafsirAyah.ar}
-                </p>
-                <p className="selectable mt-3 text-sm leading-relaxed text-ivory/90">
-                  {tafsirAyah.en}
-                </p>
-
-                <div className="mt-5 flex gap-2">
-                  <button
-                    onClick={() => setTafsirEdition('mukhtasar')}
-                    className={cn(
-                      'rounded-full border px-4 py-1.5 text-xs font-medium',
-                      tafsirEdition === 'mukhtasar'
-                        ? 'border-brass bg-brass text-brass-contrast font-semibold'
-                        : 'border-hairline text-muted hover:text-ivory'
+                  <p className="font-arabic-script selectable mt-5 text-right text-2xl text-ivory">
+                    {tajweedColors && tajweedMap[String(tafsirAyah.n)] ? (
+                      <TajweedText markup={tajweedMap[String(tafsirAyah.n)]} enabled={tajweedColors} />
+                    ) : (
+                      tafsirAyah.ar
                     )}
-                  >
-                    Plain Summary (Al-Mukhtasar)
-                  </button>
-                  <button
-                    onClick={() => setTafsirEdition('maarif')}
-                    className={cn(
-                      'rounded-full border px-4 py-1.5 text-xs font-medium',
-                      tafsirEdition === 'maarif'
-                        ? 'border-brass bg-brass text-brass-contrast font-semibold'
-                        : 'border-hairline text-muted hover:text-ivory'
-                    )}
-                  >
-                    Hanafi (Ma’ariful Qur’an)
-                  </button>
-                </div>
+                  </p>
+                  <p className="selectable mt-3 text-sm leading-relaxed text-ivory/90">
+                    {tafsirAyah.en}
+                  </p>
 
-                <div className="selectable mt-5 whitespace-pre-line rounded-2xl border border-hairline/70 bg-surface p-5 text-sm leading-7 text-ivory/90">
-                  {tafsirEdition === 'mukhtasar'
-                    ? mukhtasar[String(tafsirAyah.n)] || 'No concise note for this ayah.'
-                    : maarif[String(tafsirAyah.n)] || 'Commentary for this verse is grouped with the surrounding passage in Ma’ariful Qur’an — check the previous verse.'}
+                  <div className="no-scrollbar mt-5 flex gap-1.5 overflow-x-auto pb-1">
+                    {tabs.map((t) => (
+                      <button
+                        key={t.id}
+                        onClick={() => setTafsirEdition(t.id)}
+                        className={cn(
+                          'shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors',
+                          tafsirEdition === t.id
+                            ? 'border-brass bg-brass text-brass-contrast font-semibold'
+                            : 'border-hairline text-muted hover:text-ivory'
+                        )}
+                      >
+                        {t.label}
+                        {t.badge && tafsirEdition !== t.id && (
+                          <span className="ml-1 text-sacred">●</span>
+                        )}
+                      </button>
+                    ))}
+                  </div>
+
+                  {passage && passage.start !== passage.end && (
+                    <div className="mt-4 rounded-xl border border-brass/35 bg-brass/10 px-3.5 py-2 text-xs text-brass">
+                      Passage commentary covering verses {passage.start}–{passage.end} of {activeMeta?.nameSimple}.
+                    </div>
+                  )}
+
+                  <div className="selectable mt-4 whitespace-pre-line rounded-2xl border border-hairline/70 bg-surface p-5 text-sm leading-7 text-ivory/90">
+                    {passage?.text
+                      ? passage.text
+                      : tafsirEdition === 'asbab'
+                      ? 'No specific occasion of revelation (sabab al-nuzul) is recorded by Imam Al-Wahidi for this verse — most Qur’anic verses were revealed for general timeless guidance without a single isolated incident.'
+                      : 'This edition does not include an entry for this ayah. Try switching to Ma’ariful Qur’an, Ibn Kathir, or Al-Jalalayn above.'}
+                  </div>
                 </div>
-              </div>
-            )}
+              );
+            })()}
           </Drawer.Content>
         </Drawer.Portal>
       </Drawer.Root>

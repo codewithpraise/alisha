@@ -11,6 +11,7 @@ export type CalcMethodId =
   | 'egyptian';
 
 export type MadhabId = 'hanafi' | 'shafi';
+export type HighLatRuleId = 'auto' | 'seventh' | 'middle' | 'twilight';
 
 export type SkyPhase =
   | 'tahajjud'
@@ -23,11 +24,21 @@ export type SkyPhase =
 export type ThemePreference =
   | 'auto'
   | 'midnight'
+  | 'lapis'
   | 'stone'
   | 'parchment'
   | 'emerald';
 
+export type AccentPaletteId = 'brass' | 'gold' | 'emerald' | 'sapphire' | 'copper';
 export type SoundMode = 'chime' | 'takbir' | 'vibrate' | 'silent';
+
+export type ArabicFontId =
+  | 'amiri'
+  | 'amiri_quran'
+  | 'scheherazade'
+  | 'naskh'
+  | 'lateef'
+  | 'nastaliq';
 
 export interface SavedLocation {
   lat: number;
@@ -54,8 +65,15 @@ export interface NotificationSettings {
   warning10m: boolean;
   makruhStart: boolean;
   qazaMissed: boolean;
+  witrReminder: boolean;
+  ishraqReminder: boolean;
   morningAdhkar: boolean;
+  middayIstighfar: boolean;
   eveningAdhkar: boolean;
+  postSalahAdhkar: boolean;
+  sleepAdhkar: boolean;
+  sleepReminderTime: string; // HH:MM local, default "22:30"
+  fridayAdhkar: boolean;
   tahajjudWindow: boolean;
   taskReminders: boolean;
   prayerSound: Record<PrayerName, SoundMode>;
@@ -68,12 +86,24 @@ export interface AudioSettings {
   showTransliteration: boolean;
   showWordByWord: boolean;
   arabicScale: 'sm' | 'md' | 'lg' | 'xl';
+  arabicFont: ArabicFontId;
+  tajweedColors: boolean;
+  autoScroll: boolean;
+}
+
+export interface VisualCustomization {
+  accent: AccentPaletteId;
+  motion: 'full' | 'subtle';
+  cardDensity: 'airy' | 'balanced' | 'compact';
+  touchGlow: boolean;
 }
 
 export interface AppSettings {
   location: SavedLocation;
   method: CalcMethodId;
   madhab: MadhabId;
+  highLatRule: HighLatRuleId;
+  hijriOffsetDays: number;
   offsets: PrayerOffsets;
   sunriseForbiddenMinutes: number;
   zawalForbiddenMinutes: number;
@@ -82,9 +112,11 @@ export interface AppSettings {
   hour12: boolean;
   theme: ThemePreference;
   uiScale: 'compact' | 'normal' | 'large';
+  visual: VisualCustomization;
   notifications: NotificationSettings;
   audio: AudioSettings;
   energyMode: 'light' | 'normal' | 'focused';
+  qazaDailyTarget: number;
 }
 
 export interface DailyPrayerLog {
@@ -97,9 +129,24 @@ export interface QazaLedgerItem {
   id: string;
   date: string;
   prayer: ObligatoryKey;
-  reason: 'missed_window' | 'manual';
+  reason: 'missed_window' | 'manual' | 'umri';
   createdAt: string;
   completedAt: string | null;
+}
+
+export interface QazaUmriCounts {
+  remaining: Record<ObligatoryKey, number>;
+  completed: Record<ObligatoryKey, number>;
+  lastUpdated: string;
+}
+
+export type TaskPriority = 'critical' | 'important' | 'routine';
+export type TaskCategory = 'Deen' | 'Work' | 'Study' | 'Health' | 'Home' | 'Personal';
+
+export interface TaskSubtask {
+  id: string;
+  title: string;
+  done: boolean;
 }
 
 export interface TaskItem {
@@ -108,6 +155,10 @@ export interface TaskItem {
   note?: string;
   anchorPrayer?: PrayerName | 'any';
   durationMinutes: number;
+  priority: TaskPriority;
+  category: TaskCategory;
+  recurringDaily?: boolean;
+  subtasks: TaskSubtask[];
   completed: boolean;
   completedAt?: string | null;
   reminderTime?: string | null;
