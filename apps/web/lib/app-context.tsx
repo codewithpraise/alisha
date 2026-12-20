@@ -280,17 +280,21 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }));
 
     const missedSet = new Set(salahState.missedSinceLastCheck);
+    const isExcused = Boolean(activePurityCycle);
+    const excusedKindLabel = activePurityCycle?.kind === 'nifas' ? 'Nifas' : 'Hayd';
     syncNativeWidgets({
       updatedAt: Date.now(),
       locationLabel: settings.location.label,
       methodLabel: sch.methodLabel,
       skyPhase: salahState.skyPhase,
-      headline: salahState.headline,
-      shortBadge: salahState.shortBadge,
-      severity: salahState.severity,
+      headline: isExcused ? `Excused · ${excusedKindLabel}` : salahState.headline,
+      shortBadge: isExcused ? `Excused · ${excusedKindLabel}` : salahState.shortBadge,
+      severity: isExcused ? 'preferred' : salahState.severity,
+      excused: isExcused,
+      excusedLabel: excusedKindLabel,
       targetEndMs: salahState.targetEnd.getTime(),
       windowStartMs: salahState.windowStart.getTime(),
-      currentPrayer: salahState.currentPrayer,
+      currentPrayer: isExcused ? null : salahState.currentPrayer,
       nextPrayer: getPrayerLabel(salahState.nextPrayer),
       nextPrayerTimeMs: salahState.nextPrayerTime.getTime(),
       qazaCount: pendingQazaCount,

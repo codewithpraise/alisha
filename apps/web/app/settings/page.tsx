@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { Bell, Calendar, Check, Download, Loader2, MapPin, ShieldCheck, Smartphone, Trash2, Upload } from 'lucide-react';
+import { Bell, Calendar, Check, Download, Globe, Loader2, MapPin, ShieldCheck, Smartphone, Trash2, Upload } from 'lucide-react';
 import { toast } from 'sonner';
 import { useApp } from '@/lib/app-context';
 import { useQuranAudio } from '@/lib/quran-audio-context';
@@ -157,53 +157,122 @@ export default function SettingsPage() {
         arabicWatermark="الإعدادات"
       />
 
-      {/* Install App on Phone Card */}
-      <section className="instrument-card brass-frame rounded-3xl p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-start gap-3.5 min-w-0">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-brass/45 bg-brass/15 text-brass">
-              <Smartphone className="h-5 w-5" />
-            </div>
-            <div className="min-w-0">
-              <h2 className="font-serif text-2xl text-ivory">Install Alisha on Your Phone</h2>
-              <p className="mt-0.5 text-xs leading-relaxed text-muted">
-                {isStandalone
-                  ? 'Alisha is already installed as an app on this device.'
-                  : canInstallPwa
-                  ? 'Add Alisha straight to your home screen for full-screen offline access, faster startup, and live notification center reminders.'
-                  : 'On Android Chrome/Edge: tap menu (⋮) → “Install app” / “Add to Home screen”. On iPhone Safari: tap Share → “Add to Home Screen”.'}
+      {/* Dual Install Options: PWA (Browser App) vs Standalone Offline Android APK */}
+      <section className="space-y-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="font-serif text-2xl text-ivory">Install Alisha on Your Phone</h2>
+          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-brass">
+            Choose Your Edition
+          </span>
+        </div>
+
+        <div className="grid items-stretch gap-4 md:grid-cols-2">
+          {/* Option 1: PWA (Browser-connected Web App) */}
+          <div className="instrument-card flex flex-col justify-between gap-4 rounded-3xl p-5 sm:p-6">
+            <div className="space-y-2.5">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-hairline bg-raised text-ivory">
+                  <Globe className="h-5 w-5 text-brass" />
+                </div>
+                <div className="min-w-0">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+                    Edition 1 · Browser App
+                  </div>
+                  <h3 className="font-serif text-xl leading-tight text-ivory">
+                    Install as PWA
+                  </h3>
+                </div>
+              </div>
+              <p className="text-xs leading-relaxed text-muted">
+                {isStandalone && !isNativeAndroid()
+                  ? 'Alisha is already installed as a browser app on this device.'
+                  : 'Lightweight home-screen web app managed by your browser. Ideal for iPhone (Safari) and quick desktop/mobile updates.'}
               </p>
+              <ul className="space-y-1 text-[11.5px] text-ivory/80">
+                <li>· Works on iPhone, Android & Desktop</li>
+                <li>· Auto-updates silently whenever you visit online</li>
+                <li>· Browser-based notifications while active</li>
+              </ul>
+            </div>
+
+            <div className="flex flex-wrap gap-2 pt-1">
+              {isStandalone && !isNativeAndroid() ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-sacred/45 bg-sacred/14 px-3.5 py-2 text-xs font-semibold text-sacred">
+                  <Check className="h-3.5 w-3.5" /> PWA Installed
+                </span>
+              ) : canInstallPwa ? (
+                <Button
+                  variant="subtle"
+                  size="sm"
+                  onClick={async () => {
+                    const res = await triggerPwaInstall();
+                    if (res === 'accepted') toast.success('Installing Alisha PWA on your device');
+                    else if (res === 'unavailable') toast('Use browser menu → Add to Home screen');
+                  }}
+                >
+                  <Globe className="h-3.5 w-3.5 text-brass" /> Install PWA (Browser)
+                </Button>
+              ) : (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() =>
+                    toast('Android Chrome: ⋮ → Install app · iPhone Safari: Share → Add to Home Screen')
+                  }
+                >
+                  Browser Install Guide
+                </Button>
+              )}
             </div>
           </div>
 
-          <div className="flex shrink-0 flex-wrap gap-2">
-            {isStandalone ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-sacred/45 bg-sacred/14 px-3.5 py-2 text-xs font-semibold text-sacred">
-                <Check className="h-3.5 w-3.5" /> Installed
+          {/* Option 2: Fully Native Standalone Offline Android APK */}
+          <div className="instrument-card brass-frame flex flex-col justify-between gap-4 rounded-3xl p-5 sm:p-6">
+            <div className="space-y-2.5">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-brass/50 bg-brass/15 text-brass">
+                  <Smartphone className="h-5 w-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-brass">
+                    Edition 2 · Fully Offline Native
+                  </div>
+                  <h3 className="font-serif text-xl leading-tight text-ivory">
+                    Android App (APK)
+                  </h3>
+                </div>
+              </div>
+              <p className="text-xs leading-relaxed text-muted">
+                {isNativeAndroid()
+                  ? 'You are running the standalone offline Android app.'
+                  : 'Completely independent from the browser. Every surah, tafsir, hadith, dua, and font is bundled inside — zero internet needed after install.'}
+              </p>
+              <ul className="space-y-1 text-[11.5px] text-ivory/85">
+                <li>· 100% offline after install (~28 MB · all fonts & texts bundled)</li>
+                <li>· Clock-Timer Salah countdown inside the notification center</li>
+                <li>· Exact AlarmManager reminders + 3 native home-screen widgets</li>
+              </ul>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              {isNativeAndroid() ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-sacred/45 bg-sacred/14 px-3.5 py-2 text-xs font-semibold text-sacred">
+                  <Check className="h-3.5 w-3.5" /> Native APK Active
+                </span>
+              ) : (
+                <a
+                  href="/downloads/alisha-android.apk"
+                  download="Alisha-Offline.apk"
+                  onClick={() => toast.success('Downloading Alisha Offline APK')}
+                  className="inline-flex h-9 items-center justify-center gap-2 rounded-full bg-brass px-4 text-xs font-semibold text-brass-contrast shadow-sm transition-colors hover:bg-brass-strong"
+                >
+                  <Download className="h-3.5 w-3.5" /> Download Android APK
+                </a>
+              )}
+              <span className="text-[11px] text-subtle">
+                Android 7.0+ · Allow “Install unknown apps”
               </span>
-            ) : canInstallPwa ? (
-              <Button
-                variant="primary"
-                size="sm"
-                onClick={async () => {
-                  const res = await triggerPwaInstall();
-                  if (res === 'accepted') toast.success('Installing Alisha on your device');
-                  else if (res === 'unavailable') toast('Use browser menu → Add to Home screen');
-                }}
-              >
-                <Download className="h-4 w-4" /> Install App on Phone
-              </Button>
-            ) : (
-              <Button
-                variant="subtle"
-                size="sm"
-                onClick={() =>
-                  toast('Android Chrome: ⋮ → Install app · iPhone Safari: Share → Add to Home Screen')
-                }
-              >
-                How to Install
-              </Button>
-            )}
+            </div>
           </div>
         </div>
       </section>
@@ -254,9 +323,11 @@ export default function SettingsPage() {
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
-          <label className="text-xs text-muted">
+          <label htmlFor="settings-city" className="text-xs text-muted">
             City Preset
             <select
+              id="settings-city"
+              name="settings-city"
               value={PRESET_LOCATIONS.find((l) => l.label === settings.location.label)?.label || ''}
               onChange={(e) => {
                 const found = PRESET_LOCATIONS.find((l) => l.label === e.target.value);
@@ -275,9 +346,11 @@ export default function SettingsPage() {
             </select>
           </label>
 
-          <label className="text-xs text-muted">
+          <label htmlFor="settings-method" className="text-xs text-muted">
             Calculation Method
             <select
+              id="settings-method"
+              name="settings-method"
               value={settings.method}
               onChange={(e) => updateSettings({ ...settings, method: e.target.value as CalcMethodId })}
               className="mt-1.5 h-10 w-full rounded-xl border border-hairline bg-raised px-3 text-sm text-ivory"
@@ -315,6 +388,8 @@ export default function SettingsPage() {
             Clock: {settings.hour12 ? '12-hour' : '24-hour'}
           </button>
           <select
+            id="settings-highlat"
+            name="settings-highlat"
             aria-label="High-latitude rule"
             value={settings.highLatRule || 'auto'}
             onChange={(e) => updateSettings({ ...settings, highLatRule: e.target.value as HighLatRuleId })}
@@ -326,6 +401,8 @@ export default function SettingsPage() {
             <option value="twilight">High Lat: Twilight Angle</option>
           </select>
           <select
+            id="settings-hijri-offset"
+            name="settings-hijri-offset"
             aria-label="Hijri moonsighting offset"
             value={settings.hijriOffsetDays || 0}
             onChange={(e) => updateSettings({ ...settings, hijriOffsetDays: Number(e.target.value) })}
@@ -341,25 +418,31 @@ export default function SettingsPage() {
 
         {/* Manual Coordinates */}
         <div className="grid gap-2 border-t border-hairline/55 pt-4 sm:grid-cols-[1.4fr_0.8fr_0.8fr_auto] items-end">
-          <label className="text-xs text-muted">
+          <label htmlFor="settings-manual-label" className="text-xs text-muted">
             Custom City / Label
             <input
+              id="settings-manual-label"
+              name="settings-manual-label"
               value={manualLabel}
               onChange={(e) => setManualLabel(e.target.value)}
               className="mt-1 h-9 w-full rounded-xl border border-hairline bg-raised px-3 text-xs text-ivory"
             />
           </label>
-          <label className="text-xs text-muted">
+          <label htmlFor="settings-manual-lat" className="text-xs text-muted">
             Latitude
             <input
+              id="settings-manual-lat"
+              name="settings-manual-lat"
               value={manualLat}
               onChange={(e) => setManualLat(e.target.value)}
               className="mt-1 h-9 w-full rounded-xl border border-hairline bg-raised px-3 font-mono text-xs text-ivory"
             />
           </label>
-          <label className="text-xs text-muted">
+          <label htmlFor="settings-manual-lon" className="text-xs text-muted">
             Longitude
             <input
+              id="settings-manual-lon"
+              name="settings-manual-lon"
               value={manualLon}
               onChange={(e) => setManualLon(e.target.value)}
               className="mt-1 h-9 w-full rounded-xl border border-hairline bg-raised px-3 font-mono text-xs text-ivory"
@@ -372,9 +455,11 @@ export default function SettingsPage() {
 
         {/* Qaza Daily Target */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline/55 pt-4 text-xs">
-          <label className="flex items-center gap-3 text-muted">
+          <label htmlFor="settings-qaza-target" className="flex items-center gap-3 text-muted">
             Daily Qaza-e-Umri Target
             <input
+              id="settings-qaza-target"
+              name="settings-qaza-target"
               type="number"
               min={1}
               max={20}
@@ -402,9 +487,11 @@ export default function SettingsPage() {
             { key: 'isfirarForbiddenMinutes', label: 'Isfirar window (m)' },
             { key: 'warningLeadMinutes', label: 'Cutoff warning (m)' },
           ].map((f) => (
-            <label key={f.key} className="text-xs text-muted">
+            <label key={f.key} htmlFor={`settings-window-${f.key}`} className="text-xs text-muted">
               {f.label}
               <input
+                id={`settings-window-${f.key}`}
+                name={`settings-window-${f.key}`}
                 type="number"
                 min={5}
                 max={45}
@@ -427,9 +514,11 @@ export default function SettingsPage() {
           </div>
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
             {(['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'] as const).map((k) => (
-              <label key={k} className="text-[11px] capitalize text-muted">
+              <label key={k} htmlFor={`settings-offset-${k}`} className="text-[11px] capitalize text-muted">
                 {k}
                 <input
+                  id={`settings-offset-${k}`}
+                  name={`settings-offset-${k}`}
                   type="number"
                   min={-30}
                   max={30}
@@ -560,9 +649,11 @@ export default function SettingsPage() {
             <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-sacred">
               Daily Adhkar Reminders
             </div>
-            <label className="flex items-center gap-2 text-xs text-muted">
+            <label htmlFor="settings-sleep-time" className="flex items-center gap-2 text-xs text-muted">
               Sleep Adhkar time
               <input
+                id="settings-sleep-time"
+                name="settings-sleep-time"
                 type="time"
                 value={settings.notifications.sleepReminderTime || '22:30'}
                 onChange={(e) =>
@@ -652,7 +743,7 @@ export default function SettingsPage() {
                         {a.kind}
                       </span>
                     </div>
-                    <div className="mt-0.5 truncate text-[11px] text-muted">{a.body}</div>
+                    <div className="mt-0.5 break-words text-[11px] leading-snug text-muted">{a.body}</div>
                   </div>
                   <span className="shrink-0 font-mono text-[11px] tabular-nums text-brass">
                     {formatClock(new Date(a.at), settings.location.timeZone, settings.hour12)}
@@ -667,9 +758,11 @@ export default function SettingsPage() {
           <div className="mb-2 text-xs font-medium text-muted">Sound per Prayer</div>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
             {(['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'] as PrayerName[]).map((p) => (
-              <label key={p} className="text-[11px] capitalize text-muted">
+              <label key={p} htmlFor={`settings-sound-${p}`} className="text-[11px] capitalize text-muted">
                 {p}
                 <select
+                  id={`settings-sound-${p}`}
+                  name={`settings-sound-${p}`}
                   value={settings.notifications.prayerSound[p]}
                   onChange={(e) =>
                     updateSettings({
@@ -825,9 +918,11 @@ export default function SettingsPage() {
 
         <section className="instrument-card rounded-3xl p-5 sm:p-6 space-y-4">
           <h2 className="font-serif text-2xl text-ivory">Recitation & Arabic Script</h2>
-          <label className="block text-xs text-muted">
+          <label htmlFor="settings-reciter" className="block text-xs text-muted">
             Default Reciter
             <select
+              id="settings-reciter"
+              name="settings-reciter"
               value={settings.audio.defaultReciterId}
               onChange={(e) => audio.setReciterById(e.target.value)}
               className="mt-1.5 h-10 w-full rounded-xl border border-hairline bg-raised px-3 text-sm text-ivory"
@@ -839,9 +934,11 @@ export default function SettingsPage() {
               ))}
             </select>
           </label>
-          <label className="block text-xs text-muted">
+          <label htmlFor="settings-arabic-font" className="block text-xs text-muted">
             Arabic Font (Global)
             <select
+              id="settings-arabic-font"
+              name="settings-arabic-font"
               value={settings.audio.arabicFont || 'scheherazade'}
               onChange={(e) =>
                 updateSettings({
@@ -881,9 +978,11 @@ export default function SettingsPage() {
             </span>
           </button>
           <div className="grid grid-cols-2 gap-3">
-            <label className="block text-xs text-muted">
+            <label htmlFor="settings-speed" className="block text-xs text-muted">
               Default Speed
               <select
+                id="settings-speed"
+                name="settings-speed"
                 value={settings.audio.defaultSpeed || 1}
                 onChange={(e) =>
                   updateSettings({
@@ -898,9 +997,11 @@ export default function SettingsPage() {
                 ))}
               </select>
             </label>
-            <label className="block text-xs text-muted">
+            <label htmlFor="settings-hifz-pause" className="block text-xs text-muted">
               Hifz Pause Mode
               <select
+                id="settings-hifz-pause"
+                name="settings-hifz-pause"
                 value={settings.audio.hifzPauseMode || '0'}
                 onChange={(e) =>
                   updateSettings({
@@ -930,7 +1031,7 @@ export default function SettingsPage() {
                 (settings.audio.showTranslation ?? true) ? 'border-brass/45 bg-brass/10 text-ivory' : 'border-hairline/60 bg-raised/30 text-muted'
               )}
             >
-              <span className="truncate pr-2">Show English</span>
+              <span className="pr-2 leading-snug">Show English</span>
               <span className={cn('shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold', (settings.audio.showTranslation ?? true) ? 'bg-brass text-brass-contrast' : 'bg-raised text-subtle')}>
                 {(settings.audio.showTranslation ?? true) ? 'ON' : 'OFF'}
               </span>
@@ -947,7 +1048,7 @@ export default function SettingsPage() {
                 (settings.audio.showTafsirInline ?? true) ? 'border-brass/45 bg-brass/10 text-ivory' : 'border-hairline/60 bg-raised/30 text-muted'
               )}
             >
-              <span className="truncate pr-2">Inline Tafsir</span>
+              <span className="pr-2 leading-snug">Inline Tafsir</span>
               <span className={cn('shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold', (settings.audio.showTafsirInline ?? true) ? 'bg-brass text-brass-contrast' : 'bg-raised text-subtle')}>
                 {(settings.audio.showTafsirInline ?? true) ? 'ON' : 'OFF'}
               </span>
@@ -996,6 +1097,8 @@ export default function SettingsPage() {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <select
+              id="settings-import-mode"
+              name="settings-import-mode"
               aria-label="Backup import mode"
               value={importMode}
               onChange={(e) => setImportMode(e.target.value as 'merge' | 'replace')}

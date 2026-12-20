@@ -188,7 +188,7 @@ function DuasContent() {
               setHisnChapter(e.target.value);
               setHisnLimit(30);
             }}
-            className="h-11 w-full min-w-0 max-w-full truncate rounded-2xl border border-hairline bg-raised px-4 text-xs text-ivory focus:border-brass focus:outline-none sm:max-w-[280px]"
+            className="h-11 w-full min-w-0 max-w-full rounded-2xl border border-hairline bg-raised px-4 text-xs text-ivory focus:border-brass focus:outline-none sm:max-w-[340px]"
           >
             <option value="all">All 132 Chapters ({hisn.total})</option>
             {hisn.chapters.map((ch) => (

@@ -38,6 +38,7 @@ import {
 import { SolarArcCanvas } from '@/components/salah/SolarArcCanvas';
 import { DayTimelineRibbon } from '@/components/salah/DayTimelineRibbon';
 import { QiblaCompass } from '@/components/salah/QiblaCompass';
+import { SalahChronometer } from '@/components/salah/SalahChronometer';
 import { EditorialHeader } from '@/components/ui/EditorialHeader';
 import { CraftSurface } from '@/components/ui/CraftSurface';
 import { Button } from '@/components/ui/button';
@@ -260,8 +261,22 @@ export default function SalahPage() {
               </span>
             </div>
 
-            <div className="mt-3 font-mono text-5xl font-semibold tabular-nums tracking-tight text-ivory sm:text-6xl">
-              {mounted ? formatCountdown(salahState.remainingSeconds) : '--:--'}
+            <div className="mt-4">
+              {mounted ? (
+                <SalahChronometer
+                  remainingSeconds={salahState.remainingSeconds}
+                  windowStart={salahState.windowStart}
+                  windowEnd={salahState.targetEnd}
+                  nowMs={now.getTime()}
+                  timeZone={tz}
+                  hour12={settings.hour12}
+                  severity={salahState.severity}
+                  excused={Boolean(activePurityCycle)}
+                  excusedLabel={activePurityCycle?.kind === 'nifas' ? 'Nifas' : 'Hayd'}
+                />
+              ) : (
+                <div className="font-mono text-5xl font-semibold text-ivory">--:--:--</div>
+              )}
             </div>
 
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-ivory/85">
@@ -461,9 +476,11 @@ export default function SalahPage() {
               Estimate past missed days (applied equally to all 6 prayers). Or adjust individual prayers directly below.
             </div>
             <div className="flex flex-wrap items-end gap-3 text-xs text-muted">
-              <label>
+              <label htmlFor="umri-bulk-years">
                 Years
                 <input
+                  id="umri-bulk-years"
+                  name="umri-bulk-years"
                   type="number"
                   min={0}
                   max={60}
@@ -472,9 +489,11 @@ export default function SalahPage() {
                   className="ml-2 h-9 w-16 rounded-xl border border-hairline bg-deep px-2 font-mono text-ivory"
                 />
               </label>
-              <label>
+              <label htmlFor="umri-bulk-months">
                 Months
                 <input
+                  id="umri-bulk-months"
+                  name="umri-bulk-months"
                   type="number"
                   min={0}
                   max={11}
@@ -483,9 +502,11 @@ export default function SalahPage() {
                   className="ml-2 h-9 w-16 rounded-xl border border-hairline bg-deep px-2 font-mono text-ivory"
                 />
               </label>
-              <label>
+              <label htmlFor="umri-bulk-days">
                 Days
                 <input
+                  id="umri-bulk-days"
+                  name="umri-bulk-days"
                   type="number"
                   min={0}
                   max={30}
@@ -521,6 +542,8 @@ export default function SalahPage() {
                   <span className="font-mono text-[10px] text-sacred">+{done}</span>
                 </div>
                 <input
+                  id={`umri-rem-${k}`}
+                  name={`umri-rem-${k}`}
                   type="number"
                   min={0}
                   aria-label={`${k} remaining Qaza-e-Umri`}
@@ -528,18 +551,32 @@ export default function SalahPage() {
                   onChange={(e) => setUmri(updateQazaUmriRemaining(k, Number(e.target.value) || 0))}
                   className="h-9 w-full rounded-xl border border-hairline/60 bg-deep px-2 text-center font-mono text-sm font-semibold text-ivory focus:border-brass focus:outline-none"
                 />
-                <Button
-                  variant={salahState.qazaAllowed && rem > 0 ? 'sacred' : 'subtle'}
-                  size="xs"
-                  className="w-full"
-                  disabled={!salahState.qazaAllowed || rem <= 0}
-                  onClick={() => {
-                    setUmri(logQazaUmriDone(k, 1));
-                    toast.success(`Logged 1 Qaza ${k === 'witr' ? 'Witr' : getPrayerLabel(k)}`);
-                  }}
-                >
-                  {!salahState.qazaAllowed ? 'Locked' : rem > 0 ? '-1 Prayed' : 'Clear'}
-                </Button>
+                <div className="flex items-center gap-1.5">
+                  <Button
+                    variant={salahState.qazaAllowed && rem > 0 ? 'sacred' : 'subtle'}
+                    size="xs"
+                    className="min-w-0 flex-1 px-2"
+                    disabled={!salahState.qazaAllowed || rem <= 0}
+                    onClick={() => {
+                      setUmri(logQazaUmriDone(k, 1));
+                      toast.success(`Logged 1 Qaza ${k === 'witr' ? 'Witr' : getPrayerLabel(k)}`);
+                    }}
+                  >
+                    {!salahState.qazaAllowed ? 'Locked' : rem > 0 ? '-1 Prayed' : 'Clear'}
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="xs"
+                    className="shrink-0 px-2.5 font-mono"
+                    aria-label={`Add 1 missed ${k === 'witr' ? 'Witr' : getPrayerLabel(k)}`}
+                    onClick={() => {
+                      setUmri(updateQazaUmriRemaining(k, rem + 1));
+                      toast(`Added +1 missed ${k === 'witr' ? 'Witr' : getPrayerLabel(k)}`);
+                    }}
+                  >
+                    +1
+                  </Button>
+                </div>
               </div>
             );
           })}
@@ -596,12 +633,18 @@ export default function SalahPage() {
         <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-hairline/55 bg-raised/35 p-3 text-xs">
           <span className="text-muted">Log missed prayer:</span>
           <input
+            id="qaza-manual-date"
+            name="qaza-manual-date"
             type="date"
+            aria-label="Missed prayer date"
             value={manualDate}
             onChange={(e) => setManualDate(e.target.value)}
             className="h-8 rounded-lg border border-hairline bg-deep px-2 font-mono text-ivory"
           />
           <select
+            id="qaza-manual-prayer"
+            name="qaza-manual-prayer"
+            aria-label="Missed prayer name"
             value={manualPrayer}
             onChange={(e) => setManualPrayer(e.target.value as ObligatoryKey)}
             className="h-8 rounded-lg border border-hairline bg-deep px-2 text-ivory"

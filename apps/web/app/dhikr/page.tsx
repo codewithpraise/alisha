@@ -172,7 +172,7 @@ function DhikrContent() {
             </button>
           )}
         </div>
-        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {LIFE_SITUATIONS.map((sit) => {
             const active = selectedSituation === sit.id;
             return (
@@ -194,7 +194,7 @@ function DhikrContent() {
                     : 'border-hairline/70 bg-surface/85 text-ivory'
                 )}
               >
-                <div className="truncate text-xs font-semibold">{sit.label}</div>
+                <div className="break-words text-xs font-semibold leading-snug">{sit.label}</div>
                 <div className={cn('text-[10.5px]', active ? 'text-brass-contrast/80' : 'text-muted')}>
                   {sit.dhikrIds.length} adhkar
                 </div>
@@ -308,9 +308,12 @@ function DhikrContent() {
                 className="flex items-center gap-1"
               >
                 <input
+                  id="dhikr-custom-goal"
+                  name="dhikr-custom-goal"
                   type="number"
                   min={1}
                   max={10000}
+                  aria-label="Custom daily dhikr goal"
                   value={customGoalInput}
                   onChange={(e) => setCustomGoalInput(e.target.value)}
                   placeholder="Custom"
@@ -396,18 +399,18 @@ function DhikrContent() {
                     </span>
                   </div>
 
-                  {/* Prominent Arabic Calligraphy */}
+                  {/* Full Arabic Calligraphy — zero truncation */}
                   <p
-                    className="font-arabic-script mt-3 line-clamp-2 text-right text-[22px] leading-[1.9] text-ivory group-hover:text-brass transition-colors"
+                    className="font-arabic-script mt-3 break-words text-right text-[22px] leading-[1.9] text-ivory group-hover:text-brass transition-colors"
                     dir="rtl"
                   >
                     {d.arabic}
                   </p>
 
-                  <div className="mt-2 line-clamp-1 text-xs font-semibold text-brass/90">
+                  <div className="mt-2 break-words text-xs font-semibold leading-snug text-brass/90">
                     {d.transliteration}
                   </div>
-                  <div className="mt-0.5 line-clamp-1 text-[11px] text-muted">
+                  <div className="mt-1 break-words text-[11px] leading-snug text-muted">
                     {d.benefitsCategory}
                   </div>
 

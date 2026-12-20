@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Check,
@@ -174,6 +175,19 @@ export default function TasksPage() {
   };
 
   useEffect(() => () => stopRain(), []);
+
+  // Lock background scroll completely while Focus Studio portal is active
+  useEffect(() => {
+    if (!focusTask) return;
+    const prevOverflow = document.body.style.overflow;
+    const prevTouchAction = document.body.style.touchAction;
+    document.body.style.overflow = 'hidden';
+    document.body.style.touchAction = 'none';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.body.style.touchAction = prevTouchAction;
+    };
+  }, [focusTask]);
 
   useEffect(() => {
     if (!focusTask || !focusRunning) return;
@@ -578,7 +592,7 @@ export default function TasksPage() {
                             >
                               {s.done && <Check className="h-2.5 w-2.5" />}
                             </span>
-                            <span className={cn('truncate', s.done ? 'line-through text-subtle' : 'text-ivory/85')}>
+                            <span className={cn('break-words leading-snug', s.done ? 'line-through text-subtle' : 'text-ivory/85')}>
                               {s.title}
                             </span>
                           </button>
@@ -598,6 +612,8 @@ export default function TasksPage() {
                 {!t.completed && (
                   <div className="flex items-center gap-1.5">
                     <input
+                      id={`subtask-input-${t.id}`}
+                      name={`subtask-${t.id}`}
                       value={subtaskDrafts[t.id] || ''}
                       onChange={(e) => setSubtaskDrafts((p) => ({ ...p, [t.id]: e.target.value }))}
                       onKeyDown={(e) => {
@@ -865,144 +881,156 @@ export default function TasksPage() {
         </div>
       )}
 
-      {/* Full-Screen Focus Studio */}
-      <AnimatePresence>
-        {focusTask && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-y-auto bg-void/98 px-6 py-10 text-center"
-          >
-            <button
-              onClick={closeFocus}
-              className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-hairline text-muted hover:text-ivory"
-              aria-label="Exit focus session"
-            >
-              <X className="h-5 w-5" />
-            </button>
-
-            <p className="text-xs uppercase tracking-[0.2em] text-brass">
-              {focusBreakMode ? 'Rest Window' : 'Focus Studio'}
-            </p>
-            <h2 className="mt-2 max-w-lg font-serif text-3xl text-ivory sm:text-4xl">
-              {focusBreakMode ? 'Step away, breathe & hydrate' : focusTask.title}
-            </h2>
-
-            {/* Duration & Break Presets */}
-            <div className="mt-5 flex flex-wrap justify-center gap-1.5">
-              {FOCUS_DURATIONS.map((m) => (
+      {/* Full-Screen Focus Studio — Portaled to document.body with 100% opaque surface */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {focusTask && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                data-lenis-prevent
+                role="dialog"
+                aria-modal="true"
+                aria-label={focusBreakMode ? 'Rest Window' : `Focus Studio: ${focusTask.title}`}
+                style={{ backgroundColor: 'rgb(var(--bg-rgb))' }}
+                className="fixed inset-0 z-[999] flex flex-col items-center justify-center overflow-y-auto overscroll-contain px-6 py-10 text-center"
+              >
                 <button
-                  key={m}
-                  onClick={() => setFocusPreset(m, false)}
-                  className={cn(
-                    'rounded-full border px-3 py-1 font-mono text-xs',
-                    !focusBreakMode && focusDurationMin === m
-                      ? 'border-brass bg-brass text-brass-contrast font-semibold'
-                      : 'border-hairline text-muted hover:text-ivory'
-                  )}
+                  onClick={closeFocus}
+                  className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-hairline bg-surface text-muted transition-colors hover:border-brass/60 hover:text-ivory"
+                  aria-label="Exit focus session"
                 >
-                  {m}m
+                  <X className="h-5 w-5" />
                 </button>
-              ))}
-              <button
-                onClick={() => setFocusPreset(5, true)}
-                className={cn(
-                  'rounded-full border px-3 py-1 font-mono text-xs',
-                  focusBreakMode
-                    ? 'border-sacred bg-sacred text-sacred-contrast font-semibold'
-                    : 'border-hairline text-muted hover:text-ivory'
-                )}
-              >
-                5m Break
-              </button>
-              <button
-                onClick={toggleRain}
-                className={cn(
-                  'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs',
-                  rainOn ? 'border-brass bg-brass/20 text-brass' : 'border-hairline text-muted hover:text-ivory'
-                )}
-              >
-                {rainOn ? <CloudRain className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-                {rainOn ? 'Soft Rain On' : 'Soft Rain'}
-              </button>
-            </div>
 
-            <div className="relative my-7 flex h-60 w-60 items-center justify-center sm:h-64 sm:w-64">
-              <svg viewBox="0 0 240 240" className="absolute inset-0 h-full w-full -rotate-90">
-                <circle cx="120" cy="120" r="106" fill="none" stroke="rgb(var(--border-rgb))" strokeOpacity="0.45" strokeWidth="4" />
-                <circle
-                  cx="120"
-                  cy="120"
-                  r="106"
-                  fill="none"
-                  stroke={focusBreakMode ? 'rgb(var(--sacred-rgb))' : 'rgb(var(--accent-rgb))'}
-                  strokeWidth="5"
-                  strokeLinecap="round"
-                  strokeDasharray={2 * Math.PI * 106}
-                  strokeDashoffset={
-                    2 * Math.PI * 106 * (focusRemaining / Math.max(1, focusDurationMin * 60))
-                  }
-                  className="transition-[stroke-dashoffset] duration-700 ease-linear"
-                />
-              </svg>
-              <div className="font-mono text-5xl font-semibold tabular-nums tracking-tight text-ivory sm:text-6xl">
-                {formatCountdown(focusRemaining)}
-              </div>
-            </div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-brass">
+                  {focusBreakMode ? 'Rest Window' : 'Focus Studio'}
+                </p>
+                <h2 className="mt-2 max-w-lg break-words font-serif text-3xl leading-tight text-ivory sm:text-4xl">
+                  {focusBreakMode ? 'Step away, breathe & hydrate' : focusTask.title}
+                </h2>
 
-            {/* Live Subtasks inside Focus Studio */}
-            {!focusBreakMode && (focusTask.subtasks || []).length > 0 && (
-              <div className="mb-7 w-full max-w-sm space-y-1.5 rounded-2xl border border-hairline/60 bg-surface/60 p-3.5 text-left">
-                {(focusTask.subtasks || []).map((s) => (
-                  <button
-                    key={s.id}
-                    onClick={() => toggleSubtask(focusTask.id, s.id)}
-                    className="flex w-full items-center gap-2.5 rounded-lg px-2 py-1 text-xs hover:bg-raised/60"
-                  >
-                    <span
+                {/* Duration & Break Presets */}
+                <div className="mt-5 flex flex-wrap justify-center gap-1.5">
+                  {FOCUS_DURATIONS.map((m) => (
+                    <button
+                      key={m}
+                      onClick={() => setFocusPreset(m, false)}
                       className={cn(
-                        'flex h-4 w-4 shrink-0 items-center justify-center rounded border',
-                        s.done ? 'border-sacred bg-sacred text-sacred-contrast' : 'border-muted'
+                        'rounded-full border px-3 py-1 font-mono text-xs transition-colors',
+                        !focusBreakMode && focusDurationMin === m
+                          ? 'border-brass bg-brass text-brass-contrast font-semibold'
+                          : 'border-hairline bg-surface text-muted hover:text-ivory'
                       )}
                     >
-                      {s.done && <Check className="h-3 w-3" />}
-                    </span>
-                    <span className={cn(s.done ? 'line-through text-subtle' : 'text-ivory')}>
-                      {s.title}
-                    </span>
+                      {m}m
+                    </button>
+                  ))}
+                  <button
+                    onClick={() => setFocusPreset(5, true)}
+                    className={cn(
+                      'rounded-full border px-3 py-1 font-mono text-xs transition-colors',
+                      focusBreakMode
+                        ? 'border-sacred bg-sacred text-sacred-contrast font-semibold'
+                        : 'border-hairline bg-surface text-muted hover:text-ivory'
+                    )}
+                  >
+                    5m Break
                   </button>
-                ))}
-              </div>
-            )}
+                  <button
+                    onClick={toggleRain}
+                    className={cn(
+                      'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-colors',
+                      rainOn
+                        ? 'border-brass bg-brass/20 text-brass'
+                        : 'border-hairline bg-surface text-muted hover:text-ivory'
+                    )}
+                  >
+                    {rainOn ? <CloudRain className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+                    {rainOn ? 'Soft Rain On' : 'Soft Rain'}
+                  </button>
+                </div>
 
-            <div className="flex flex-wrap justify-center gap-3">
-              <Button variant="primary" size="lg" onClick={() => setFocusRunning((r) => !r)}>
-                {focusRunning ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-                {focusRunning ? 'Pause' : 'Resume'}
-              </Button>
-              <Button
-                variant="sacred"
-                size="lg"
-                onClick={() => {
-                  if (!focusBreakMode) {
-                    toggleDone(focusTask.id);
-                    const elapsedMin = Math.max(
-                      1,
-                      Math.round((focusDurationMin * 60 - focusRemaining) / 60)
-                    );
-                    addFocusMinutes(dateKey, elapsedMin);
-                  }
-                  closeFocus();
-                  toast.success(focusBreakMode ? 'Back to work' : 'Task completed');
-                }}
-              >
-                <Check className="h-4 w-4" /> {focusBreakMode ? 'Finish Break' : 'Complete Task'}
-              </Button>
-            </div>
-          </motion.div>
+                <div className="relative my-7 flex h-60 w-60 items-center justify-center sm:h-64 sm:w-64">
+                  <svg viewBox="0 0 240 240" className="absolute inset-0 h-full w-full -rotate-90">
+                    <circle cx="120" cy="120" r="106" fill="none" stroke="rgb(var(--border-rgb))" strokeOpacity="0.45" strokeWidth="4" />
+                    <circle
+                      cx="120"
+                      cy="120"
+                      r="106"
+                      fill="none"
+                      stroke={focusBreakMode ? 'rgb(var(--sacred-rgb))' : 'rgb(var(--accent-rgb))'}
+                      strokeWidth="5"
+                      strokeLinecap="round"
+                      strokeDasharray={2 * Math.PI * 106}
+                      strokeDashoffset={
+                        2 * Math.PI * 106 * (focusRemaining / Math.max(1, focusDurationMin * 60))
+                      }
+                      className="transition-[stroke-dashoffset] duration-700 ease-linear"
+                    />
+                  </svg>
+                  <div className="font-mono text-5xl font-semibold tabular-nums tracking-tight text-ivory sm:text-6xl">
+                    {formatCountdown(focusRemaining)}
+                  </div>
+                </div>
+
+                {/* Live Subtasks inside Focus Studio */}
+                {!focusBreakMode && (focusTask.subtasks || []).length > 0 && (
+                  <div className="mb-7 w-full max-w-sm space-y-1.5 rounded-2xl border border-hairline/70 bg-surface p-3.5 text-left">
+                    {(focusTask.subtasks || []).map((s) => (
+                      <button
+                        key={s.id}
+                        onClick={() => toggleSubtask(focusTask.id, s.id)}
+                        className="flex w-full items-start gap-2.5 rounded-lg px-2 py-1.5 text-left text-xs hover:bg-raised/60"
+                      >
+                        <span
+                          className={cn(
+                            'mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border',
+                            s.done ? 'border-sacred bg-sacred text-sacred-contrast' : 'border-muted'
+                          )}
+                        >
+                          {s.done && <Check className="h-3 w-3" />}
+                        </span>
+                        <span className={cn('break-words leading-snug', s.done ? 'line-through text-subtle' : 'text-ivory')}>
+                          {s.title}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                <div className="flex flex-wrap justify-center gap-3">
+                  <Button variant="primary" size="lg" onClick={() => setFocusRunning((r) => !r)}>
+                    {focusRunning ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                    {focusRunning ? 'Pause' : 'Resume'}
+                  </Button>
+                  <Button
+                    variant="sacred"
+                    size="lg"
+                    onClick={() => {
+                      if (!focusBreakMode) {
+                        toggleDone(focusTask.id);
+                        const elapsedMin = Math.max(
+                          1,
+                          Math.round((focusDurationMin * 60 - focusRemaining) / 60)
+                        );
+                        addFocusMinutes(dateKey, elapsedMin);
+                      }
+                      closeFocus();
+                      toast.success(focusBreakMode ? 'Back to work' : 'Task completed');
+                    }}
+                  >
+                    <Check className="h-4 w-4" /> {focusBreakMode ? 'Finish Break' : 'Complete Task'}
+                  </Button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </motion.div>
   );
 }

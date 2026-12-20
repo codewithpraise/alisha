@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'alisha-shell-v4';
-const DATA_CACHE = 'alisha-data-v4';
+const SHELL_CACHE = 'alisha-shell-v5';
+const DATA_CACHE = 'alisha-data-v5';
 
 const APP_SHELL = [
   '/',
@@ -62,6 +62,9 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (url.origin !== self.location.origin) return;
+
+  // Never cache or HTML-fallback binary APK downloads
+  if (url.pathname.startsWith('/downloads/')) return;
 
   // Offline Qur'an/Tafsir/Hadith JSON: cache-first
   if (url.pathname.startsWith('/data/')) {

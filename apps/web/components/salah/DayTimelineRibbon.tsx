@@ -79,7 +79,7 @@ export function DayTimelineRibbon({
       <div className="mt-2 grid grid-cols-3 gap-x-2 gap-y-1.5 text-[10px] sm:grid-cols-6">
         {ticks.map((tk) => (
           <div key={tk.label} className="min-w-0">
-            <div className="truncate font-medium uppercase tracking-wider text-subtle">
+            <div className="break-words font-medium uppercase leading-tight tracking-wider text-subtle">
               {tk.label}
             </div>
             <div className="font-mono text-[11px] tabular-nums text-muted">{tk.t}</div>

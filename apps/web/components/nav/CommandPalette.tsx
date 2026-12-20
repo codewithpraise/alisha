@@ -145,8 +145,8 @@ export function CommandPalette() {
                   className="flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-ivory data-[selected=true]:bg-raised"
                 >
                   <div className="min-w-0 pr-3">
-                    <div className="truncate font-medium">{d.transliteration}</div>
-                    <div className="truncate text-xs text-muted">{d.benefitsCategory}</div>
+                    <div className="break-words font-medium leading-snug">{d.transliteration}</div>
+                    <div className="break-words text-xs text-muted">{d.benefitsCategory}</div>
                   </div>
                   <span className="shrink-0 font-mono text-[11px] text-brass">
                     {d.rootLetters}
@@ -167,7 +167,7 @@ export function CommandPalette() {
                   className="flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-ivory data-[selected=true]:bg-raised"
                 >
                   <div className="min-w-0 pr-3">
-                    <div className="truncate font-medium">
+                    <div className="break-words font-medium leading-snug">
                       {n.num}. {n.en} — {n.meaning}
                     </div>
                   </div>

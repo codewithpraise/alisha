@@ -28,8 +28,9 @@ import { getPrayerLabel } from '@/lib/salah-engine';
 import { getTodayDhikrCounts, loadTasks, saveTasks } from '@/lib/storage';
 import { SolarArcCanvas } from '@/components/salah/SolarArcCanvas';
 import { DayTimelineRibbon } from '@/components/salah/DayTimelineRibbon';
+import { SalahChronometer } from '@/components/salah/SalahChronometer';
 import { Button } from '@/components/ui/button';
-import { cn, formatClock, formatCountdown } from '@/lib/utils';
+import { cn, formatClock } from '@/lib/utils';
 import type { ObligatoryKey, TaskItem } from '@/lib/types';
 
 export default function TodayPage() {
@@ -121,7 +122,7 @@ export default function TodayPage() {
   };
 
   const exploreItems = [
-    { href: '/duas', title: 'Duas', ar: 'الأدعية', sub: '386+ Sahih, 40 Rabbana & Hisn al-Muslim', icon: ScrollText },
+    { href: '/duas', title: 'Duas', ar: 'الأدعية', sub: 'Sahih, 40 Rabbana, Rizq & Hisn al-Muslim', icon: ScrollText },
     { href: '/hadith', title: 'Hadith', ar: 'الحديث', sub: '37,000+ records & 761 explained', icon: Scale },
     { href: '/knowledge', title: 'History & Deen', ar: 'التاريخ', sub: 'Prophets, Seerah, Golden Age & Madhhabs', icon: Landmark },
     { href: '/names', title: '99 Names', ar: 'الأسماء', sub: 'Asma al-Husna & contemplation', icon: MoonStar },
@@ -152,9 +153,9 @@ export default function TodayPage() {
             <span className={cn('font-semibold', eyebrowTone)}>
               {mounted ? (excused ? `Excused · ${activePurityCycle?.kind === 'nifas' ? 'Nifas' : 'Hayd'}` : salahState.shortBadge) : 'Salah'}
             </span>
-            <Link href="/salah" className="inline-flex min-w-0 items-center gap-1 text-muted">
+            <Link href="/salah" className="inline-flex items-center gap-1 text-right text-muted">
               <MapPin className="h-3 w-3 shrink-0 text-brass" />
-              <span className="truncate">{mounted ? settings.location.label.split(',')[0] : ''}</span>
+              <span className="break-words">{mounted ? settings.location.label.split(',')[0] : ''}</span>
             </Link>
           </div>
 
@@ -162,17 +163,28 @@ export default function TodayPage() {
             {mounted ? (excused ? 'Rest & Dhikr' : salahState.headline) : 'Alisha'}
           </h1>
 
-          <div className="mt-3 flex flex-wrap items-baseline gap-3">
-            <span className="font-mono text-[28px] font-normal leading-none tabular-nums tracking-tight text-brass">
-              {mounted ? (excused ? 'No Qaza' : formatCountdown(salahState.remainingSeconds)) : '--:--'}
-            </span>
-            <span className="text-[11px] text-muted">
-              {mounted
-                ? excused
-                  ? 'prayers paused cleanly'
-                  : `next: ${getPrayerLabel(salahState.nextPrayer)} · ${formatClock(salahState.nextPrayerTime, tz, settings.hour12)}`
-                : ''}
-            </span>
+          <div className="mt-4">
+            {mounted ? (
+              <SalahChronometer
+                remainingSeconds={salahState.remainingSeconds}
+                windowStart={salahState.windowStart}
+                windowEnd={salahState.targetEnd}
+                nowMs={now.getTime()}
+                timeZone={tz}
+                hour12={settings.hour12}
+                severity={salahState.severity}
+                excused={excused}
+                excusedLabel={activePurityCycle?.kind === 'nifas' ? 'Nifas' : 'Hayd'}
+                compact
+              />
+            ) : (
+              <span className="font-mono text-3xl text-brass">--:--:--</span>
+            )}
+            {mounted && !excused && (
+              <p className="mt-2 text-[11px] text-muted">
+                Next: {getPrayerLabel(salahState.nextPrayer)} · {formatClock(salahState.nextPrayerTime, tz, settings.hour12)}
+              </p>
+            )}
           </div>
 
           <p className="mt-2 text-[11px] text-subtle">
@@ -369,22 +381,27 @@ export default function TodayPage() {
               {mounted ? (excused ? 'Rest & Dhikr' : salahState.headline) : 'Alisha'}
             </motion.h1>
 
-            <div className="mt-6 flex flex-wrap items-baseline gap-5">
-              <span className="font-mono text-[clamp(1.75rem,2.9vw,2.45rem)] font-normal leading-none tabular-nums tracking-tight text-brass">
-                {mounted ? (excused ? 'No Qaza' : formatCountdown(salahState.remainingSeconds)) : '--:--'}
-              </span>
-              <div className="text-xs leading-relaxed text-muted">
-                {excused ? (
-                  <div className="text-sacred">All prayers skipped cleanly during this cycle.</div>
-                ) : (
-                  <>
-                    <div>until window closes</div>
-                    <div className="text-ivory/85">
-                      Next: {mounted ? `${getPrayerLabel(salahState.nextPrayer)} · ${formatClock(salahState.nextPrayerTime, tz, settings.hour12)}` : '--:--'}
-                    </div>
-                  </>
-                )}
-              </div>
+            <div className="mt-6">
+              {mounted ? (
+                <SalahChronometer
+                  remainingSeconds={salahState.remainingSeconds}
+                  windowStart={salahState.windowStart}
+                  windowEnd={salahState.targetEnd}
+                  nowMs={now.getTime()}
+                  timeZone={tz}
+                  hour12={settings.hour12}
+                  severity={salahState.severity}
+                  excused={excused}
+                  excusedLabel={activePurityCycle?.kind === 'nifas' ? 'Nifas' : 'Hayd'}
+                />
+              ) : (
+                <span className="font-mono text-4xl text-brass">--:--:--</span>
+              )}
+              {mounted && !excused && (
+                <div className="mt-2.5 text-xs text-muted">
+                  Next: <span className="text-ivory/90">{getPrayerLabel(salahState.nextPrayer)} · {formatClock(salahState.nextPrayerTime, tz, settings.hour12)}</span>
+                </div>
+              )}
             </div>
 
             <p className="mt-6 max-w-xl border-l border-brass/55 pl-4 text-sm leading-relaxed text-muted">
@@ -457,7 +474,7 @@ export default function TodayPage() {
                   className="group flex min-w-0 flex-col items-start px-3 py-1 text-left transition-colors hover:bg-brass/[0.04]"
                 >
                   <div className="flex w-full items-center justify-between gap-1">
-                    <span className={cn('truncate text-xs font-semibold', isCur ? 'text-brass' : 'text-ivory')}>
+                    <span className={cn('text-xs font-semibold', isCur ? 'text-brass' : 'text-ivory')}>
                       {p.key === 'witr' ? 'Witr' : getPrayerLabel(p.key)}
                     </span>
                     {done && <Check className="h-3.5 w-3.5 shrink-0 text-sacred" />}
@@ -584,10 +601,15 @@ export default function TodayPage() {
                       {String(idx + 1).padStart(2, '0')}
                     </span>
                     <Icon className="h-4 w-4 shrink-0 text-brass/80 group-hover:text-brass transition-colors" />
-                    <span className="font-serif text-2xl text-ivory group-hover:translate-x-1 transition-transform duration-200">
-                      {tile.title}
-                    </span>
-                    <span className="hidden truncate text-xs text-muted lg:inline">
+                    <div className="min-w-0">
+                      <div className="font-serif text-2xl leading-tight text-ivory group-hover:translate-x-1 transition-transform duration-200">
+                        {tile.title}
+                      </div>
+                      <div className="mt-0.5 text-xs leading-snug text-muted lg:hidden">
+                        {tile.sub}
+                      </div>
+                    </div>
+                    <span className="hidden text-xs leading-snug text-muted lg:inline">
                       — {tile.sub}
                     </span>
                   </div>

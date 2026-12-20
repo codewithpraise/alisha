@@ -491,7 +491,7 @@ export default function HadithPage() {
                   setVisibleLimit(PAGE_SIZE);
                 }}
                 aria-label="Select book chapter"
-                className="h-11 w-full min-w-0 max-w-full truncate rounded-2xl border border-hairline bg-raised px-4 text-xs text-ivory focus:border-brass focus:outline-none sm:max-w-[260px]"
+                className="h-11 w-full min-w-0 max-w-full rounded-2xl border border-hairline bg-raised px-4 text-xs text-ivory focus:border-brass focus:outline-none sm:max-w-[340px]"
               >
                 <option value="all">All Books ({collection.total.toLocaleString()})</option>
                 {Object.entries(collection.sections || {})

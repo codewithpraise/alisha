@@ -204,9 +204,11 @@ export default function PurityPage() {
                 </div>
 
                 <div className="flex flex-wrap items-end gap-3 text-xs text-muted">
-                  <label>
+                  <label htmlFor="purity-kind">
                     Type
                     <select
+                      id="purity-kind"
+                      name="purity-kind"
                       value={startKind}
                       onChange={(e) => setStartKind(e.target.value as 'hayd' | 'nifas')}
                       className="mt-1 block h-10 rounded-xl border border-hairline bg-raised px-3 text-sm text-ivory"
@@ -215,18 +217,22 @@ export default function PurityPage() {
                       <option value="nifas">Post-Natal (Nifas)</option>
                     </select>
                   </label>
-                  <label>
+                  <label htmlFor="purity-start-date">
                     Start Date
                     <input
+                      id="purity-start-date"
+                      name="purity-start-date"
                       type="date"
                       value={startDateInput}
                       onChange={(e) => setStartDateInput(e.target.value)}
                       className="mt-1 block h-10 rounded-xl border border-hairline bg-raised px-3 font-mono text-xs text-ivory"
                     />
                   </label>
-                  <label className="min-w-[180px] flex-1">
+                  <label htmlFor="purity-note" className="min-w-[180px] flex-1">
                     Optional Note
                     <input
+                      id="purity-note"
+                      name="purity-note"
                       value={noteInput}
                       onChange={(e) => setNoteInput(e.target.value)}
                       placeholder="Symptoms, pain level, reminder…"
@@ -264,8 +270,9 @@ export default function PurityPage() {
               </div>
               <div className="flex flex-wrap gap-2 pt-2">
                 <Button
-                  variant="sacred"
+                  variant={totalQazaFastsOwed > 0 ? 'sacred' : 'outline'}
                   size="xs"
+                  className={totalQazaFastsOwed <= 0 ? 'disabled:opacity-75 disabled:text-muted' : undefined}
                   disabled={totalQazaFastsOwed <= 0}
                   onClick={() => {
                     savePurityState({ ...state, qazaFastsCleared: state.qazaFastsCleared + 1 });

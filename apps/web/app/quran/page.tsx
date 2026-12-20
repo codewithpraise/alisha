@@ -779,8 +779,8 @@ function QuranContent() {
                     {s.id}
                   </span>
                   <div className="min-w-0">
-                    <div className="truncate text-sm font-semibold text-ivory">{s.nameSimple}</div>
-                    <div className="truncate text-xs text-muted">
+                    <div className="break-words text-sm font-semibold leading-snug text-ivory">{s.nameSimple}</div>
+                    <div className="break-words text-xs leading-snug text-muted">
                       {s.englishTitle} · {s.versesCount}v
                     </div>
                   </div>

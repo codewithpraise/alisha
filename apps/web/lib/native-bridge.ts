@@ -146,6 +146,8 @@ export interface NativeWidgetSyncPayload {
   headline: string;
   shortBadge: string;
   severity: string;
+  excused?: boolean;
+  excusedLabel?: string;
   targetEndMs: number;
   windowStartMs: number;
   currentPrayer: ObligatoryKey | null;

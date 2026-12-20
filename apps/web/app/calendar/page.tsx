@@ -364,9 +364,11 @@ export default function CalendarPage() {
                   </p>
                 ) : (
                   <div className="space-y-3 border-t border-hairline/45 pt-3">
-                    <label className="block text-xs text-muted">
+                    <label htmlFor="calendar-fast-kind" className="block text-xs text-muted">
                       Fast Type
                       <select
+                        id="calendar-fast-kind"
+                        name="calendar-fast-kind"
                         value={selectedEntry?.kind || chosenKind}
                         onChange={(e) => setChosenKind(e.target.value as FastKind)}
                         className="mt-1 h-9 w-full rounded-xl border border-hairline bg-raised px-3 text-xs text-ivory"

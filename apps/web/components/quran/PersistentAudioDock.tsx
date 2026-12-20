@@ -67,8 +67,8 @@ export function PersistentAudioDock() {
       <div className="fixed bottom-[88px] right-3 z-40 left-3 md:left-auto md:bottom-5 md:right-6 md:w-80">
         <div className="instrument-card flex items-center justify-between gap-3 rounded-2xl px-4 py-2.5">
           <div className="min-w-0 flex-1">
-            <div className="truncate text-xs font-semibold text-brass">{audio.companion.title}</div>
-            <div className="mt-0.5 truncate text-[11px] text-muted">{audio.companion.subtitle}</div>
+            <div className="break-words text-xs font-semibold leading-snug text-brass">{audio.companion.title}</div>
+            <div className="mt-0.5 break-words text-[11px] text-muted">{audio.companion.subtitle}</div>
             <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-raised">
               <div className="h-full rounded-full bg-brass transition-all duration-1000" style={{ width: `${pct}%` }} />
             </div>
@@ -133,8 +133,8 @@ export function PersistentAudioDock() {
                 </div>
 
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="truncate text-sm font-semibold text-ivory">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                    <span className="break-words text-sm font-semibold leading-tight text-ivory">
                       {audio.surahName} · {audio.currentAyah}
                     </span>
                     {audio.inHifzPause && (
@@ -152,7 +152,7 @@ export function PersistentAudioDock() {
                       </span>
                     )}
                   </div>
-                  <div className="truncate text-xs text-muted">
+                  <div className="break-words text-xs leading-snug text-muted">
                     {audio.reciter.name}
                     {audio.error ? ` · ${audio.error}` : ''}
                   </div>
@@ -543,7 +543,7 @@ export function PersistentAudioDock() {
                         )}
                       >
                         <div className="min-w-0 pr-2">
-                          <div className="truncate text-sm font-medium">{r.name}</div>
+                          <div className="break-words text-sm font-medium leading-snug">{r.name}</div>
                           <div className="text-[11px] text-subtle">
                             {r.style} · {r.bitrateLabel}
                           </div>

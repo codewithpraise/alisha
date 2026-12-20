@@ -237,7 +237,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           ) : (
             <>
               <div className="min-w-0 pr-2">
-                <div className="truncate text-xs font-semibold">
+                <div className="break-words text-xs font-semibold leading-snug">
                   {mounted ? (excused ? `Excused · ${activePurityCycle?.kind === 'nifas' ? 'Nifas' : 'Hayd'}` : salahState.shortBadge) : 'Salah'}
                 </div>
                 <div className="mt-0.5 font-mono text-[11px] tabular-nums opacity-90">
@@ -255,12 +255,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         <nav
           data-lenis-prevent
-          className="min-h-0 flex-1 space-y-5 overflow-y-auto overflow-x-hidden overscroll-contain pr-0.5"
+          className="min-h-0 flex-1 space-y-3.5 overflow-y-auto overflow-x-hidden overscroll-contain pr-0.5"
           aria-label="Main navigation"
         >
           <div>
             {!collapsed && (
-              <div className="mb-1.5 px-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-subtle">
+              <div className="mb-1 px-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-subtle">
                 Daily
               </div>
             )}
@@ -274,7 +274,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     href={item.href}
                     title={item.label}
                     className={cn(
-                      'relative flex items-center rounded-xl py-2.5 text-sm font-medium transition-colors',
+                      'relative flex items-center rounded-xl py-1.5 text-[13.5px] font-medium transition-colors',
                       collapsed ? 'justify-center px-0' : 'gap-3 px-3',
                       active ? 'text-ivory' : 'text-muted hover:bg-raised/45 hover:text-ivory'
                     )}
@@ -287,7 +287,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       />
                     )}
                     <Icon className={cn('relative z-10 h-4 w-4 shrink-0', active && 'text-brass')} />
-                    {!collapsed && <span className="relative z-10 truncate">{item.label}</span>}
+                    {!collapsed && <span className="relative z-10 leading-snug">{item.label}</span>}
                   </Link>
                 );
               })}
@@ -296,7 +296,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           <div>
             {!collapsed && (
-              <div className="mb-1.5 px-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-subtle">
+              <div className="mb-1 px-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-subtle">
                 Knowledge & Heart
               </div>
             )}
@@ -310,7 +310,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     href={item.href}
                     title={item.label}
                     className={cn(
-                      'relative flex items-center rounded-xl py-2 text-[13.5px] font-medium transition-colors',
+                      'relative flex items-center rounded-xl py-1.5 text-[13px] font-medium transition-colors',
                       collapsed ? 'justify-center px-0' : 'gap-3 px-3',
                       active ? 'text-ivory' : 'text-muted hover:bg-raised/45 hover:text-ivory'
                     )}
@@ -323,7 +323,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       />
                     )}
                     <Icon className={cn('relative z-10 h-4 w-4 shrink-0', active && 'text-brass')} />
-                    {!collapsed && <span className="relative z-10 truncate">{item.label}</span>}
+                    {!collapsed && <span className="relative z-10 leading-snug">{item.label}</span>}
                   </Link>
                 );
               })}
@@ -331,7 +331,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </nav>
 
-        <div className="mt-4 space-y-1.5 border-t border-hairline/45 pt-3">
+        <div className="mt-3 space-y-1 border-t border-hairline/45 pt-2.5">
           <button
             onClick={() => setSearchOpen(true)}
             title="Search (⌘K)"
@@ -351,20 +351,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             )}
           </button>
 
-          <Link
-            href="/settings"
-            title="Settings"
-            className={cn(
-              'flex items-center rounded-xl py-2.5 text-sm font-medium transition-colors',
-              collapsed ? 'justify-center px-0' : 'gap-3 px-3',
-              isActivePath(pathname, '/settings')
-                ? 'border border-brass/35 bg-brass/14 text-brass'
-                : 'text-muted hover:bg-raised/55 hover:text-ivory'
-            )}
-          >
-            <Settings className="h-4 w-4 shrink-0" />
-            {!collapsed && <span className="truncate">Settings</span>}
-          </Link>
+        <Link
+          href="/settings"
+          title="Settings"
+          className={cn(
+            'flex items-center rounded-xl py-2 text-[13.5px] font-medium transition-colors',
+            collapsed ? 'justify-center px-0' : 'gap-3 px-3',
+            isActivePath(pathname, '/settings')
+              ? 'border border-brass/35 bg-brass/14 text-brass'
+              : 'text-muted hover:bg-raised/55 hover:text-ivory'
+          )}
+        >
+          <Settings className="h-4 w-4 shrink-0" />
+          {!collapsed && <span className="leading-snug">Settings</span>}
+        </Link>
         </div>
       </motion.aside>
 
@@ -392,11 +392,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <Link
               href={excused ? '/purity' : '/salah'}
               className={cn(
-                'flex min-w-0 max-w-[164px] items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10.5px] font-semibold',
+                'flex min-w-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10.5px] font-semibold leading-none',
                 pillColor
               )}
             >
-              <span className="truncate">
+              <span className="whitespace-nowrap">
                 {mounted ? (excused ? 'Excused' : salahState.shortBadge) : 'Salah'}
               </span>
               <span className="shrink-0 font-mono tabular-nums">
@@ -606,7 +606,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   />
                 )}
                 <Icon className="relative z-10 h-[18px] w-[18px] shrink-0" />
-                <span className="relative z-10 max-w-full truncate">{item.label}</span>
+                <span className="relative z-10 leading-none">{item.label}</span>
               </Link>
             );
           })}

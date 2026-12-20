@@ -37,7 +37,7 @@ export function EditorialHeader({
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="inline-block h-[1px] w-7 origin-left bg-brass/80"
             />
-            <p className="truncate text-[11px] font-medium uppercase tracking-[0.2em] text-brass">
+            <p className="break-words text-[11px] font-medium uppercase tracking-[0.2em] text-brass">
               {eyebrow}
             </p>
           </div>
