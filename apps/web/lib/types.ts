@@ -84,11 +84,23 @@ export interface AudioSettings {
   defaultSpeed: number;
   hifzPauseMode: '0' | '2' | '5' | 'auto';
   showTransliteration: boolean;
+  showTranslation: boolean;
+  showTafsirInline: boolean;
   showWordByWord: boolean;
   arabicScale: 'sm' | 'md' | 'lg' | 'xl';
   arabicFont: ArabicFontId;
   tajweedColors: boolean;
   autoScroll: boolean;
+}
+
+export interface QuranPlannerItem {
+  id: string;
+  title: string;
+  surah: number;
+  ayah: number;
+  windowLabel: string;
+  note: string;
+  isCustom?: boolean;
 }
 
 export interface VisualCustomization {

@@ -21,6 +21,7 @@ import {
   setDhikrCount,
 } from '@/lib/storage';
 import { TasbihInstrument } from '@/components/dhikr/TasbihInstrument';
+import { CraftSurface } from '@/components/ui/CraftSurface';
 import { EditorialHeader } from '@/components/ui/EditorialHeader';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -328,12 +329,12 @@ function DhikrContent() {
         </section>
       </div>
 
-      {/* Browse All Filtered Adhkar */}
+      {/* Browse All Filtered Adhkar — Prominent Arabic Script + items-start (zero blank stretch!) */}
       <section>
         <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-muted">
           Collection ({filteredList.length})
         </h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {filteredList.map((d) => {
             const c = counts[d.id] || 0;
             const g = goals[d.id] || d.targetDaily;
@@ -345,27 +346,43 @@ function DhikrContent() {
                   setSelectedId(d.id);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className={cn(
-                  'instrument-card flex flex-col justify-between rounded-2xl p-4 text-left transition-all hover:border-brass/55',
-                  active && 'border-brass/75 bg-brass/10'
-                )}
+                className="block w-full text-left"
               >
-                <div>
+                <CraftSurface
+                  className={cn(
+                    'rounded-2xl p-4 transition-colors',
+                    active && 'border-brass/75 bg-brass/10'
+                  )}
+                >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-[10px] text-brass">{d.rootLetters}</span>
-                    <span className="font-mono text-[11px] tabular-nums text-muted">
+                    <span className={cn('rounded-full border px-2 py-0.5 font-mono text-[10px] tabular-nums', c >= g ? 'border-sacred/45 bg-sacred/14 text-sacred' : 'border-hairline/70 text-muted')}>
                       {c}/{g}
                     </span>
                   </div>
-                  <div className="mt-2 font-semibold text-ivory">{d.transliteration}</div>
-                  <div className="mt-1 line-clamp-2 text-xs text-muted">{d.benefitsCategory}</div>
-                </div>
-                <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-raised">
-                  <div
-                    className={cn('h-full rounded-full transition-all', c >= g ? 'bg-sacred' : 'bg-brass')}
-                    style={{ width: `${Math.min(100, (c / Math.max(1, g)) * 100)}%` }}
-                  />
-                </div>
+
+                  {/* Prominent Arabic Calligraphy */}
+                  <p
+                    className="font-arabic-script mt-3 line-clamp-2 text-right text-[22px] leading-[1.9] text-ivory group-hover:text-brass transition-colors"
+                    dir="rtl"
+                  >
+                    {d.arabic}
+                  </p>
+
+                  <div className="mt-2 line-clamp-1 text-xs font-semibold text-brass/90">
+                    {d.transliteration}
+                  </div>
+                  <div className="mt-0.5 line-clamp-1 text-[11px] text-muted">
+                    {d.benefitsCategory}
+                  </div>
+
+                  <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-raised">
+                    <div
+                      className={cn('h-full rounded-full transition-all duration-300', c >= g ? 'bg-sacred' : 'bg-brass')}
+                      style={{ width: `${Math.min(100, (c / Math.max(1, g)) * 100)}%` }}
+                    />
+                  </div>
+                </CraftSurface>
               </button>
             );
           })}

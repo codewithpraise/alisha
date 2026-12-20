@@ -10,6 +10,7 @@ import type {
   ObligatoryKey,
   QazaLedgerItem,
   QazaUmriCounts,
+  QuranPlannerItem,
   SakinahSession,
   TaskItem,
 } from './types';
@@ -38,6 +39,7 @@ const KEYS = {
   akhlaqLogs: 'alisha_v1_akhlaq_logs',
   sakinahSessions: 'alisha_v1_sakinah_sessions',
   routineChecks: 'alisha_v1_routine_checks',
+  quranPlanner: 'alisha_v1_quran_planner',
   focusMinutes: 'alisha_v1_focus_minutes',
   offlineSurahs: 'alisha_v1_offline_audio',
   lastRolloverDate: 'alisha_v1_last_rollover',
@@ -97,7 +99,9 @@ export const DEFAULT_SETTINGS: AppSettings = {
     defaultSpeed: 1,
     hifzPauseMode: '0',
     showTransliteration: false,
-    showWordByWord: false,
+    showTranslation: true,
+    showTafsirInline: true,
+    showWordByWord: true,
     arabicScale: 'md',
     arabicFont: 'scheherazade',
     tajweedColors: true,
@@ -618,7 +622,31 @@ export function toggleHadithBookmark(id: string): string[] {
   return next;
 }
 
-// Routine planner checks
+// Routine planner checks & customizable Surah Daily Planner
+export const DEFAULT_QURAN_PLANNER: QuranPlannerItem[] = [
+  { id: 'mulk_night', title: 'Surah Al-Mulk — Nightly Protection', surah: 67, ayah: 1, windowLabel: 'Before Sleep', note: '30 verses before sleep (Tirmidhi 2891).' },
+  { id: 'sajdah_night', title: 'Surah As-Sajdah — Paired Night Recitation', surah: 32, ayah: 1, windowLabel: 'Before Sleep', note: 'The Prophet ﷺ did not sleep until reciting As-Sajdah & Al-Mulk (Tirmidhi 2892).' },
+  { id: 'waqiah_maghrib', title: 'Surah Al-Waqi’ah — Rizq & Al-Muqarrabun', surah: 56, ayah: 1, windowLabel: 'After Maghrib', note: 'Reflects on the three groups incl. the foremost of Jannah (al-Muqarrabun). Widely practiced after Maghrib; note scholars discuss the chain of the specific poverty narration (Ibn Mas’ud).' },
+  { id: 'muminun_firdaus', title: 'Surah Al-Mu’minun (23:1–11) — Inheritors of Al-Firdaus', surah: 23, ayah: 1, windowLabel: 'After Fajr', note: 'Seven concrete character traits promised Jannat al-Firdaus directly in the Qur’an.' },
+  { id: 'furqan_ibad', title: 'Surah Al-Furqan (25:63–77) — ‘Ibad ar-Rahman', surah: 25, ayah: 63, windowLabel: 'Daily Study', note: 'Qualities of the servants of the Most Merciful rewarded with the lofty chamber (al-ghurfah) of Paradise.' },
+  { id: 'kursi_salah', title: 'Ayat al-Kursi (2:255) — After Every Fard Prayer', surah: 2, ayah: 255, windowLabel: 'Post-Salah', note: 'Whoever recites it after every obligatory prayer has nothing between him and Paradise except death (Nasa’i al-Kubra 9928).' },
+  { id: 'baqarah_last', title: 'Al-Baqarah 2:285–286 — Night Sufficiency', surah: 2, ayah: 285, windowLabel: 'Before Sleep', note: 'Closing two verses suffice the believer through the night (Bukhari 5009).' },
+  { id: 'rahman_gratitude', title: 'Surah Ar-Rahman — Gratitude & Two Gardens', surah: 55, ayah: 1, windowLabel: 'After Fajr', note: 'Describes Paradise in vivid detail and anchors gratitude.' },
+  { id: 'yasin_morning', title: 'Surah Ya-Sin — Heart & Perspective', surah: 36, ayah: 1, windowLabel: 'Morning', note: 'Widely recited after Fajr for reflection on resurrection and Allah’s signs.' },
+  { id: 'fajr_mutmainnah', title: 'Surah Al-Fajr (89:27–30) — The Tranquil Soul', surah: 89, ayah: 27, windowLabel: 'Anytime', note: '“O reassured soul, return to your Lord... and enter My Paradise.”' },
+  { id: 'kahf_friday', title: 'Surah Al-Kahf — Friday Light', surah: 18, ayah: 1, windowLabel: 'Jumu’ah', note: 'Illuminates between the two Fridays (Hakim / Bayhaqi).' },
+  { id: 'tri_protect', title: 'Al-Mu’awwidhat (112–114) — Shield 3×', surah: 112, ayah: 1, windowLabel: 'Morning & Evening', note: 'Three times morning, evening & before sleep (Abu Dawud 5082).' },
+];
+
+export function loadQuranPlannerItems(): QuranPlannerItem[] {
+  const saved = readJson<QuranPlannerItem[] | null>(KEYS.quranPlanner, null);
+  if (!saved || !Array.isArray(saved) || saved.length === 0) return DEFAULT_QURAN_PLANNER;
+  return saved;
+}
+export function saveQuranPlannerItems(items: QuranPlannerItem[]): void {
+  writeJson(KEYS.quranPlanner, items);
+}
+
 export function loadRoutineChecks(): Record<string, boolean> {
   return readJson<Record<string, boolean>>(KEYS.routineChecks, {});
 }

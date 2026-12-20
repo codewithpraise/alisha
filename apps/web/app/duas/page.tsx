@@ -3,9 +3,11 @@
 import { Suspense, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { Bookmark, Copy, Play, Search } from 'lucide-react';
+import { Bookmark, Copy, Loader2, Play, Search } from 'lucide-react';
 import { toast } from 'sonner';
 import { CURATED_DUAS, DUA_CATEGORIES } from '@/lib/adhkar-knowledge';
+import { RABBANA_DUAS } from '@/lib/extra-duas';
+import { fetchHisnDuas, type HisnData } from '@/lib/offline-data';
 import { useQuranAudio } from '@/lib/quran-audio-context';
 import { loadDuaBookmarks, toggleDuaBookmark } from '@/lib/storage';
 import { EditorialHeader } from '@/components/ui/EditorialHeader';
@@ -13,9 +15,18 @@ import { CraftSurface } from '@/components/ui/CraftSurface';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
+const ALL_CURATED = [...CURATED_DUAS, ...RABBANA_DUAS];
+const ALL_CATEGORIES = [
+  ...DUA_CATEGORIES.slice(0, 2),
+  { id: 'rabbana_quranic', name: '40 Rabbana (Qur’an)', nameAr: 'ربنا' },
+  ...DUA_CATEGORIES.slice(2),
+];
+
 function DuasContent() {
   const params = useSearchParams();
   const audio = useQuranAudio();
+
+  const [mode, setMode] = useState<'curated' | 'hisn'>('curated');
   const [category, setCategory] = useState('all');
   const [query, setQuery] = useState('');
   const [savedOnly, setSavedOnly] = useState(false);
@@ -23,15 +34,32 @@ function DuasContent() {
   const [showTranslit, setShowTranslit] = useState(true);
   const [arabicSize, setArabicSize] = useState<'md' | 'lg' | 'xl'>('md');
 
+  // Hisn al-Muslim (132 chapters, 267 authentic supplications offline!)
+  const [hisn, setHisn] = useState<HisnData | null>(null);
+  const [hisnChapter, setHisnChapter] = useState<string>('all');
+  const [hisnLimit, setHisnLimit] = useState(30);
+  const [loadingHisn, setLoadingHisn] = useState(false);
+
   useEffect(() => {
     setSavedIds(loadDuaBookmarks());
     const q = params.get('q');
     if (q) setQuery(q);
   }, [params]);
 
-  const filtered = useMemo(() => {
+  useEffect(() => {
+    if (mode !== 'hisn' || hisn) return;
+    setLoadingHisn(true);
+    fetchHisnDuas()
+      .then((d) => {
+        setHisn(d);
+        setLoadingHisn(false);
+      })
+      .catch(() => setLoadingHisn(false));
+  }, [mode, hisn]);
+
+  const filteredCurated = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return CURATED_DUAS.filter((d) => {
+    return ALL_CURATED.filter((d) => {
       if (savedOnly && !savedIds.includes(d.id)) return false;
       if (category !== 'all' && d.category !== category) return false;
       if (!q) return true;
@@ -39,14 +67,31 @@ function DuasContent() {
         d.title.toLowerCase().includes(q) ||
         d.translation.toLowerCase().includes(q) ||
         d.transliteration.toLowerCase().includes(q) ||
+        d.arabic.includes(query.trim()) ||
         d.sourceReference.toLowerCase().includes(q) ||
         d.categoryName.toLowerCase().includes(q)
       );
     });
   }, [category, query, savedOnly, savedIds]);
 
+  const filteredHisn = useMemo(() => {
+    if (!hisn) return [];
+    const q = query.trim().toLowerCase();
+    return hisn.items.filter((item) => {
+      if (savedOnly && !savedIds.includes(item.id)) return false;
+      if (hisnChapter !== 'all' && String(item.chapterId) !== hisnChapter) return false;
+      if (!q) return true;
+      return (
+        item.chapter.toLowerCase().includes(q) ||
+        item.en.toLowerCase().includes(q) ||
+        item.ar.includes(query.trim()) ||
+        (item.translit && item.translit.toLowerCase().includes(q))
+      );
+    });
+  }, [hisn, hisnChapter, query, savedOnly, savedIds]);
+
   const copyDua = async (title: string, ar: string, translit: string, en: string, ref: string) => {
-    const text = `${title}\n\n${ar}\n\n${translit}\n\n${en}\n— ${ref}`;
+    const text = `${title}\n\n${ar}${translit ? `\n\n${translit}` : ''}\n\n${en}\n— ${ref}`;
     try {
       await navigator.clipboard.writeText(text);
       toast.success('Copied supplication');
@@ -63,7 +108,7 @@ function DuasContent() {
       className="space-y-5"
     >
       <EditorialHeader
-        eyebrow={`Offline · ${CURATED_DUAS.length} Prophetic & Qur’anic supplications`}
+        eyebrow={`Offline · ${ALL_CURATED.length} Curated & 40 Rabbana · 267 Hisn al-Muslim (361 total)`}
         title="Duas"
         arabicWatermark="الأدعية"
         rightSlot={
@@ -90,134 +135,272 @@ function DuasContent() {
         }
       />
 
-      {/* Search */}
-      <div className="relative">
-        <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search anxiety, rizq, forgiveness, sleep, exams, parents, travel…"
-          className="h-11 w-full rounded-2xl border border-hairline bg-surface pl-11 pr-4 text-sm text-ivory placeholder:text-subtle focus:border-brass focus:outline-none"
-        />
+      {/* Library Mode Switch */}
+      <div className="flex flex-wrap gap-2">
+        <button
+          onClick={() => setMode('curated')}
+          className={cn(
+            'rounded-full border px-4 py-1.5 text-xs font-medium transition-colors',
+            mode === 'curated'
+              ? 'border-brass bg-brass text-brass-contrast font-semibold'
+              : 'border-hairline bg-surface text-muted hover:text-ivory'
+          )}
+        >
+          Curated & 40 Rabbana ({ALL_CURATED.length})
+        </button>
+        <button
+          onClick={() => setMode('hisn')}
+          className={cn(
+            'rounded-full border px-4 py-1.5 text-xs font-medium transition-colors',
+            mode === 'hisn'
+              ? 'border-brass bg-brass text-brass-contrast font-semibold'
+              : 'border-hairline bg-surface text-muted hover:text-ivory'
+          )}
+        >
+          Hisn al-Muslim · 132 Chapters (267)
+        </button>
       </div>
 
-      {/* Category Strip */}
-      <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
-        {DUA_CATEGORIES.map((c) => (
-          <button
-            key={c.id}
-            onClick={() => setCategory(c.id)}
-            className={cn(
-              'shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors',
-              category === c.id
-                ? 'border-brass bg-brass text-brass-contrast font-semibold'
-                : 'border-hairline bg-surface text-muted hover:text-ivory'
-            )}
+      {/* Search + Optional Chapter Selector */}
+      <div className={cn('grid gap-3', mode === 'hisn' && 'sm:grid-cols-[1fr_auto]')}>
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setHisnLimit(30);
+            }}
+            placeholder={
+              mode === 'hisn'
+                ? 'Search all 132 chapters of Hisn al-Muslim (rain, travel, anger, home, sleep, masjid…)'
+                : 'Search anxiety, rizq, forgiveness, sleep, exams, parents, rabbana…'
+            }
+            className="h-11 w-full rounded-2xl border border-hairline bg-surface pl-11 pr-4 text-sm text-ivory placeholder:text-subtle focus:border-brass focus:outline-none"
+          />
+        </div>
+        {mode === 'hisn' && hisn && (
+          <select
+            aria-label="Hisn al-Muslim chapter"
+            value={hisnChapter}
+            onChange={(e) => {
+              setHisnChapter(e.target.value);
+              setHisnLimit(30);
+            }}
+            className="h-11 w-full min-w-0 max-w-full truncate rounded-2xl border border-hairline bg-raised px-4 text-xs text-ivory focus:border-brass focus:outline-none sm:max-w-[280px]"
           >
-            {c.name}
-          </button>
-        ))}
+            <option value="all">All 132 Chapters ({hisn.total})</option>
+            {hisn.chapters.map((ch) => (
+              <option key={ch.id} value={String(ch.id)}>
+                {ch.name}
+              </option>
+            ))}
+          </select>
+        )}
       </div>
 
-      <div className="text-xs text-muted">Showing {filtered.length} supplications</div>
+      {/* CURATED + 40 RABBANA */}
+      {mode === 'curated' && (
+        <>
+          <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
+            {ALL_CATEGORIES.map((c) => (
+              <button
+                key={c.id}
+                onClick={() => setCategory(c.id)}
+                className={cn(
+                  'shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors',
+                  category === c.id
+                    ? 'border-brass bg-brass text-brass-contrast font-semibold'
+                    : 'border-hairline bg-surface text-muted hover:text-ivory'
+                )}
+              >
+                {c.name}
+              </button>
+            ))}
+          </div>
 
-      {filtered.length === 0 ? (
-        <div className="instrument-card rounded-3xl px-6 py-12 text-center text-sm text-muted">
-          No supplications matched your filter.
-        </div>
-      ) : (
-        <div className="grid items-start gap-4 lg:grid-cols-2">
-          {filtered.map((d) => {
-            const isSaved = savedIds.includes(d.id);
-            return (
-              <CraftSurface key={d.id} className="flex flex-col justify-between rounded-3xl p-5 sm:p-6">
-                <div>
-                  <div className="flex flex-wrap items-start justify-between gap-2">
+          <div className="text-xs text-muted">Showing {filteredCurated.length} supplications</div>
+
+          {filteredCurated.length === 0 ? (
+            <div className="instrument-card rounded-3xl px-6 py-12 text-center text-sm text-muted">
+              No supplications matched your filter.
+            </div>
+          ) : (
+            <div className="grid items-start gap-4 lg:grid-cols-2">
+              {filteredCurated.map((d) => {
+                const isSaved = savedIds.includes(d.id);
+                return (
+                  <CraftSurface key={d.id} className="flex flex-col justify-between rounded-3xl p-5 sm:p-6">
                     <div>
-                      <span className="text-[11px] font-medium uppercase tracking-wider text-brass">
-                        {d.categoryName} · {d.authenticityGrade}
-                      </span>
-                      <h2 className="mt-1 font-serif text-2xl leading-snug text-ivory">
-                        {d.title}
-                      </h2>
-                    </div>
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0 flex-1">
+                          <span className="text-[11px] font-medium uppercase tracking-wider text-brass">
+                            {d.categoryName} · {d.authenticityGrade}
+                          </span>
+                          <h2 className="mt-1 font-serif text-2xl leading-snug text-ivory">
+                            {d.title}
+                          </h2>
+                        </div>
 
-                    <div className="flex shrink-0 items-center gap-1">
-                      <button
-                        onClick={() => copyDua(d.title, d.arabic, d.transliteration, d.translation, d.sourceReference)}
-                        className="flex h-8 w-8 items-center justify-center rounded-full text-muted hover:bg-raised hover:text-ivory"
-                        aria-label="Copy dua"
-                      >
-                        <Copy className="h-3.5 w-3.5" />
-                      </button>
-                      <button
-                        onClick={() => {
-                          const next = toggleDuaBookmark(d.id);
-                          setSavedIds(next);
-                        }}
+                        <div className="flex shrink-0 items-center gap-1">
+                          <button
+                            onClick={() => copyDua(d.title, d.arabic, d.transliteration, d.translation, d.sourceReference)}
+                            className="flex h-8 w-8 items-center justify-center rounded-full text-muted hover:bg-raised hover:text-ivory"
+                            aria-label="Copy dua"
+                          >
+                            <Copy className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            onClick={() => {
+                              const next = toggleDuaBookmark(d.id);
+                              setSavedIds(next);
+                            }}
+                            className={cn(
+                              'flex h-8 w-8 items-center justify-center rounded-full hover:bg-raised',
+                              isSaved ? 'text-brass' : 'text-muted hover:text-ivory'
+                            )}
+                            aria-label="Save dua"
+                          >
+                            <Bookmark className={cn('h-3.5 w-3.5', isSaved && 'fill-current')} />
+                          </button>
+                        </div>
+                      </div>
+
+                      <p
                         className={cn(
-                          'flex h-8 w-8 items-center justify-center rounded-full hover:bg-raised',
-                          isSaved ? 'text-brass' : 'text-muted hover:text-ivory'
+                          'font-arabic-script selectable mt-5 text-right text-ivory',
+                          arabicSize === 'xl' ? 'text-4xl' : arabicSize === 'lg' ? 'text-3xl' : 'text-2xl'
                         )}
-                        aria-label="Save dua"
                       >
-                        <Bookmark className={cn('h-3.5 w-3.5', isSaved && 'fill-current')} />
-                      </button>
+                        {d.arabic}
+                      </p>
+
+                      {showTranslit && d.transliteration && (
+                        <p className="mt-3 text-xs italic leading-relaxed text-brass/90">
+                          {d.transliteration}
+                        </p>
+                      )}
+
+                      <p className="selectable mt-3 text-sm leading-relaxed text-ivory/90">
+                        {d.translation}
+                      </p>
+
+                      {d.notes && (
+                        <p className="mt-3 border-l-2 border-hairline pl-3 text-xs leading-relaxed text-muted">
+                          {d.notes}
+                        </p>
+                      )}
                     </div>
-                  </div>
 
-                  <p
-                    className={cn(
-                      'font-arabic-script selectable mt-5 text-right text-ivory',
-                      arabicSize === 'xl' ? 'text-4xl' : arabicSize === 'lg' ? 'text-3xl' : 'text-2xl'
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-hairline/45 pt-3.5">
+                      <div className="text-[11px] font-mono text-subtle">
+                        {d.sourceReference}
+                        {d.repeatCount > 1 ? ` · Repeat ${d.repeatCount}×` : ''}
+                      </div>
+                      {d.quranAudio && (
+                        <Button
+                          variant="primary"
+                          size="xs"
+                          onClick={() =>
+                            audio.playRange({
+                              ...d.quranAudio!,
+                              contextLabel: d.title,
+                            })
+                          }
+                        >
+                          <Play className="h-3 w-3 fill-current" />
+                          Recite
+                        </Button>
+                      )}
+                    </div>
+                  </CraftSurface>
+                );
+              })}
+            </div>
+          )}
+        </>
+      )}
+
+      {/* HISN AL-MUSLIM (267 supplications across 132 authentic chapters) */}
+      {mode === 'hisn' && (
+        loadingHisn ? (
+          <div className="flex justify-center py-14 text-sm text-muted">
+            <Loader2 className="mr-2 h-4 w-4 animate-spin text-brass" /> Loading Hisn al-Muslim…
+          </div>
+        ) : (
+          <div className="space-y-4">
+            <div className="text-xs text-muted">
+              Showing {Math.min(hisnLimit, filteredHisn.length)} of {filteredHisn.length} supplications across 132 chapters
+            </div>
+
+            <div className="grid items-start gap-4 lg:grid-cols-2">
+              {filteredHisn.slice(0, hisnLimit).map((item) => {
+                const isSaved = savedIds.includes(item.id);
+                return (
+                  <CraftSurface key={item.id} className="rounded-3xl p-5 sm:p-6 space-y-4">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <span className="text-[11px] font-medium uppercase tracking-wider text-brass">
+                          Hisn al-Muslim · Ch. {item.chapterId}
+                        </span>
+                        <h3 className="mt-1 font-serif text-xl leading-snug text-ivory">
+                          {item.chapter}
+                        </h3>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-1">
+                        {item.count > 1 && (
+                          <span className="rounded-full border border-sacred/40 bg-sacred/10 px-2 py-0.5 font-mono text-[10px] text-sacred">
+                            {item.count}×
+                          </span>
+                        )}
+                        <button
+                          onClick={() => copyDua(item.chapter, item.ar, item.translit, item.en, `Hisn al-Muslim (Ch. ${item.chapterId})`)}
+                          className="flex h-8 w-8 items-center justify-center rounded-full text-muted hover:bg-raised hover:text-ivory"
+                          aria-label="Copy dua"
+                        >
+                          <Copy className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          onClick={() => setSavedIds(toggleDuaBookmark(item.id))}
+                          className={cn('flex h-8 w-8 items-center justify-center rounded-full hover:bg-raised', isSaved ? 'text-brass' : 'text-muted hover:text-ivory')}
+                          aria-label="Save dua"
+                        >
+                          <Bookmark className={cn('h-3.5 w-3.5', isSaved && 'fill-current')} />
+                        </button>
+                      </div>
+                    </div>
+
+                    {item.ar && (
+                      <p
+                        className={cn(
+                          'font-arabic-script selectable text-right text-ivory',
+                          arabicSize === 'xl' ? 'text-4xl' : arabicSize === 'lg' ? 'text-3xl' : 'text-2xl'
+                        )}
+                      >
+                        {item.ar}
+                      </p>
                     )}
-                  >
-                    {d.arabic}
-                  </p>
 
-                  {showTranslit && (
-                    <p className="mt-3 text-xs italic leading-relaxed text-brass/90">
-                      {d.transliteration}
-                    </p>
-                  )}
+                    {showTranslit && item.translit && (
+                      <p className="text-xs italic leading-relaxed text-brass/90">{item.translit}</p>
+                    )}
 
-                  <p className="selectable mt-3 text-sm leading-relaxed text-ivory/90">
-                    {d.translation}
-                  </p>
+                    <p className="selectable text-sm leading-relaxed text-ivory/90">{item.en}</p>
+                  </CraftSurface>
+                );
+              })}
+            </div>
 
-                  {d.notes && (
-                    <p className="mt-3 border-l-2 border-hairline pl-3 text-xs leading-relaxed text-muted">
-                      {d.notes}
-                    </p>
-                  )}
-                </div>
-
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-hairline/45 pt-3.5">
-                  <div className="text-[11px] font-mono text-subtle">
-                    {d.sourceReference}
-                    {d.repeatCount > 1 ? ` · Repeat ${d.repeatCount}×` : ''}
-                  </div>
-                  {d.quranAudio && (
-                    <Button
-                      variant="primary"
-                      size="xs"
-                      onClick={() =>
-                        audio.playRange({
-                          ...d.quranAudio!,
-                          contextLabel: d.title,
-                        })
-                      }
-                    >
-                      <Play className="h-3 w-3 fill-current" />
-                      Recite
-                    </Button>
-                  )}
-                </div>
-              </CraftSurface>
-            );
-          })}
-        </div>
+            {filteredHisn.length > hisnLimit && (
+              <div className="flex justify-center pt-2">
+                <Button variant="subtle" size="sm" onClick={() => setHisnLimit((n) => n + 30)}>
+                  Load 30 More ({filteredHisn.length - hisnLimit} remaining)
+                </Button>
+              </div>
+            )}
+          </div>
+        )
       )}
     </motion.div>
   );

@@ -542,7 +542,7 @@ export default function TodayPage() {
                   <CraftSurface className="flex h-full flex-col justify-between rounded-t-[44px] rounded-b-2xl p-4 pt-6">
                     <div className="flex items-start justify-between gap-2">
                       <Icon className="h-4 w-4 shrink-0 text-brass" />
-                      <span className="font-arabic text-lg leading-none text-brass/40 transition-colors group-hover:text-brass/80">
+                      <span className="font-arabic text-lg leading-none text-brass/80 transition-colors group-hover:text-brass">
                         {tile.ar}
                       </span>
                     </div>

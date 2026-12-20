@@ -81,6 +81,7 @@ interface QuranAudioContextValue {
   closePlayer: () => void;
   downloadSurahOffline: (surah: number, verseCount: number, reciterId?: string) => Promise<boolean>;
   deleteSurahOffline: (surah: number, reciterId?: string) => Promise<void>;
+  getCurrentTimeMs: () => number;
   startCompanionTimer: (c: Omit<CompanionState, 'active'>) => void;
   updateCompanionTimer: (partial: Partial<CompanionState>) => void;
   stopCompanionTimer: () => void;
@@ -737,6 +738,8 @@ export function QuranAudioProvider({ children }: { children: React.ReactNode }) 
     });
   }, []);
 
+  const getCurrentTimeMs = useCallback(() => (audioRef.current?.currentTime || 0) * 1000, []);
+
   const stopCompanionTimer = useCallback(() => {
     companionAudioRef.current?.pause();
     setCompanion(null);
@@ -790,6 +793,7 @@ export function QuranAudioProvider({ children }: { children: React.ReactNode }) 
         closePlayer,
         downloadSurahOffline,
         deleteSurahOffline,
+        getCurrentTimeMs,
         startCompanionTimer,
         updateCompanionTimer,
         stopCompanionTimer,

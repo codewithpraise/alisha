@@ -215,10 +215,13 @@ export function PersistentAudioDock() {
       <Drawer.Root open={audio.expanded} onOpenChange={audio.setExpanded}>
         <Drawer.Portal>
           <Drawer.Overlay className="fixed inset-0 z-50 bg-void/75 backdrop-blur-sm" />
-          <Drawer.Content className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[90dvh] max-w-2xl flex-col rounded-t-3xl border-t border-hairline bg-deep text-ivory shadow-dock focus:outline-none">
+          <Drawer.Content
+            data-lenis-prevent
+            className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[88dvh] max-w-2xl flex-col overflow-hidden rounded-t-3xl border-t border-hairline bg-deep text-ivory shadow-dock focus:outline-none"
+          >
             <div className="mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full bg-hairline" />
 
-            <div className="overflow-y-auto px-5 pb-8 pt-4 sm:px-7">
+            <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-8 pt-4 sm:px-7">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <Drawer.Title className="font-serif text-3xl leading-tight text-ivory">

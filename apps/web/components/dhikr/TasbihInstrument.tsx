@@ -47,7 +47,6 @@ export function TasbihInstrument({
 
   const [ripples, setRipples] = useState<Ripple[]>([]);
   const [pulses, setPulses] = useState<FloatingPulse[]>([]);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const [milestoneFlash, setMilestoneFlash] = useState(false);
   const [glint, setGlint] = useState({ x: 50, y: 25 });
   const idRef = useRef(0);
@@ -130,11 +129,7 @@ export function TasbihInstrument({
         const rect = discRef.current.getBoundingClientRect();
         lx = clientX - rect.left;
         ly = clientY - rect.top;
-        const nx = (lx / rect.width) * 2 - 1;
-        const ny = (ly / rect.height) * 2 - 1;
-        setTilt({ rx: -ny * 10, ry: nx * 10 });
         setGlint({ x: (lx / rect.width) * 100, y: (ly / rect.height) * 100 });
-        setTimeout(() => setTilt({ rx: 0, ry: 0 }), 170);
       }
 
       const id = ++idRef.current;
@@ -322,14 +317,13 @@ export function TasbihInstrument({
           />
         </svg>
 
-        {/* Central Tactile 3D-Tilt Brass Disc */}
+        {/* Central Tactile Precision Brass Disc (Zero 3D Tilt) */}
         <motion.button
           ref={discRef}
           type="button"
           onClick={(e) => fireTap(e.clientX, e.clientY)}
-          animate={{ rotateX: tilt.rx, rotateY: tilt.ry }}
-          whileTap={{ scale: 0.93 }}
-          transition={{ type: 'spring', stiffness: 480, damping: 26 }}
+          whileTap={{ scale: 0.96 }}
+          transition={{ type: 'spring', stiffness: 500, damping: 30 }}
           className={cn(
             'relative z-10 flex h-44 w-44 flex-col items-center justify-center overflow-hidden rounded-full border bg-surface/95 shadow-instrument select-none transition-colors focus-visible:outline-brass',
             isMilestone ? 'border-sacred/75' : 'border-brass/50 hover:border-brass/85'

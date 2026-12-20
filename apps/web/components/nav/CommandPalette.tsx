@@ -52,6 +52,7 @@ export function CommandPalette() {
       onClick={() => setSearchOpen(false)}
     >
       <div
+        data-lenis-prevent
         className="w-full max-w-xl overflow-hidden rounded-2xl border border-hairline/80 bg-surface shadow-dock"
         onClick={(e) => e.stopPropagation()}
       >
@@ -72,7 +73,7 @@ export function CommandPalette() {
             </button>
           </div>
 
-          <Command.List className="max-h-[60vh] overflow-y-auto p-2 text-sm">
+          <Command.List data-lenis-prevent className="max-h-[60vh] overflow-y-auto overscroll-contain p-2 text-sm">
             <Command.Empty className="py-10 text-center text-muted">
               No matching result found.
             </Command.Empty>

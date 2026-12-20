@@ -723,7 +723,7 @@ export default function SettingsPage() {
               (settings.visual?.touchGlow ?? true) ? 'border-brass/45 bg-brass/10 text-ivory' : 'border-hairline/60 bg-raised/30 text-muted'
             )}
           >
-            <span>Touch-Hold Hover Light Sheen (Mobile & Desktop)</span>
+            <span>Border Beam, Corner Reticles & Glow (Hover / Touch-Hold)</span>
             <span
               className={cn(
                 'shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold',
@@ -828,6 +828,42 @@ export default function SettingsPage() {
                 <option value="auto">Auto (match ayah)</option>
               </select>
             </label>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              onClick={() =>
+                updateSettings({
+                  ...settings,
+                  audio: { ...settings.audio, showTranslation: !(settings.audio.showTranslation ?? true) },
+                })
+              }
+              className={cn(
+                'flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left text-xs transition-colors',
+                (settings.audio.showTranslation ?? true) ? 'border-brass/45 bg-brass/10 text-ivory' : 'border-hairline/60 bg-raised/30 text-muted'
+              )}
+            >
+              <span className="truncate pr-2">Show English</span>
+              <span className={cn('shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold', (settings.audio.showTranslation ?? true) ? 'bg-brass text-brass-contrast' : 'bg-raised text-subtle')}>
+                {(settings.audio.showTranslation ?? true) ? 'ON' : 'OFF'}
+              </span>
+            </button>
+            <button
+              onClick={() =>
+                updateSettings({
+                  ...settings,
+                  audio: { ...settings.audio, showTafsirInline: !(settings.audio.showTafsirInline ?? true) },
+                })
+              }
+              className={cn(
+                'flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left text-xs transition-colors',
+                (settings.audio.showTafsirInline ?? true) ? 'border-brass/45 bg-brass/10 text-ivory' : 'border-hairline/60 bg-raised/30 text-muted'
+              )}
+            >
+              <span className="truncate pr-2">Inline Tafsir</span>
+              <span className={cn('shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold', (settings.audio.showTafsirInline ?? true) ? 'bg-brass text-brass-contrast' : 'bg-raised text-subtle')}>
+                {(settings.audio.showTafsirInline ?? true) ? 'ON' : 'OFF'}
+              </span>
+            </button>
           </div>
           <button
             onClick={() =>

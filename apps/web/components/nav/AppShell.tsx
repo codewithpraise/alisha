@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -63,6 +63,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { mounted, salahState, pendingQazaCount, setSearchOpen } = useApp();
   const audio = useQuranAudio();
   const [sidebarMode, setSidebarMode] = useState<SidebarMode>('expanded');
+  const lenisRef = useRef<Lenis | null>(null);
+
+  // Always start every new page from the very top (both native window & Lenis)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    lenisRef.current?.scrollTo(0, { immediate: true });
+  }, [pathname]);
 
   useEffect(() => {
     try {
@@ -96,7 +106,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     if (typeof window === 'undefined') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (window.matchMedia('(pointer: coarse)').matches) return;
-    const lenis = new Lenis({ duration: 0.95, smoothWheel: true });
+    const lenis = new Lenis({
+      duration: 0.9,
+      smoothWheel: true,
+      prevent: (node) =>
+        Boolean(
+          node.closest('[data-lenis-prevent]') ||
+          node.closest('[role="dialog"]') ||
+          node.closest('[data-vaul-drawer]')
+        ),
+    });
+    lenisRef.current = lenis;
     let rafId = 0;
     const raf = (time: number) => {
       lenis.raf(time);
@@ -106,6 +126,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return () => {
       cancelAnimationFrame(rafId);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
 
@@ -202,7 +223,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           )}
         </Link>
 
-        <nav className="no-scrollbar flex-1 space-y-5 overflow-y-auto overflow-x-hidden" aria-label="Main navigation">
+        <nav
+          data-lenis-prevent
+          className="min-h-0 flex-1 space-y-5 overflow-y-auto overflow-x-hidden overscroll-contain pr-0.5"
+          aria-label="Main navigation"
+        >
           <div>
             {!collapsed && (
               <div className="mb-1.5 px-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-subtle">

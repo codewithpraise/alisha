@@ -228,8 +228,81 @@ export async function fetchExplainedCategory(catId: string): Promise<ExplainedHa
   return data;
 }
 
-/** Optional word-by-word text + audio timing fetched smoothly when online */
-export async function fetchWordTiming(quranComReciterId: number, surah: number): Promise<Map<number, { startMs: number; endMs: number; words: [number, number, number][] }> | null> {
+export interface HisnDuaItem {
+  id: string;
+  chapterId: number;
+  chapter: string;
+  chapterAr: string;
+  ar: string;
+  en: string;
+  translit: string;
+  count: number;
+}
+
+export interface HisnData {
+  chapters: { id: number; name: string; nameAr: string }[];
+  total: number;
+  items: HisnDuaItem[];
+}
+
+let hisnCache: HisnData | null = null;
+export async function fetchHisnDuas(): Promise<HisnData> {
+  if (hisnCache) return hisnCache;
+  const res = await fetch('/data/duas/hisn.json');
+  if (!res.ok) throw new Error('Failed to load Hisn al-Muslim');
+  hisnCache = (await res.json()) as HisnData;
+  return hisnCache;
+}
+
+export interface SurahWordToken {
+  pos: number;
+  text: string;
+  tr?: string;
+}
+
+const wordTimingCache = new Map<string, Map<number, { startMs: number; endMs: number; words: [number, number, number][] }>>();
+const surahWordsCache = new Map<number, Record<number, SurahWordToken[]>>();
+
+/** Fetches Uthmani word-by-word tokens from Quran.com (cached in memory per session) */
+export async function fetchSurahWords(surah: number): Promise<Record<number, SurahWordToken[]> | null> {
+  if (surahWordsCache.has(surah)) return surahWordsCache.get(surah)!;
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+    const res = await fetch(
+      `https://api.quran.com/api/v4/verses/by_chapter/${surah}?words=true&word_fields=text_uthmani&per_page=300`,
+      { signal: controller.signal }
+    );
+    clearTimeout(timer);
+    if (!res.ok) return null;
+    const json = (await res.json()) as {
+      verses?: {
+        verse_number: number;
+        words?: { position: number; text_uthmani?: string; char_type_name?: string; translation?: { text?: string } }[];
+      }[];
+    };
+    const out: Record<number, SurahWordToken[]> = {};
+    for (const v of json.verses || []) {
+      const tokens = (v.words || [])
+        .filter((w) => w.char_type_name !== 'end' && Boolean(w.text_uthmani))
+        .map((w) => ({ pos: w.position, text: w.text_uthmani!, tr: w.translation?.text }));
+      if (tokens.length > 0) out[v.verse_number] = tokens;
+    }
+    if (Object.keys(out).length === 0) return null;
+    surahWordsCache.set(surah, out);
+    return out;
+  } catch {
+    return null;
+  }
+}
+
+/** Optional word-by-word audio timing fetched smoothly when online (cached per reciter:surah) */
+export async function fetchWordTiming(
+  quranComReciterId: number,
+  surah: number
+): Promise<Map<number, { startMs: number; endMs: number; words: [number, number, number][] }> | null> {
+  const key = `${quranComReciterId}:${surah}`;
+  if (wordTimingCache.has(key)) return wordTimingCache.get(key)!;
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
@@ -260,7 +333,9 @@ export async function fetchWordTiming(quranComReciterId: number, surah: number):
         });
       }
     }
-    return map.size > 0 ? map : null;
+    if (map.size === 0) return null;
+    wordTimingCache.set(key, map);
+    return map;
   } catch {
     return null;
   }

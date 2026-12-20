@@ -33,6 +33,10 @@ import { cn } from '@/lib/utils';
 type TabId =
   | 'daily'
   | 'explained'
+  | 'riyad'
+  | 'adab'
+  | 'shamail'
+  | 'bulugh'
   | 'bukhari'
   | 'muslim'
   | 'tirmidhi'
@@ -46,6 +50,10 @@ type TabId =
   | 'saved';
 
 const CANONICAL_TABS: TabId[] = [
+  'riyad',
+  'adab',
+  'shamail',
+  'bulugh',
   'bukhari',
   'muslim',
   'tirmidhi',
@@ -64,6 +72,10 @@ const PAGE_SIZE = 30;
 const TABS: { id: TabId; label: string }[] = [
   { id: 'daily', label: 'Daily Selections' },
   { id: 'explained', label: 'Explained (370+)' },
+  { id: 'riyad', label: 'Riyad as-Salihin' },
+  { id: 'adab', label: 'Al-Adab al-Mufrad' },
+  { id: 'shamail', label: 'Ash-Shama’il' },
+  { id: 'bulugh', label: 'Bulugh al-Maram' },
   { id: 'bukhari', label: 'Al-Bukhari' },
   { id: 'muslim', label: 'Muslim' },
   { id: 'tirmidhi', label: 'At-Tirmidhi' },
@@ -209,7 +221,7 @@ export default function HadithPage() {
       className="space-y-5"
     >
       <EditorialHeader
-        eyebrow="Offline Kutub al-Sittah · Muwatta Malik · 370+ Explained · Three Forty Collections"
+        eyebrow="37,000+ Offline · Six Books · Riyad as-Salihin · Adab · Shama’il · Bulugh · Malik · 370+ Explained"
         title="Hadith & Sharh"
         arabicWatermark="الحديث"
       />

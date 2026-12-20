@@ -28,6 +28,7 @@ import {
   addQazaEntry,
   bulkSetQazaUmriDays,
   completeQazaEntry,
+  EMPTY_UMRI,
   loadQazaUmri,
   logQazaUmriDone,
   OBLIGATORY_KEYS,
@@ -60,12 +61,12 @@ export default function SalahPage() {
   const [locating, setLocating] = useState(false);
   const [deviceHeading, setDeviceHeading] = useState<number | null>(null);
   const [qazaTab, setQazaTab] = useState<'pending' | 'archive'>('pending');
-  const [umri, setUmri] = useState<QazaUmriCounts>(() => loadQazaUmri());
+  const [umri, setUmri] = useState<QazaUmriCounts>(EMPTY_UMRI);
   const [showUmriSetup, setShowUmriSetup] = useState(false);
   const [bulkYears, setBulkYears] = useState(0);
   const [bulkMonths, setBulkMonths] = useState(0);
   const [bulkDays, setBulkDays] = useState(0);
-  const [manualDate, setManualDate] = useState(dateKey);
+  const [manualDate, setManualDate] = useState('');
   const [manualPrayer, setManualPrayer] = useState<ObligatoryKey>('fajr');
 
   useEffect(() => {
@@ -387,7 +388,7 @@ export default function SalahPage() {
             <div className="flex items-center justify-between">
               <h2 className="font-serif text-2xl text-ivory">Qibla Direction</h2>
               <span className="font-mono text-sm font-semibold text-brass">
-                {qiblaDeg.toFixed(1)}° {getQiblaCardinal(qiblaDeg)}
+                {mounted ? `${qiblaDeg.toFixed(1)}° ${getQiblaCardinal(qiblaDeg)}` : '--°'}
               </span>
             </div>
             <div className="my-4 flex items-center justify-center">
@@ -403,7 +404,10 @@ export default function SalahPage() {
                 >
                   <div className="flex flex-col items-center">
                     <Navigation className="h-8 w-8 fill-brass text-brass" />
-                    <span className="mt-1 rounded bg-brass/20 px-1.5 py-0.5 font-mono text-[9px] text-brass">
+                    <span
+                      className="mt-1 rounded bg-brass/20 px-1.5 py-0.5 font-mono text-[9px] text-brass"
+                      style={{ transform: `rotate(${-arrowAngle}deg)` }}
+                    >
                       Ka’bah
                     </span>
                   </div>
@@ -429,7 +433,7 @@ export default function SalahPage() {
                 <div className="flex justify-between font-medium text-danger">
                   <span>1. Sunrise (Tulu’)</span>
                   <span className="font-mono tabular-nums">
-                    {formatClock(sch.sunrise, tz, settings.hour12)} – {formatClock(sch.ishraqEnd, tz, settings.hour12)}
+                    {mounted ? `${formatClock(sch.sunrise, tz, settings.hour12)} – ${formatClock(sch.ishraqEnd, tz, settings.hour12)}` : '--:--'}
                   </span>
                 </div>
               </div>
@@ -437,7 +441,7 @@ export default function SalahPage() {
                 <div className="flex justify-between font-medium text-danger">
                   <span>2. Solar Noon (Istiwa’ / Zawal)</span>
                   <span className="font-mono tabular-nums">
-                    {formatClock(sch.zawalStart, tz, settings.hour12)} – {formatClock(sch.dhuhr, tz, settings.hour12)}
+                    {mounted ? `${formatClock(sch.zawalStart, tz, settings.hour12)} – ${formatClock(sch.dhuhr, tz, settings.hour12)}` : '--:--'}
                   </span>
                 </div>
               </div>
@@ -445,7 +449,7 @@ export default function SalahPage() {
                 <div className="flex justify-between font-medium text-warn">
                   <span>3. Pre-Sunset (Isfirar)</span>
                   <span className="font-mono tabular-nums">
-                    {formatClock(sch.isfirarStart, tz, settings.hour12)} – {formatClock(sch.maghrib, tz, settings.hour12)}
+                    {mounted ? `${formatClock(sch.isfirarStart, tz, settings.hour12)} – ${formatClock(sch.maghrib, tz, settings.hour12)}` : '--:--'}
                   </span>
                 </div>
                 <p className="mt-1 text-[11px] text-ivory/80">
