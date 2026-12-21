@@ -53,6 +53,7 @@ interface QuranAudioContextValue {
   rangeEnd: number;
   hifzPauseMode: '0' | '2' | '5' | 'auto';
   inHifzPause: boolean;
+  isPlayingBismillah: boolean;
   sleepRemainingSec: number | null;
   sleepAtEndOfSurah: boolean;
   expanded: boolean;
@@ -128,6 +129,7 @@ export function QuranAudioProvider({ children }: { children: React.ReactNode }) 
   const [rangeEnd, setRangeEnd] = useState(30);
   const [hifzPauseMode, setHifzPauseModeState] = useState<'0' | '2' | '5' | 'auto'>('0');
   const [inHifzPause, setInHifzPause] = useState(false);
+  const [isPlayingBismillah, setIsPlayingBismillah] = useState(false);
   const [sleepRemainingSec, setSleepRemainingSec] = useState<number | null>(null);
   const [sleepAtEndOfSurah, setSleepAtEndOfSurah] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -231,6 +233,7 @@ export function QuranAudioProvider({ children }: { children: React.ReactNode }) 
       if (!audio) return;
       const reqId = ++playRequestIdRef.current;
       playingBismillahRef.current = isBismillahIntro;
+      setIsPlayingBismillah(isBismillahIntro);
       clearHifzTimer();
       triedFailoverRef.current = false;
       setError(null);
@@ -282,7 +285,7 @@ export function QuranAudioProvider({ children }: { children: React.ReactNode }) 
         navigator.mediaSession.metadata = new MediaMetadata({
           title: titleStr,
           artist: st.reciter.name,
-          album: 'Alisha · Al-Qur’an',
+          album: 'أَلِيشَا · Al-Qur’an',
           artwork: [
             { src: '/art/recitation.png', sizes: '512x512', type: 'image/png' },
           ],
@@ -365,6 +368,7 @@ export function QuranAudioProvider({ children }: { children: React.ReactNode }) 
       // Seamless handoff from Bismillah intro right into Ayah 1!
       if (playingBismillahRef.current) {
         playingBismillahRef.current = false;
+        setIsPlayingBismillah(false);
         setCurrentAyah(st.rangeStart || 1);
         playAyahInternal(st.surah, st.rangeStart || 1, st.reciter, true, false);
         return;
@@ -658,6 +662,7 @@ export function QuranAudioProvider({ children }: { children: React.ReactNode }) 
   const closePlayer = useCallback(() => {
     clearHifzTimer();
     playingBismillahRef.current = false;
+    setIsPlayingBismillah(false);
     ++playRequestIdRef.current;
     audioRef.current?.pause();
     setIsPlaying(false);
@@ -777,7 +782,7 @@ export function QuranAudioProvider({ children }: { children: React.ReactNode }) 
           navigator.mediaSession.metadata = new MediaMetadata({
             title: c.title,
             artist: c.subtitle,
-            album: 'Alisha',
+            album: 'أَلِيشَا',
             artwork: [
               {
                 src: c.kind === 'salah' ? '/art/salah.png' : '/art/tasks.png',
@@ -809,7 +814,7 @@ export function QuranAudioProvider({ children }: { children: React.ReactNode }) 
           navigator.mediaSession.metadata = new MediaMetadata({
             title: next.title,
             artist: next.subtitle,
-            album: 'Alisha',
+            album: 'أَلِيشَا',
             artwork: [
               {
                 src: next.kind === 'salah' ? '/art/salah.png' : '/art/tasks.png',
@@ -861,6 +866,7 @@ export function QuranAudioProvider({ children }: { children: React.ReactNode }) 
         rangeEnd,
         hifzPauseMode,
         inHifzPause,
+        isPlayingBismillah,
         sleepRemainingSec,
         sleepAtEndOfSurah,
         expanded,

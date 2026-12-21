@@ -93,13 +93,10 @@ export function SplashScreen() {
         </svg>
       </div>
 
-      {/* Cool Calligraphic Arabic Wordmark + Refined English Serif */}
+      {/* Cool Calligraphic Arabic Wordmark */}
       <div className="animate-splash-word mt-4 flex flex-col items-center">
-        <AlishaArabicWordmark className="text-[clamp(2.8rem,10vw,4rem)]" showRule />
-        <span className="mt-3 font-serif text-2xl tracking-[0.14em] text-ivory">
-          Alisha
-        </span>
-        <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.3em] text-subtle">
+        <AlishaArabicWordmark className="text-[clamp(3.2rem,12vw,4.6rem)]" showRule />
+        <span className="mt-3 font-mono text-[10px] uppercase tracking-[0.3em] text-subtle">
           Salah · Qur’an · Adhkar
         </span>
       </div>

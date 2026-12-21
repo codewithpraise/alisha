@@ -60,7 +60,7 @@ export function CommandPalette() {
         className="w-full max-w-xl overflow-hidden rounded-2xl border border-hairline/80 bg-surface shadow-dock"
         onClick={(e) => e.stopPropagation()}
       >
-        <Command label="Search Alisha" className="flex flex-col">
+        <Command label="Search أَلِيشَا" className="flex flex-col">
           <div className="flex items-center gap-3 border-b border-hairline/60 px-4 py-3">
             <Search className="h-4 w-4 text-brass" />
             <Command.Input

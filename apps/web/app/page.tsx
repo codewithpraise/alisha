@@ -162,7 +162,7 @@ export default function TodayPage() {
           </div>
 
           <h1 className="mt-3 font-serif text-[clamp(2.9rem,12vw,3.9rem)] leading-[0.95] tracking-[-0.025em] text-ivory">
-            {mounted ? (excused ? 'Rest & Dhikr' : salahState.headline) : 'Alisha'}
+            {mounted ? (excused ? 'Rest & Dhikr' : salahState.headline) : 'أَلِيشَا'}
           </h1>
 
           <div className="mt-4">
@@ -380,7 +380,7 @@ export default function TodayPage() {
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="mt-4 font-serif text-[clamp(4rem,7vw,6.2rem)] leading-[0.92] tracking-[-0.03em] text-ivory"
             >
-              {mounted ? (excused ? 'Rest & Dhikr' : salahState.headline) : 'Alisha'}
+              {mounted ? (excused ? 'Rest & Dhikr' : salahState.headline) : 'أَلِيشَا'}
             </motion.h1>
 
             <div className="mt-6">

@@ -43,7 +43,7 @@ public class QuranMediaService extends Service {
 
     private String title = "Al-Qur’an";
     private String artist = "Mishary Rashid Alafasy";
-    private String album = "Alisha";
+    private String album = "أَلِيشَا";
     private boolean isPlaying = false;
     private long positionMs = 0;
     private long durationMs = 0;

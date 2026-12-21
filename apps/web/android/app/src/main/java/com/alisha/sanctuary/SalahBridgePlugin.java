@@ -115,6 +115,30 @@ public class SalahBridgePlugin extends Plugin {
     }
 
     @PluginMethod
+    public void sendTestNotification(PluginCall call) {
+        Context ctx = getContext();
+        if (Build.VERSION.SDK_INT >= 33 &&
+            ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            JSObject ret = new JSObject();
+            ret.put("ok", false);
+            call.resolve(ret);
+            return;
+        }
+        Intent intent = new Intent(ctx, SalahAlarmReceiver.class);
+        intent.putExtra("title", call.getString("title", "أَلِيشَا · Adhkar"));
+        intent.putExtra("body", call.getString("body", ""));
+        intent.putExtra("kind", "adhkar");
+        intent.putExtra("url", call.getString("url", "/dhikr/"));
+        intent.putExtra("id", 9876);
+        intent.putExtra("sound", "chime");
+        new SalahAlarmReceiver().onReceive(ctx, intent);
+        JSObject ret = new JSObject();
+        ret.put("ok", true);
+        call.resolve(ret);
+    }
+
+    @PluginMethod
     public void consumePendingActions(PluginCall call) {
         String actionsJson = SalahPrefs.consumePendingActions(getContext());
         JSObject ret = new JSObject();
@@ -208,7 +232,7 @@ public class SalahBridgePlugin extends Plugin {
                 if (at <= now + 3000) continue;
                 int id = a.optInt("id", 1000 + i);
                 Intent intent = new Intent(ctx, SalahAlarmReceiver.class);
-                intent.putExtra("title", a.optString("title", "Alisha · Salah"));
+                intent.putExtra("title", a.optString("title", "أَلِيشَا · Salah"));
                 intent.putExtra("body", a.optString("body", ""));
                 intent.putExtra("id", id);
                 intent.putExtra("sound", a.optString("sound", "chime"));

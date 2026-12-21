@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.alisha.sanctuary',
-  appName: 'Alisha',
+  appName: 'أَلِيشَا',
   webDir: 'out',
   backgroundColor: '#07080b',
   android: {

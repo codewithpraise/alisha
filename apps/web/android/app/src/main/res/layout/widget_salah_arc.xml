@@ -57,7 +57,7 @@
                 android:layout_height="wrap_content"
                 android:maxLines="1"
                 android:ellipsize="end"
-                android:text="Alisha"
+                android:text="أَلِيشَا"
                 android:textColor="#ABA9A2"
                 android:textSize="10sp" />
         </LinearLayout>

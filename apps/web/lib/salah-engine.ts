@@ -1018,10 +1018,10 @@ export function generateSalahIcs(now: Date, settings: AppSettings): string {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Alisha//Salah Reminders//EN',
+    'PRODID:-//أَلِيشَا//Salah Reminders//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    'X-WR-CALNAME:Alisha Salah & Adhkar',
+    'X-WR-CALNAME:أَلِيشَا · Salah & Adhkar',
   ];
   for (const a of alerts) {
     lines.push(

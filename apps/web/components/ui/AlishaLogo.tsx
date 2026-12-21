@@ -48,7 +48,7 @@ export function AlishaArabicWordmark({
   showRule?: boolean;
 }) {
   return (
-    <span className="inline-flex flex-col items-center leading-none" aria-label="Alisha in Arabic">
+    <span className="inline-flex flex-col items-center leading-none" aria-label="أَلِيشَا">
       <span
         dir="rtl"
         lang="ar"

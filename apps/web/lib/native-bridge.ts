@@ -18,6 +18,7 @@ interface SalahBridgeInterface {
   }): Promise<{ ok: boolean }>;
   stopMedia(): Promise<{ ok: boolean }>;
   openNotificationSettings(): Promise<{ ok: boolean }>;
+  sendTestNotification(payload: { title: string; body: string; url: string }): Promise<{ ok: boolean }>;
   consumePendingActions(): Promise<{ actionsJson: string }>;
   requestNotificationPermissions(): Promise<{ granted: boolean; exactAlarms: boolean }>;
 }
@@ -265,24 +266,55 @@ export async function requestWebNotificationPermission(): Promise<NotificationPe
   }
 }
 
-export async function showWebNotification(title: string, body: string, url = '/salah'): Promise<void> {
-  if (typeof window === 'undefined' || !('Notification' in window)) return;
-  if (Notification.permission !== 'granted') return;
-  try {
-    const reg = await navigator.serviceWorker?.getRegistration();
-    if (reg) {
-      await reg.showNotification(title, {
-        body,
-        icon: '/icons/icon-192.png',
-        badge: '/icons/badge-96.png',
-        data: { url },
-        tag: `alisha-${title.slice(0, 20)}`,
-      });
-      return;
+export async function showWebNotification(title: string, body: string, url = '/salah'): Promise<boolean> {
+  if (isNativeAndroid()) {
+    try {
+      const res = await SalahBridge.sendTestNotification({ title, body, url });
+      return Boolean(res?.ok);
+    } catch {
+      return false;
     }
+  }
+  if (typeof window === 'undefined' || !('Notification' in window)) return false;
+  if (Notification.permission === 'default') {
+    try {
+      await Notification.requestPermission();
+    } catch {
+      return false;
+    }
+  }
+  if (Notification.permission !== 'granted') return false;
+
+  // Prefer ServiceWorkerRegistration.showNotification (required on Android Chrome!)
+  if ('serviceWorker' in navigator) {
+    try {
+      let reg = await navigator.serviceWorker.getRegistration();
+      if (!reg) {
+        await navigator.serviceWorker.register('/sw.js').catch(() => {});
+        reg = await Promise.race([
+          navigator.serviceWorker.ready,
+          new Promise<undefined>((resolve) => setTimeout(() => resolve(undefined), 2500)),
+        ]);
+      }
+      if (reg) {
+        await reg.showNotification(title, {
+          body,
+          icon: '/icons/icon-192.png',
+          badge: '/icons/badge-96.png',
+          data: { url },
+          tag: `alisha-${title.slice(0, 20)}`,
+        });
+        return true;
+      }
+    } catch {
+      // fall through to window Notification on desktop browsers
+    }
+  }
+  try {
     new Notification(title, { body, icon: '/icons/icon-192.png' });
+    return true;
   } catch {
-    // ignore
+    return false;
   }
 }
 

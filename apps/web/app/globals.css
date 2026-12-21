@@ -246,32 +246,46 @@
     color-scheme: dark;
   }
 
-  /* Soft Pink Theme: Awwwards Gavril&Co-inspired warm alabaster blush & plum-espresso ink (>=11:1 contrast) */
-  [data-theme='blush'] {
-    --bg-rgb: 250 245 243;
-    --deep-rgb: 244 234 232;
-    --surface-rgb: 254 251 250;
-    --raised-rgb: 240 226 225;
-    --border-rgb: 218 196 194;
-    --text-rgb: 38 26 28;
-    --muted-rgb: 98 72 76;
-    --subtle-rgb: 126 98 102;
-    --accent-rgb: 148 74 82;
-    --accent-strong-rgb: 120 56 64;
-    --accent-contrast-rgb: 254 251 250;
-    --sacred-rgb: 34 114 82;
-    --sacred-contrast-rgb: 254 251 250;
-    --warn-rgb: 168 92 24;
-    --warn-contrast-rgb: 254 251 250;
-    --danger-rgb: 170 46 56;
-    --danger-contrast-rgb: 254 251 250;
-    --sky-glow-rgb: 222 174 176;
-    --sky-glow-alpha: 0.24;
-    --sky-horizon-a: #faf5f3;
-    --sky-horizon-b: #f4e6e5;
-    --sky-horizon-c: #ebd5d6;
-    --grain-opacity: 0.025;
+  /* Baby Pink Theme: soft petal-pink canvas & rose surfaces with deep plum-espresso ink (~11.8:1 contrast) */
+  html[data-theme='blush'] {
+    --bg-rgb: 253 236 242;
+    --deep-rgb: 249 221 232;
+    --surface-rgb: 255 245 249;
+    --raised-rgb: 246 210 225;
+    --border-rgb: 229 175 198;
+    --text-rgb: 66 26 42;
+    --muted-rgb: 120 66 88;
+    --subtle-rgb: 148 92 114;
+    --accent-rgb: 188 72 116;
+    --accent-strong-rgb: 158 50 92;
+    --accent-contrast-rgb: 255 248 251;
+    --sacred-rgb: 38 122 92;
+    --sacred-contrast-rgb: 255 248 251;
+    --warn-rgb: 174 88 28;
+    --warn-contrast-rgb: 255 248 251;
+    --danger-rgb: 178 44 68;
+    --danger-contrast-rgb: 255 248 251;
+    --sky-glow-rgb: 246 178 206;
+    --sky-glow-alpha: 0.34;
+    --sky-horizon-a: #fdecf2;
+    --sky-horizon-b: #f9d7e5;
+    --sky-horizon-c: #f4c1d7;
+    --grain-opacity: 0.024;
     color-scheme: light;
+  }
+
+  /* Soft pink tint on interactive cards & chrome when Baby Pink theme is active */
+  html[data-theme='blush'] .instrument-card {
+    background: linear-gradient(
+      165deg,
+      rgb(255 248 251 / 0.96) 0%,
+      rgb(252 228 238 / 0.92) 100%
+    );
+    border-color: rgb(229 175 198 / 0.85);
+    box-shadow: 0 12px 32px -18px rgb(188 72 116 / 0.22);
+  }
+  html[data-theme='blush'] .brass-frame {
+    border-color: rgb(188 72 116 / 0.45);
   }
 
   [data-theme='parchment'] {

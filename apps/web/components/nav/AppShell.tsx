@@ -89,24 +89,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const audio = useQuranAudio();
   const [sidebarMode, setSidebarMode] = useState<SidebarMode>('expanded');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [headerRetracted, setHeaderRetracted] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    let rafPending = false;
-    const onScroll = () => {
-      if (rafPending) return;
-      rafPending = true;
-      requestAnimationFrame(() => {
-        setHeaderRetracted(window.scrollY > 36);
-        rafPending = false;
-      });
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   const visibleLibrary = DESKTOP_LIBRARY.filter(
     (item) => item.href !== '/purity' || settings.showWomensFiqh !== false
@@ -214,7 +197,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         className="fixed bottom-0 left-0 top-0 z-40 hidden flex-col border-r border-hairline/45 bg-deep/78 px-2.5 py-5 backdrop-blur-2xl md:flex"
       >
         <div className={cn('mb-5 flex items-center', collapsed ? 'flex-col gap-3' : 'justify-between px-1.5')}>
-          <Link href="/" className="flex min-w-0 items-center gap-2.5 text-ivory hover:opacity-90" title="Alisha">
+          <Link href="/" className="flex min-w-0 items-center gap-2.5 text-ivory hover:opacity-90" title="أَلِيشَا">
             <AlishaLogo className="h-7 w-7 shrink-0 text-brass" />
             <AnimatePresence initial={false}>
               {!collapsed && (
@@ -224,10 +207,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   exit={{ opacity: 0, width: 0 }}
                   className="min-w-0 overflow-hidden whitespace-nowrap"
                 >
-                  <div className="flex items-baseline gap-2">
-                    <span className="font-serif text-[25px] leading-none tracking-tight text-ivory">Alisha</span>
-                    <AlishaArabicWordmark className="text-[19px]" />
-                  </div>
+                  <AlishaArabicWordmark className="text-[28px]" />
                   <div className="mt-0.5 text-[10px] uppercase tracking-[0.2em] text-muted">
                     {mounted ? salahState.skyPhase : 'night'} sky
                   </div>
@@ -394,49 +374,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           MAIN COLUMN
          ================================================================ */}
       <div className="relative z-10 flex min-h-[100dvh] w-full min-w-0 max-w-full flex-col transition-[padding-left] duration-300 md:pl-[var(--sidebar-w,252px)]">
-        {/* RETRACTABLE MOBILE HEADER: Bar background retracts on scroll; key floating pills stay crisp & legible! */}
-        <header
-          className={cn(
-            'sticky top-0 z-30 w-full transition-[background-color,border-color,backdrop-filter] duration-200 md:hidden',
-            headerRetracted
-              ? 'border-b border-transparent bg-transparent pointer-events-none'
-              : 'border-b border-hairline/40 bg-deep/85 backdrop-blur-xl'
-          )}
-        >
-          <div className="pt-safe flex items-center justify-between gap-2 px-3 pb-2.5">
-            <div className="pointer-events-auto flex shrink-0 items-center gap-2">
-              <button
-                onClick={() => setMobileMenuOpen(true)}
-                className={cn(
-                  'flex h-9 w-9 items-center justify-center rounded-full border text-ivory transition-all active:scale-95 hover:border-brass/55',
-                  headerRetracted
-                    ? 'border-hairline/90 bg-deep/92 shadow-[0_8px_24px_rgba(0,0,0,0.28)] backdrop-blur-md'
-                    : 'border-hairline/75 bg-surface/85'
-                )}
-                aria-label="Open menu"
-              >
-                <PanelLeft className="h-4 w-4 text-brass" />
-              </button>
-              <Link
-                href="/"
-                className={cn(
-                  'flex items-center gap-1.5 text-ivory transition-all duration-200 overflow-hidden',
-                  headerRetracted ? 'w-0 -translate-x-2 opacity-0 pointer-events-none' : 'w-auto translate-x-0 opacity-100'
-                )}
-                aria-hidden={headerRetracted}
-                tabIndex={headerRetracted ? -1 : 0}
-              >
-                <AlishaLogo className="h-5 w-5 shrink-0 text-brass" />
-                <span className="whitespace-nowrap font-serif text-[21px] leading-none tracking-tight">Alisha</span>
-              </Link>
-            </div>
+        {/* ALWAYS-TRANSPARENT FLOATING MOBILE HEADER: Zero background bar, zero logo/wordmark — crisp floating key controls! */}
+        <header className="pointer-events-none sticky top-0 z-30 w-full bg-transparent md:hidden">
+          <div className="pt-safe flex items-center justify-between gap-2 px-3 pb-2">
+            <button
+              onClick={() => setMobileMenuOpen(true)}
+              className="pointer-events-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-hairline/90 bg-deep/92 text-ivory shadow-[0_8px_24px_rgba(0,0,0,0.28)] backdrop-blur-md transition-transform active:scale-95 hover:border-brass/60"
+              aria-label="Open menu"
+            >
+              <PanelLeft className="h-4 w-4 text-brass" />
+            </button>
 
             <Link
               href={excused ? '/purity' : '/salah'}
               className={cn(
-                'pointer-events-auto flex min-w-0 items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[10.5px] font-semibold leading-none transition-shadow',
-                pillColor,
-                headerRetracted && 'shadow-[0_8px_24px_rgba(0,0,0,0.3)] backdrop-blur-md'
+                'pointer-events-auto flex min-w-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[10.5px] font-semibold leading-none shadow-[0_8px_24px_rgba(0,0,0,0.3)] backdrop-blur-md',
+                pillColor
               )}
             >
               <span className="whitespace-nowrap">
@@ -451,10 +404,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               {audio.isOpen && (
                 <button
                   onClick={() => audio.togglePlay()}
-                  className={cn(
-                    'flex h-9 w-9 items-center justify-center rounded-full border border-brass/55 bg-deep/92 text-brass transition-shadow',
-                    headerRetracted && 'shadow-[0_8px_24px_rgba(0,0,0,0.28)] backdrop-blur-md'
-                  )}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-brass/55 bg-deep/92 text-brass shadow-[0_8px_24px_rgba(0,0,0,0.28)] backdrop-blur-md transition-transform active:scale-95"
                   aria-label={audio.isPlaying ? 'Pause recitation' : 'Play recitation'}
                 >
                   {audio.isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
@@ -462,12 +412,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               )}
               <button
                 onClick={() => setSearchOpen(true)}
-                className={cn(
-                  'flex h-9 w-9 items-center justify-center rounded-full border text-ivory transition-all',
-                  headerRetracted
-                    ? 'border-hairline/90 bg-deep/92 shadow-[0_8px_24px_rgba(0,0,0,0.28)] backdrop-blur-md'
-                    : 'border-hairline/75 bg-surface/85'
-                )}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-hairline/90 bg-deep/92 text-ivory shadow-[0_8px_24px_rgba(0,0,0,0.28)] backdrop-blur-md transition-transform active:scale-95 hover:border-brass/60"
                 aria-label="Search"
               >
                 <Search className="h-3.5 w-3.5" />
@@ -514,10 +459,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Link href="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5 text-ivory">
                   <AlishaLogo className="h-7 w-7 text-brass" />
                   <div>
-                    <div className="flex items-baseline gap-2">
-                      <span className="font-serif text-2xl leading-none">Alisha</span>
-                      <AlishaArabicWordmark className="text-[19px]" />
-                    </div>
+                    <AlishaArabicWordmark className="text-[26px]" />
                     <div className="mt-0.5 text-[10px] uppercase tracking-[0.2em] text-muted">
                       {mounted ? salahState.skyPhase : 'night'} sky
                     </div>

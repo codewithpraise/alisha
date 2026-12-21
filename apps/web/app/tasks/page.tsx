@@ -209,7 +209,7 @@ export default function TasksPage() {
         const total = focusDurationMin * 60;
         audio.updateCompanionTimer({
           title: `${formatCountdown(next)} left · ${focusBreakMode ? 'Break' : focusTask.title}`,
-          subtitle: focusBreakMode ? 'Alisha · Rest Window' : 'Alisha · Focus Session',
+          subtitle: focusBreakMode ? 'أَلِيشَا · Rest Window' : 'أَلِيشَا · Focus Session',
           totalSeconds: total,
           elapsedSeconds: total - next,
         });
@@ -230,7 +230,7 @@ export default function TasksPage() {
     audio.startCompanionTimer({
       kind: 'task',
       title: `${formatCountdown(total)} left · ${task.title}`,
-      subtitle: 'Alisha · Focus Session',
+      subtitle: 'أَلِيشَا · Focus Session',
       totalSeconds: total,
       elapsedSeconds: 0,
     });

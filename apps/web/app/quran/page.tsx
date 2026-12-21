@@ -225,8 +225,9 @@ function QuranContent() {
   }, [audio.isOpen, audio.surah, audio.reciter.quranComId, selectedSurah]);
 
   // Smooth 65ms word-by-word background highlight tracker (exact segments OR proportional fallback!)
+  // Wait cleanly until any Bismillah intro finishes before highlighting Ayah 1 words!
   useEffect(() => {
-    if (!audio.isOpen || !audio.isPlaying || audio.surah !== selectedSurah) {
+    if (!audio.isOpen || !audio.isPlaying || audio.isPlayingBismillah || audio.surah !== selectedSurah) {
       setActiveWordIdx(-1);
       return;
     }
@@ -263,12 +264,12 @@ function QuranContent() {
     return () => window.clearInterval(id);
   }, [audio, selectedSurah, surahWords, verses, wordTimings]);
 
-  // Smooth auto-scroll when audio tracks through this surah (respects user toggle)
+  // Smooth auto-scroll when audio tracks through this surah (respects user toggle; skips jumping during Bismillah)
   useEffect(() => {
-    if (autoScroll && audio.isPlaying && audio.surah === selectedSurah) {
+    if (autoScroll && audio.isPlaying && !audio.isPlayingBismillah && audio.surah === selectedSurah) {
       verseRefs.current.get(audio.currentAyah)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
-  }, [autoScroll, audio.isPlaying, audio.surah, audio.currentAyah, selectedSurah]);
+  }, [autoScroll, audio.isPlaying, audio.isPlayingBismillah, audio.surah, audio.currentAyah, selectedSurah]);
 
   const activeMeta = useMemo(
     () => meta.find((m) => m.id === selectedSurah),
@@ -393,30 +394,49 @@ function QuranContent() {
         }
       />
 
-      {/* Tabs */}
+      {/* Tabs — Mushaf promoted straight to the top bar for instant printed-page reading! */}
       <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
         {(
           [
-            { id: 'reader', label: 'Reader' },
+            { id: 'mushaf', label: 'Mushaf' },
+            { id: 'reader', label: 'Ayah by Ayah' },
             { id: 'surahs', label: 'All 114 Surahs' },
             { id: 'virtues', label: 'Virtues' },
             { id: 'firdaus', label: 'Firdaus (23:1–11)' },
             { id: 'planner', label: 'Daily Planner' },
           ] as const
-        ).map((t) => (
-          <button
-            key={t.id}
-            onClick={() => setTab(t.id)}
-            className={cn(
-              'shrink-0 rounded-full border px-4 py-1.5 text-xs font-medium transition-colors',
-              tab === t.id
-                ? 'border-brass bg-brass text-brass-contrast font-semibold'
-                : 'border-hairline bg-surface text-muted hover:text-ivory'
-            )}
-          >
-            {t.label}
-          </button>
-        ))}
+        ).map((t) => {
+          const active =
+            t.id === 'mushaf'
+              ? tab === 'reader' && readMode === 'mushaf'
+              : t.id === 'reader'
+              ? tab === 'reader' && readMode === 'ayah'
+              : tab === t.id;
+          return (
+            <button
+              key={t.id}
+              onClick={() => {
+                if (t.id === 'mushaf') {
+                  setTab('reader');
+                  setReadMode('mushaf');
+                } else if (t.id === 'reader') {
+                  setTab('reader');
+                  setReadMode('ayah');
+                } else {
+                  setTab(t.id);
+                }
+              }}
+              className={cn(
+                'shrink-0 rounded-full border px-4 py-1.5 text-xs font-medium transition-colors',
+                active
+                  ? 'border-brass bg-brass text-brass-contrast font-semibold'
+                  : 'border-hairline bg-surface text-muted hover:text-ivory'
+              )}
+            >
+              {t.label}
+            </button>
+          );
+        })}
       </div>
 
       {/* READER TAB */}
@@ -538,9 +558,16 @@ function QuranContent() {
             </div>
           </div>
 
-          {/* Bismillah */}
-          {activeMeta?.bismillahPre && (
-            <div className="py-3 text-center font-arabic-script text-3xl text-brass/90">
+          {/* Bismillah — highlighted gently while the reciter reads the opening Bismillah! */}
+          {readMode !== 'mushaf' && activeMeta?.bismillahPre && (
+            <div
+              className={cn(
+                'mx-auto max-w-xl rounded-2xl border px-5 py-3 text-center font-arabic-script text-3xl transition-all duration-300',
+                audio.isPlayingBismillah && audio.surah === selectedSurah
+                  ? 'border-brass/75 bg-brass/18 text-ivory ring-1 ring-brass/45 shadow-[0_0_24px_rgb(var(--accent-rgb)/0.22)]'
+                  : 'border-transparent bg-transparent text-brass/90'
+              )}
+            >
               بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
             </div>
           )}
@@ -640,18 +667,45 @@ function QuranContent() {
             </div>
           ) : readMode === 'mushaf' ? (
             <div className="space-y-4">
+              {/* Classical Double-Framed Printed Mushaf Page */}
               <article
-                dir="rtl"
-                className={cn(
-                  'instrument-card brass-frame mx-auto max-w-4xl rounded-3xl px-5 py-7 sm:px-10 sm:py-10',
-                  'font-arabic-script selectable text-justify leading-[2.45] text-ivory',
-                  ARABIC_SIZES[arabicScale]
-                )}
-                style={{ textAlignLast: 'center' }}
+                className="instrument-card brass-frame mx-auto max-w-4xl rounded-3xl p-2 sm:p-3"
               >
+                <div className="rounded-[20px] border border-brass/35 px-4 py-6 sm:px-9 sm:py-9">
+                  {/* Mushaf Header Banner */}
+                  <div className="mb-5 flex items-center justify-between gap-2 border-b border-brass/30 pb-3 font-mono text-[10.5px] uppercase tracking-[0.18em] text-brass">
+                    <span>{activeMeta?.pages?.[0] ? `Page ${activeMeta.pages[0]}` : `Surah ${selectedSurah}`}</span>
+                    <span className="font-arabic text-2xl normal-case tracking-normal text-ivory">
+                      سُورَةُ {activeMeta?.nameArabic}
+                    </span>
+                    <span>{activeMeta?.versesCount || verses.length} Ayahs</span>
+                  </div>
+
+                  {activeMeta?.bismillahPre && (
+                    <div
+                      className={cn(
+                        'mx-auto mb-5 max-w-lg rounded-2xl border px-4 py-2 text-center font-arabic-script text-2xl transition-all sm:text-3xl',
+                        audio.isPlayingBismillah && audio.surah === selectedSurah
+                          ? 'border-brass/75 bg-brass/18 text-ivory ring-1 ring-brass/45'
+                          : 'border-transparent text-brass'
+                      )}
+                    >
+                      بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
+                    </div>
+                  )}
+
+                  {/* Flowing Continuous RTL Mushaf Lines */}
+                  <div
+                    dir="rtl"
+                    className={cn(
+                      'font-arabic-script selectable text-justify leading-[2.45] text-ivory',
+                      ARABIC_SIZES[arabicScale]
+                    )}
+                    style={{ textAlignLast: 'center' }}
+                  >
                 {verses.map((ayah) => {
                   const key = `${selectedSurah}:${ayah.n}`;
-                  const isActive = audio.isOpen && audio.surah === selectedSurah && audio.currentAyah === ayah.n;
+                  const isActive = audio.isOpen && !audio.isPlayingBismillah && audio.surah === selectedSurah && audio.currentAyah === ayah.n;
                   const isSel = mushafSelectedAyah === ayah.n;
                   const tjMarkup = tajweedMap[String(ayah.n)];
                   const tjWords = tajweedColors && tjMarkup ? splitTajweedIntoWords(tjMarkup) : null;
@@ -705,6 +759,31 @@ function QuranContent() {
                     </span>
                   );
                 })}
+                  </div>
+
+                  {/* Mushaf Footer Navigation (Prev / Next Surah) */}
+                  <div className="mt-7 flex items-center justify-between border-t border-brass/30 pt-4 text-xs">
+                    <Button
+                      variant="outline"
+                      size="xs"
+                      disabled={selectedSurah <= 1}
+                      onClick={() => openSurah(Math.max(1, selectedSurah - 1))}
+                    >
+                      ← Prev Surah
+                    </Button>
+                    <span className="font-mono text-[10.5px] text-subtle">
+                      Tap any ayah for audio &amp; tafsir
+                    </span>
+                    <Button
+                      variant="outline"
+                      size="xs"
+                      disabled={selectedSurah >= 114}
+                      onClick={() => openSurah(Math.min(114, selectedSurah + 1))}
+                    >
+                      Next Surah →
+                    </Button>
+                  </div>
+                </div>
               </article>
 
               {/* Selected Ayah Action Bar inside Mushaf Mode */}
@@ -796,7 +875,7 @@ function QuranContent() {
             <div className="space-y-3">
               {verses.map((ayah) => {
                 const key = `${selectedSurah}:${ayah.n}`;
-                const isActive = audio.isOpen && audio.surah === selectedSurah && audio.currentAyah === ayah.n;
+                const isActive = audio.isOpen && !audio.isPlayingBismillah && audio.surah === selectedSurah && audio.currentAyah === ayah.n;
                 const isSaved = bookmarks.includes(key);
                 const shortTafsir = mukhtasar[String(ayah.n)] || jalalayn[String(ayah.n)];
                 const hasAsbab = Boolean(asbab[String(ayah.n)]);

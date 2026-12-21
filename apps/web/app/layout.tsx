@@ -76,13 +76,13 @@ const nastaliq = Noto_Nastaliq_Urdu({
 });
 
 export const metadata: Metadata = {
-  title: 'Alisha',
+  title: 'أَلِيشَا',
   description: 'Offline-first Islamic worship, Qur’an, Hadith, Adhkar, and daily discipline.',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
-    title: 'Alisha',
+    title: 'أَلِيشَا',
   },
   icons: {
     icon: [

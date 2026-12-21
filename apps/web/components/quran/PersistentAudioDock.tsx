@@ -137,7 +137,9 @@ export function PersistentAudioDock() {
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                     <span className="break-words text-sm font-semibold leading-tight text-ivory">
-                      {audio.surahName} · {audio.currentAyah}
+                      {audio.isPlayingBismillah
+                        ? `Bismillah · ${audio.surahName}`
+                        : `${audio.surahName} · ${audio.currentAyah}`}
                     </span>
                     {audio.inHifzPause && (
                       <span className="shrink-0 rounded-full bg-sacred/20 px-2 py-0.5 text-[10px] font-medium text-sacred">

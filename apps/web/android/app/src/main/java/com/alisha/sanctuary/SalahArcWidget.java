@@ -27,7 +27,7 @@ public class SalahArcWidget extends AppWidgetProvider {
         RemoteViews rv = new RemoteViews(ctx.getPackageName(), R.layout.widget_salah_arc);
         JSONObject state = SalahPrefs.loadState(ctx);
 
-        String headline = "Open Alisha";
+        String headline = "أَلِيشَا";
         String sub = "Syncing prayer windows";
         String badge = "Salah";
         int qazaCount = 0;

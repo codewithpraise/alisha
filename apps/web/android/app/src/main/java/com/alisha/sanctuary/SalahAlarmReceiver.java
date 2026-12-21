@@ -25,7 +25,7 @@ public class SalahAlarmReceiver extends BroadcastReceiver {
         String prayerKey = intent.getStringExtra("prayerKey");
         int id = intent.getIntExtra("id", (int) (System.currentTimeMillis() & 0xffff));
 
-        if (title == null) title = "Alisha · Salah";
+        if (title == null) title = "أَلِيشَا · Salah";
         if (body == null) body = "";
         if (kind == null) kind = "entry";
         if (url == null || url.isEmpty()) url = "/salah";

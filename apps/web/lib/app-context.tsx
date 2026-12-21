@@ -471,9 +471,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!mounted) return;
     if (salahState.severity === 'warning' || salahState.severity === 'forbidden' || salahState.severity === 'makruh') {
-      document.title = `${formatCountdown(salahState.remainingSeconds)} · ${salahState.shortBadge} — Alisha`;
+      document.title = `${formatCountdown(salahState.remainingSeconds)} · ${salahState.shortBadge} — أَلِيشَا`;
     } else {
-      document.title = 'Alisha';
+      document.title = 'أَلِيشَا';
     }
   }, [mounted, salahState.remainingSeconds, salahState.severity, salahState.shortBadge]);
 

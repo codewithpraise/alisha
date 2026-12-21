@@ -64,6 +64,7 @@ export default function SettingsPage() {
   const audio = useQuranAudio();
   const [locating, setLocating] = useState(false);
   const [showSchedule, setShowSchedule] = useState(false);
+  const [showPwaGuide, setShowPwaGuide] = useState(false);
   const [importMode, setImportMode] = useState<'merge' | 'replace'>('merge');
   const [manualLabel, setManualLabel] = useState(settings.location.label);
   const [manualLat, setManualLat] = useState(String(settings.location.lat));
@@ -162,7 +163,7 @@ export default function SettingsPage() {
       {/* Dual Install Options: PWA (Browser App) vs Standalone Offline Android APK */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-serif text-2xl text-ivory">Install Alisha on Your Phone</h2>
+          <h2 className="font-serif text-2xl text-ivory">Install أَلِيشَا on Your Phone</h2>
           <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-brass">
             Choose Your Edition
           </span>
@@ -187,7 +188,7 @@ export default function SettingsPage() {
               </div>
               <p className="text-xs leading-relaxed text-muted">
                 {isStandalone && !isNativeAndroid()
-                  ? 'Alisha is already installed as a browser app on this device.'
+                  ? 'أَلِيشَا is already installed as a browser app on this device.'
                   : 'Lightweight home-screen web app managed by your browser. Ideal for iPhone (Safari) and quick desktop/mobile updates.'}
               </p>
               <ul className="space-y-1 text-[11.5px] text-ivory/80">
@@ -197,33 +198,54 @@ export default function SettingsPage() {
               </ul>
             </div>
 
-            <div className="flex flex-wrap gap-2 pt-1">
+            <div className="space-y-3 pt-1">
               {isStandalone && !isNativeAndroid() ? (
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-sacred/45 bg-sacred/14 px-3.5 py-2 text-xs font-semibold text-sacred">
-                  <Check className="h-3.5 w-3.5" /> PWA Installed
+                  <Check className="h-3.5 w-3.5" /> Running as Installed PWA
                 </span>
-              ) : canInstallPwa ? (
-                <Button
-                  variant="subtle"
-                  size="sm"
-                  onClick={async () => {
-                    const res = await triggerPwaInstall();
-                    if (res === 'accepted') toast.success('Installing Alisha PWA on your device');
-                    else if (res === 'unavailable') toast('Use browser menu → Add to Home screen');
-                  }}
-                >
-                  <Globe className="h-3.5 w-3.5 text-brass" /> Install PWA (Browser)
-                </Button>
               ) : (
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() =>
-                    toast('Android Chrome: ⋮ → Install app · iPhone Safari: Share → Add to Home Screen')
-                  }
-                >
-                  Browser Install Guide
-                </Button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button
+                    variant="subtle"
+                    size="sm"
+                    onClick={async () => {
+                      if (canInstallPwa) {
+                        const res = await triggerPwaInstall();
+                        if (res === 'accepted') {
+                          toast.success('Installing أَلِيشَا PWA on your device');
+                          setShowPwaGuide(false);
+                          return;
+                        }
+                        if (res === 'unavailable') setShowPwaGuide(true);
+                        return;
+                      }
+                      setShowPwaGuide((v) => !v);
+                    }}
+                  >
+                    <Globe className="h-3.5 w-3.5 text-brass" /> Install PWA (Browser)
+                  </Button>
+                  <span className="text-[11px] text-subtle">
+                    {canInstallPwa ? '1-tap ready' : 'Tap for browser install step'}
+                  </span>
+                </div>
+              )}
+
+              {showPwaGuide && !(isStandalone && !isNativeAndroid()) && (
+                <div className="space-y-1.5 rounded-2xl border border-hairline/65 bg-deep/70 p-3.5 text-[11.5px] leading-relaxed text-ivory/85">
+                  <div className="font-semibold text-brass">Manual Install Steps</div>
+                  <p>
+                    <strong className="text-ivory">Android Chrome / Edge:</strong> Tap browser menu (<strong>⋮</strong>) → <strong>Install app</strong> or <strong>Add to Home screen</strong>.
+                  </p>
+                  <p>
+                    <strong className="text-ivory">iPhone Safari:</strong> Tap <strong>Share</strong> → <strong>Add to Home Screen</strong>.
+                  </p>
+                  <p>
+                    <strong className="text-ivory">Desktop Chrome / Edge:</strong> Click the install icon at the right edge of the address bar (or menu → <em>Save &amp; share → Install</em>).
+                  </p>
+                  <p className="pt-1 text-[11px] text-muted">
+                    Note: After uninstalling a PWA, Chrome pauses the automatic 1-tap prompt for a short cooldown — installing straight from the browser menu (⋮) still works immediately.
+                  </p>
+                </div>
               )}
             </div>
           </div>
@@ -264,8 +286,8 @@ export default function SettingsPage() {
               ) : (
                 <a
                   href="/downloads/alisha-android.apk"
-                  download="Alisha-Offline.apk"
-                  onClick={() => toast.success('Downloading Alisha Offline APK')}
+                  download="أَلِيشَا.apk"
+                  onClick={() => toast.success('Downloading أَلِيشَا Offline APK')}
                   className="inline-flex h-9 items-center justify-center gap-2 rounded-full bg-brass px-4 text-xs font-semibold text-brass-contrast shadow-sm transition-colors hover:bg-brass-strong"
                 >
                   <Download className="h-3.5 w-3.5" /> Download Android APK
@@ -547,7 +569,7 @@ export default function SettingsPage() {
             <p className="text-xs text-muted">
               {isNativeAndroid()
                 ? 'Exact Android AlarmManager schedules all Salah & Adhkar reminders offline across 3 days.'
-                : 'Live alerts fire while Alisha is open; export .ics to sync all Salah & Adhkar alarms to your phone Calendar app too.'}
+                : 'Live alerts fire while أَلِيشَا is open; export .ics to sync all Salah & Adhkar alarms to your phone Calendar app too.'}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -563,7 +585,7 @@ export default function SettingsPage() {
                     }
                   } else {
                     await showWebNotification(
-                      'Alisha · Salah & Adhkar Active',
+                      'أَلِيشَا · Salah & Adhkar Active',
                       `${upcoming24h.length} reminders queued over the next 24 hours.`
                     );
                   }
@@ -591,12 +613,19 @@ export default function SettingsPage() {
               variant="subtle"
               size="xs"
               onClick={async () => {
-                await showWebNotification(
+                const perm = await requestNativeNotificationPermissions();
+                if (!perm.granted) {
+                  toast.error('Notifications are blocked — allow them in browser or phone settings first.');
+                  if (isNativeAndroid()) openNativeNotificationSettings();
+                  return;
+                }
+                const sent = await showWebNotification(
                   'Evening Adhkar (Full Set)',
                   'Sayyidul Istighfar, A’udhu bikalimatillah (3×), Bismillahilladhi la yadurru (3×), and 3 Quls (3×).',
                   '/dhikr?situation=evening'
                 );
-                toast.success('Sent sample Adhkar reminder');
+                if (sent) toast.success('Sample Adhkar notification sent');
+                else toast.error('Could not show notification on this browser — check site notification settings.');
               }}
             >
               Test Adhkar
@@ -816,7 +845,7 @@ export default function SettingsPage() {
                   { id: 'midnight', label: 'Dark', desc: 'Obsidian & brass', swatch: '#0b0d12', ring: '#d6ac5c' },
                   { id: 'soft', label: 'Soft', desc: 'Muted warm stone', swatch: '#2c2b28', ring: '#dab676' },
                   { id: 'parchment', label: 'Light', desc: 'Warm ivory paper', swatch: '#f6f1e6', ring: '#926620' },
-                  { id: 'blush', label: 'Soft Pink', desc: 'Muted rose paper', swatch: '#f6eceb', ring: '#944a52' },
+                  { id: 'blush', label: 'Baby Pink', desc: 'Soft petal pink', swatch: '#f9d3e3', ring: '#bc4874' },
                 ] as { id: ThemePreference; label: string; desc: string; swatch: string; ring: string }[]
               ).map((t) => {
                 const active = settings.theme === t.id;

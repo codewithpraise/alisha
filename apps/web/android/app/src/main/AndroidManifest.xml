@@ -76,7 +76,7 @@
         <receiver
             android:name=".SalahArcWidget"
             android:exported="true"
-            android:label="Alisha · Salah Arc (4×2)">
+            android:label="أَلِيشَا · Salah Arc (4×2)">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -88,7 +88,7 @@
         <receiver
             android:name=".TasksPrayerWidget"
             android:exported="true"
-            android:label="Alisha · Tasks &amp; Salah (4×1)">
+            android:label="أَلِيشَا · Tasks &amp; Salah (4×1)">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -100,7 +100,7 @@
         <receiver
             android:name=".AdhkarAyahWidget"
             android:exported="true"
-            android:label="Alisha · Adhkar &amp; Tasbih (4×2)">
+            android:label="أَلِيشَا · Adhkar &amp; Tasbih (4×2)">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
