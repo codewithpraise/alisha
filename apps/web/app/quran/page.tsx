@@ -373,10 +373,12 @@ function QuranContent() {
             <Button
               variant={tajweedColors ? 'primary' : 'subtle'}
               size="sm"
+              aria-pressed={tajweedColors}
               onClick={() => {
                 const next = !tajweedColors;
                 setTajweedColors(next);
                 updateAudioPrefs({ tajweedColors: next });
+                toast.success(next ? 'Tajweed colors On' : 'Tajweed colors Off');
               }}
             >
               Tajweed {tajweedColors ? 'On' : 'Off'}
@@ -612,14 +614,17 @@ function QuranContent() {
                 Translation {showTranslation ? 'On' : 'Off'}
               </button>
               <button
+                type="button"
+                aria-pressed={tajweedColors}
                 onClick={() => {
                   const next = !tajweedColors;
                   setTajweedColors(next);
                   updateAudioPrefs({ tajweedColors: next });
+                  toast.success(next ? 'Tajweed colors On' : 'Tajweed colors Off');
                 }}
                 className={cn(
                   'rounded-full border px-3 py-1 text-[11px] font-medium transition-colors',
-                  tajweedColors ? 'border-brass/45 bg-brass/12 text-brass' : 'border-hairline text-muted hover:text-ivory'
+                  tajweedColors ? 'border-brass bg-brass text-brass-contrast font-semibold' : 'border-hairline text-muted hover:text-ivory'
                 )}
               >
                 Tajweed {tajweedColors ? 'On' : 'Off'}

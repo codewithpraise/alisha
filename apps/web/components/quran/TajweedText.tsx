@@ -31,9 +31,12 @@ const RULE_MAP: Record<string, TajweedRuleMeta> = {
   slnt: { cls: 'tj-silent', label: 'Silent Letter', hint: 'Written but not pronounced', swatch: 'var(--tj-silent)' },
   ghunnah: { cls: 'tj-ghunnah', label: 'Ghunnah', hint: 'Nasal sound held for 2 counts (نّ / مّ)', swatch: 'var(--tj-ghunnah)' },
   ikhfa: { cls: 'tj-ikhfa', label: 'Ikhfa', hint: 'Conceal noon sakinah / tanween with nasalization (2 counts)', swatch: 'var(--tj-ikhfa)' },
+  ikhafa: { cls: 'tj-ikhfa', label: 'Ikhfa', hint: 'Conceal noon sakinah / tanween with nasalization (2 counts)', swatch: 'var(--tj-ikhfa)' },
   ikhfa_shafawi: { cls: 'tj-ikhfa', label: 'Ikhfa Shafawi', hint: 'Light lip concealment before ب (2 counts)', swatch: 'var(--tj-ikhfa)' },
+  ikhafa_shafawi: { cls: 'tj-ikhfa', label: 'Ikhfa Shafawi', hint: 'Light lip concealment before ب (2 counts)', swatch: 'var(--tj-ikhfa)' },
   iqlab: { cls: 'tj-iqlab', label: 'Iqlab', hint: 'Convert noon/tanween to a light nasal meem before ب', swatch: 'var(--tj-iqlab)' },
   qalqalah: { cls: 'tj-qalqalah', label: 'Qalqalah', hint: 'Echoing bounce on ق ط ب ج د when sakin', swatch: 'var(--tj-qalqalah)' },
+  qalaqah: { cls: 'tj-qalqalah', label: 'Qalqalah', hint: 'Echoing bounce on ق ط ب ج د when sakin', swatch: 'var(--tj-qalqalah)' },
   idgham_ghunnah: { cls: 'tj-idgham', label: 'Idgham with Ghunnah', hint: 'Merge into ي ن م و with nasalization', swatch: 'var(--tj-idgham)' },
   idgham_shafawi: { cls: 'tj-idgham', label: 'Idgham Shafawi', hint: 'Merge meem into meem with nasalization', swatch: 'var(--tj-idgham)' },
   idgham_wo_ghunnah: { cls: 'tj-idgham-no', label: 'Idgham (No Ghunnah)', hint: 'Merge cleanly into ل or ر without nasalization', swatch: 'var(--tj-idgham-no)' },
@@ -113,6 +116,7 @@ export function TajweedSegmentsInline({ segments }: { segments: TajweedSegment[]
           <span
             key={idx}
             className={seg.rule.cls}
+            style={{ color: seg.rule.swatch }}
             title={`${seg.rule.label}: ${seg.rule.hint}`}
           >
             {seg.text}

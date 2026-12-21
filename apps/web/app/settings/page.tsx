@@ -998,6 +998,29 @@ export default function SettingsPage() {
               {(settings.visual?.touchGlow ?? true) ? 'ON' : 'OFF'}
             </span>
           </button>
+
+          <button
+            onClick={() =>
+              updateSettings({
+                ...settings,
+                visual: { ...settings.visual, haptics: !(settings.visual?.haptics ?? true) },
+              })
+            }
+            className={cn(
+              'flex w-full items-center justify-between rounded-xl border px-3.5 py-2.5 text-left text-xs transition-colors',
+              (settings.visual?.haptics ?? true) ? 'border-brass/45 bg-brass/10 text-ivory' : 'border-hairline/60 bg-raised/30 text-muted'
+            )}
+          >
+            <span>Vibration &amp; Haptics (Dhikr Counter, 99 Names, Qibla &amp; Taps)</span>
+            <span
+              className={cn(
+                'shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold',
+                (settings.visual?.haptics ?? true) ? 'bg-brass text-brass-contrast' : 'bg-raised text-subtle'
+              )}
+            >
+              {(settings.visual?.haptics ?? true) ? 'ON' : 'OFF'}
+            </span>
+          </button>
         </section>
 
         <section className="instrument-card rounded-3xl p-5 sm:p-6 space-y-4">

@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Copy, RotateCcw, Search } from 'lucide-react';
 import { toast } from 'sonner';
+import { hapticTap } from '@/lib/native-bridge';
 import { ASMA_AL_HUSNA, NAME_CATEGORIES, type AllahName, type NameCategory } from '@/lib/names-99';
 import { incrementNameCount, loadNamesCounts } from '@/lib/storage';
 import { EditorialHeader } from '@/components/ui/EditorialHeader';
@@ -56,9 +57,7 @@ function NamesContent() {
     e.stopPropagation();
     const next = incrementNameCount(name.num);
     setCounts(next);
-    if (typeof navigator !== 'undefined' && navigator.vibrate) {
-      navigator.vibrate(12);
-    }
+    hapticTap('light');
     const c = next[name.num] || 0;
     if (c === 33 || c === 99) {
       toast.success(`${name.en} — ${c}× counted`);

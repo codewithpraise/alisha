@@ -76,6 +76,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
     motion: 'full',
     cardDensity: 'balanced',
     touchGlow: true,
+    haptics: true,
   },
   notifications: {
     liveShadeCountdown: true,

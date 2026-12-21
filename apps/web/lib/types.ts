@@ -110,6 +110,7 @@ export interface VisualCustomization {
   motion: 'full' | 'subtle';
   cardDensity: 'airy' | 'balanced' | 'compact';
   touchGlow: boolean;
+  haptics?: boolean;
 }
 
 export interface AppSettings {

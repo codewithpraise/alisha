@@ -48,7 +48,20 @@ export function isNativeAndroid(): boolean {
   }
 }
 
+export function isHapticsEnabled(): boolean {
+  try {
+    if (typeof window === 'undefined') return false;
+    const raw = window.localStorage.getItem('alisha_v1_settings');
+    if (!raw) return true;
+    const parsed = JSON.parse(raw);
+    return parsed?.visual?.haptics !== false;
+  } catch {
+    return true;
+  }
+}
+
 export async function hapticTap(style: 'light' | 'medium' = 'light'): Promise<void> {
+  if (!isHapticsEnabled()) return;
   try {
     if (isNativeAndroid()) {
       await Haptics.impact({
@@ -58,6 +71,17 @@ export async function hapticTap(style: 'light' | 'medium' = 'light'): Promise<vo
     }
     if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
       navigator.vibrate(style === 'medium' ? 18 : 9);
+    }
+  } catch {
+    // ignore unsupported device
+  }
+}
+
+export function vibratePattern(pattern: number | number[]): void {
+  if (!isHapticsEnabled()) return;
+  try {
+    if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+      navigator.vibrate(pattern);
     }
   } catch {
     // ignore unsupported device

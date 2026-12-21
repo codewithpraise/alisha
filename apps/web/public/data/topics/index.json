@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "totalChapters": 76,
+  "version": 3,
+  "totalChapters": 81,
   "packs": [
     "family-life.json",
     "the-unseen.json",
@@ -12,6 +12,7 @@
     "fiqh-everyday.json",
     "contemporary-muslim.json",
     "quran-hadith-guides.json",
-    "life-milestones-community.json"
+    "life-milestones-community.json",
+    "deen-blueprint-additions.json"
   ]
 }

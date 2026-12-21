@@ -465,30 +465,30 @@ html[data-arabic-font='nastaliq'] .font-arabic-script {
 }
 
 /* High-contrast Tajweed Ink Palette (Daylight Parchment & Soft Pink Blush) */
-[data-theme='parchment'],
-[data-theme='blush'] {
-  --tj-silent: #8b8579;
-  --tj-ghunnah: #c2410c;
-  --tj-ikhfa: #0f766e;
+html[data-theme='parchment'],
+html[data-theme='blush'] {
+  --tj-silent: #8f7c84;
+  --tj-ghunnah: #d9480f;
+  --tj-ikhfa: #0d9488;
   --tj-iqlab: #1d4ed8;
-  --tj-qalqalah: #0369a1;
+  --tj-qalqalah: #0284c7;
   --tj-idgham: #15803d;
-  --tj-idgham-no: #6b7280;
-  --tj-madd-normal: #a16207;
-  --tj-madd-long: #b91c1c;
-  --tj-madd-perm: #b45309;
+  --tj-idgham-no: #64748b;
+  --tj-madd-normal: #b45309;
+  --tj-madd-long: #dc2626;
+  --tj-madd-perm: #c2410c;
 }
 
-.tj-silent { color: var(--tj-silent); }
-.tj-ghunnah { color: var(--tj-ghunnah); }
-.tj-ikhfa { color: var(--tj-ikhfa); }
-.tj-iqlab { color: var(--tj-iqlab); }
-.tj-qalqalah { color: var(--tj-qalqalah); }
-.tj-idgham { color: var(--tj-idgham); }
-.tj-idgham-no { color: var(--tj-idgham-no); }
-.tj-madd-normal { color: var(--tj-madd-normal); }
-.tj-madd-long { color: var(--tj-madd-long); }
-.tj-madd-perm { color: var(--tj-madd-perm); }
+.tj-silent { color: var(--tj-silent) !important; }
+.tj-ghunnah { color: var(--tj-ghunnah) !important; }
+.tj-ikhfa { color: var(--tj-ikhfa) !important; }
+.tj-iqlab { color: var(--tj-iqlab) !important; }
+.tj-qalqalah { color: var(--tj-qalqalah) !important; }
+.tj-idgham { color: var(--tj-idgham) !important; }
+.tj-idgham-no { color: var(--tj-idgham-no) !important; }
+.tj-madd-normal { color: var(--tj-madd-normal) !important; }
+.tj-madd-long { color: var(--tj-madd-long) !important; }
+.tj-madd-perm { color: var(--tj-madd-perm) !important; }
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;

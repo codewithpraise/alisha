@@ -125,8 +125,8 @@ export default function TodayPage() {
   const exploreItems = [
     { href: '/duas', title: 'Duas', ar: 'الأدعية', sub: 'Rizq, Barakah & Rahmah first · Sahih, 40 Rabbana & Hisn', icon: ScrollText },
     { href: '/hadith', title: 'Hadith', ar: 'الحديث', sub: '37,000+ records & 761 explained', icon: Scale },
-    { href: '/topics', title: 'Deen & Life', ar: 'الحياة', sub: '76 chapters: Marriage, Qur’an Guides, Jinn, Jannah, Fiqh, Milestones & Modern Life', icon: Layers },
-    { href: '/knowledge', title: 'History & Deen', ar: 'التاريخ', sub: '48 chapters: Seerah, Prophets, Caliphates, Global Islam, Sciences & Renewal', icon: Landmark },
+    { href: '/topics', title: 'Deen & Life', ar: 'الحياة', sub: '81 chapters: Marriage, Qur’an, Bioethics, Digital Ethics, Epistemology & More', icon: Layers },
+    { href: '/knowledge', title: 'History & Deen', ar: 'التاريخ', sub: '54 chapters: Zero-to-Alim, 24 Fallacies, Tawhid, Seerah, Caliphates & Renewal', icon: Landmark },
     { href: '/names', title: '99 Names', ar: 'الأسماء', sub: 'Asma al-Husna & contemplation', icon: MoonStar },
     { href: '/calendar', title: 'Calendar & Fasts', ar: 'التقويم', sub: 'Ramadan, Shawwal, Sha’ban & Special Adhkar', icon: CalendarDays },
     ...(settings.showWomensFiqh !== false

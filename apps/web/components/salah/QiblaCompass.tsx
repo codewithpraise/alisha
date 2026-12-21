@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Compass, Navigation, Sun, AlertTriangle } from 'lucide-react';
+import { hapticTap } from '@/lib/native-bridge';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -125,9 +126,7 @@ export function QiblaCompass({
     const isNowAligned = diff <= 4;
     setAligned(isNowAligned);
     if (isNowAligned && !lastAlignRef.current) {
-      if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-        try { navigator.vibrate(20); } catch {}
-      }
+      hapticTap('medium');
     }
     lastAlignRef.current = isNowAligned;
   }, [heading, qiblaDeg]);

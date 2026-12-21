@@ -24,6 +24,7 @@ const OTHER_CATS = DUA_CATEGORIES.filter((c) => c.id !== 'rizq_debt');
 const ALL_CATEGORIES = [
   { id: 'all', name: 'All (Rizq & Rahmah First)', nameAr: 'الكل' },
   ...(RIZQ_CAT ? [{ ...RIZQ_CAT, name: 'Rizq, Barakah & Rahmah' }] : []),
+  { id: 'beauty_noor', name: 'Beauty, Noor & Growth', nameAr: 'النور والجمال' },
   { id: 'rabbana_quranic', name: '40 Rabbana (Qur’an)', nameAr: 'ربنا' },
   ...OTHER_CATS.filter((c) => c.id !== 'all'),
 ];

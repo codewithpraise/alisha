@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Minus, RotateCcw, Volume2, VolumeX } from 'lucide-react';
-import { hapticTap, playAcousticCue } from '@/lib/native-bridge';
+import { hapticTap, playAcousticCue, vibratePattern } from '@/lib/native-bridge';
 import { cn } from '@/lib/utils';
 
 interface Ripple {
@@ -156,7 +156,7 @@ export function TasbihInstrument({
         setMilestoneFlash(true);
         setTimeout(() => setMilestoneFlash(false), 1200);
         if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-          try { navigator.vibrate([18, 45, 26]); } catch {}
+          vibratePattern([18, 45, 26]);
         } else {
           hapticTap('medium');
         }
