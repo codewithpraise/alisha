@@ -131,10 +131,23 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     window.addEventListener('beforeinstallprompt', onBeforeInstall);
     window.addEventListener('appinstalled', onAppInstalled);
 
-    // 1-second clock tick for live Salah countdown & window transitions
-    const timer = window.setInterval(() => setNow(new Date()), 1000);
+    // Battery-friendly 1-second clock tick: pauses cleanly while tab/app is backgrounded!
+    let timer: number | null = window.setInterval(() => setNow(new Date()), 1000);
+    const onVisibility = () => {
+      if (document.hidden) {
+        if (timer !== null) {
+          window.clearInterval(timer);
+          timer = null;
+        }
+      } else {
+        setNow(new Date());
+        if (timer === null) timer = window.setInterval(() => setNow(new Date()), 1000);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
 
     return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('alisha:settings-changed', onSettings);
       window.removeEventListener('alisha:salah-changed', onDataChange);
       window.removeEventListener('alisha:tasks-changed', onDataChange);
@@ -144,7 +157,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       window.removeEventListener('beforeinstallprompt', onBeforeInstall);
       window.removeEventListener('appinstalled', onAppInstalled);
       window.removeEventListener('keydown', onKeyDown);
-      window.clearInterval(timer);
+      if (timer !== null) window.clearInterval(timer);
     };
   }, []);
 
@@ -317,9 +330,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       },
     });
     setNativeLiveNotification(settings.notifications.liveShadeCountdown);
-    scheduleNativeAlerts(buildUpcomingAlerts(new Date(), settings));
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [syncSignature, mounted]);
+
+  // Battery-friendly: only reschedule Android AlarmManager when date, location, method, or notification settings change
+  const alertScheduleSig = `${dateKey}-${settings.location.lat.toFixed(3)}-${settings.location.lon.toFixed(3)}-${settings.method}-${settings.madhab}-${JSON.stringify(settings.notifications)}-${JSON.stringify(settings.offsets)}-${settings.warningLeadMinutes}`;
+  useEffect(() => {
+    if (!mounted) return;
+    scheduleNativeAlerts(buildUpcomingAlerts(new Date(), settings));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [alertScheduleSig, mounted]);
 
   // Foreground web/PWA reminder dispatcher (fires due Salah & Adhkar alerts while tab is active)
   useEffect(() => {

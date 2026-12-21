@@ -24,9 +24,11 @@ export type SkyPhase =
 export type ThemePreference =
   | 'auto'
   | 'midnight'
+  | 'soft'
+  | 'parchment'
+  | 'blush'
   | 'lapis'
   | 'stone'
-  | 'parchment'
   | 'emerald';
 
 export type AccentPaletteId = 'brass' | 'gold' | 'emerald' | 'sapphire' | 'copper';
@@ -269,6 +271,7 @@ export interface AudioRangeRequest {
   surahName?: string;
   contextLabel?: string;
   autoPlay?: boolean;
+  skipBismillah?: boolean;
 }
 
 export interface ReciterOption {

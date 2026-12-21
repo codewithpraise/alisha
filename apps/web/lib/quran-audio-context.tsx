@@ -11,10 +11,13 @@ import {
 import {
   loadOfflineAudioMap,
   loadSettings,
+  recordQuranActivity,
   removeOfflineAudioEntry,
   saveOfflineAudioEntry,
   saveSettings,
 } from './storage';
+import { getDateKey } from './utils';
+import { stopNativeMedia, syncNativeMedia } from './native-bridge';
 import type { AudioRangeRequest, ReciterOption } from './types';
 
 export type LoopMode = 'off' | 'ayah' | 'range' | 'surah';
@@ -101,6 +104,9 @@ export function QuranAudioProvider({ children }: { children: React.ReactNode }) 
   const pauseTimerRef = useRef<number | null>(null);
   const activeBlobUrlRef = useRef<string | null>(null);
   const triedFailoverRef = useRef<boolean>(false);
+  const playRequestIdRef = useRef<number>(0);
+  const playingBismillahRef = useRef<boolean>(false);
+  const lastMediaSyncRef = useRef<number>(0);
 
   const [isOpen, setIsOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -220,9 +226,11 @@ export function QuranAudioProvider({ children }: { children: React.ReactNode }) 
   }, []);
 
   const playAyahInternal = useCallback(
-    async (sNum: number, aNum: number, rOverride?: ReciterOption, shouldPlay = true) => {
+    async (sNum: number, aNum: number, rOverride?: ReciterOption, shouldPlay = true, isBismillahIntro = false) => {
       const audio = audioRef.current;
       if (!audio) return;
+      const reqId = ++playRequestIdRef.current;
+      playingBismillahRef.current = isBismillahIntro;
       clearHifzTimer();
       triedFailoverRef.current = false;
       setError(null);
@@ -231,48 +239,78 @@ export function QuranAudioProvider({ children }: { children: React.ReactNode }) 
       setDuration(0);
 
       const activeReciter = rOverride ?? stateRef.current.reciter;
-      const src = await resolveAudioSource(activeReciter, sNum, aNum);
+      // Bismillah intro uses Surah 1 Ayah 1 from the exact same reciter!
+      const fetchSurah = isBismillahIntro ? 1 : sNum;
+      const fetchAyah = isBismillahIntro ? 1 : aNum;
+      const src = await resolveAudioSource(activeReciter, fetchSurah, fetchAyah);
+      // Stale async fetch guard — never let an older click overwrite a newer ayah!
+      if (reqId !== playRequestIdRef.current) return;
+
       audio.src = src;
       audio.playbackRate = stateRef.current.speed;
-      // preservesPitch is supported across modern browsers
       (audio as HTMLAudioElement & { preservesPitch?: boolean }).preservesPitch = true;
 
       if (shouldPlay) {
         try {
           await audio.play();
+          if (reqId !== playRequestIdRef.current) return;
           setIsPlaying(true);
         } catch {
+          if (reqId !== playRequestIdRef.current) return;
           setIsPlaying(false);
         }
       }
       setIsLoading(false);
-      preloadNextAyah(activeReciter, sNum, aNum, stateRef.current.totalVerses);
+      if (isBismillahIntro) {
+        preloadNextAyah(activeReciter, sNum, 1, stateRef.current.totalVerses);
+      } else {
+        preloadNextAyah(activeReciter, sNum, aNum, stateRef.current.totalVerses);
+      }
     },
     [clearHifzTimer, preloadNextAyah, resolveAudioSource]
   );
 
-  // Update MediaSession metadata (gives Android/iOS Spotify-style moving notification card)
-  const updateRecitationMediaSession = useCallback(() => {
-    if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
-    try {
-      const st = stateRef.current;
-      navigator.mediaSession.metadata = new MediaMetadata({
-        title: `${st.surahName} · Ayah ${st.currentAyah}${st.contextLabel ? ` (${st.contextLabel})` : ''}`,
+  // Update MediaSession metadata + native Android Spotify-like MediaStyle notification
+  const updateRecitationMediaSession = useCallback((forceNativeSync = false) => {
+    const st = stateRef.current;
+    const titleStr = playingBismillahRef.current
+      ? `Bismillah · ${st.surahName}`
+      : `${st.surahName} · Ayah ${st.currentAyah}${st.contextLabel ? ` (${st.contextLabel})` : ''}`;
+
+    if (typeof navigator !== 'undefined' && 'mediaSession' in navigator) {
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: titleStr,
+          artist: st.reciter.name,
+          album: 'Alisha · Al-Qur’an',
+          artwork: [
+            { src: '/art/recitation.png', sizes: '512x512', type: 'image/png' },
+          ],
+        });
+        navigator.mediaSession.playbackState = st.isPlaying ? 'playing' : 'paused';
+      } catch {
+        // ignore
+      }
+    }
+
+    const nowMs = Date.now();
+    if (forceNativeSync || nowMs - lastMediaSyncRef.current > 2000) {
+      lastMediaSyncRef.current = nowMs;
+      const el = audioRef.current;
+      syncNativeMedia({
+        title: titleStr,
         artist: st.reciter.name,
-        album: 'Alisha · Al-Qur’an',
-        artwork: [
-          { src: '/art/recitation.png', sizes: '512x512', type: 'image/png' },
-        ],
+        playing: st.isPlaying,
+        positionMs: Math.round((el?.currentTime || 0) * 1000),
+        durationMs: Math.round((Number.isFinite(el?.duration) ? el!.duration : 0) * 1000),
+        speed: st.speed || 1,
       });
-      navigator.mediaSession.playbackState = st.isPlaying ? 'playing' : 'paused';
-    } catch {
-      // ignore
     }
   }, []);
 
   useEffect(() => {
-    if (isOpen) updateRecitationMediaSession();
-  }, [isOpen, surah, surahName, currentAyah, reciterId, isPlaying, contextLabel, updateRecitationMediaSession]);
+    if (isOpen) updateRecitationMediaSession(true);
+  }, [isOpen, surah, surahName, currentAyah, reciterId, isPlaying, contextLabel, speed, updateRecitationMediaSession]);
 
   // Attach core audio element listeners
   useEffect(() => {
@@ -284,6 +322,7 @@ export function QuranAudioProvider({ children }: { children: React.ReactNode }) 
     const handleLoaded = () => {
       setDuration(Number.isFinite(audio.duration) ? audio.duration : 0);
       setIsLoading(false);
+      updateRecitationMediaSession(true);
     };
     const handleTime = () => {
       setCurrentTime(audio.currentTime || 0);
@@ -323,6 +362,20 @@ export function QuranAudioProvider({ children }: { children: React.ReactNode }) 
     };
     const handleEnded = () => {
       const st = stateRef.current;
+      // Seamless handoff from Bismillah intro right into Ayah 1!
+      if (playingBismillahRef.current) {
+        playingBismillahRef.current = false;
+        setCurrentAyah(st.rangeStart || 1);
+        playAyahInternal(st.surah, st.rangeStart || 1, st.reciter, true, false);
+        return;
+      }
+      // Log genuine Qur'an listening progress for daily/yearly analytics!
+      try {
+        const tz = loadSettings().location.timeZone;
+        recordQuranActivity(getDateKey(new Date(), tz), st.surah, 1, Number.isFinite(audio.duration) ? audio.duration : 0);
+      } catch {
+        // ignore storage edge
+      }
       const runAfterGap = (fn: () => void) => {
         const gapMs =
           st.hifzPauseMode === '0'
@@ -471,10 +524,28 @@ export function QuranAudioProvider({ children }: { children: React.ReactNode }) 
       setRepeatLap(1);
       setIsOpen(true);
 
+      // Update stateRef immediately so Bismillah / end callbacks see fresh Surah & Ayah bounds!
+      stateRef.current.surah = req.surah;
+      stateRef.current.surahName = req.surahName || `Surah ${req.surah}`;
+      stateRef.current.totalVerses = inferredTotal;
+      stateRef.current.currentAyah = req.startAyah;
+      stateRef.current.rangeStart = req.startAyah;
+      stateRef.current.rangeEnd = req.endAyah;
+      stateRef.current.contextLabel = req.contextLabel || '';
+
       if (req.contextLabel && req.endAyah > req.startAyah) {
         setLoopModeState('off');
       }
-      playAyahInternal(req.surah, req.startAyah, undefined, req.autoPlay !== false);
+
+      // Play Bismillah before Ayah 1 when reciting a Surah from its start (except Surah 1 Al-Fatihah & Surah 9 At-Tawbah)
+      const needsBismillah =
+        req.startAyah === 1 &&
+        !req.skipBismillah &&
+        !req.contextLabel &&
+        req.surah !== 1 &&
+        req.surah !== 9;
+
+      playAyahInternal(req.surah, req.startAyah, undefined, req.autoPlay !== false, needsBismillah);
     },
     [playAyahInternal, surah, totalVerses]
   );
@@ -586,11 +657,33 @@ export function QuranAudioProvider({ children }: { children: React.ReactNode }) 
 
   const closePlayer = useCallback(() => {
     clearHifzTimer();
+    playingBismillahRef.current = false;
+    ++playRequestIdRef.current;
     audioRef.current?.pause();
     setIsPlaying(false);
     setIsOpen(false);
     setExpanded(false);
+    stopNativeMedia();
   }, [clearHifzTimer]);
+
+  // Listen to native Android Notification Center MediaSession transport controls
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onNativeMedia = (e: Event) => {
+      const detail = (e as CustomEvent<{ action?: string; seekMs?: number }>).detail;
+      if (!detail?.action) return;
+      if (detail.action === 'play') resume();
+      else if (detail.action === 'pause') pause();
+      else if (detail.action === 'next') nextAyah();
+      else if (detail.action === 'prev') prevAyah();
+      else if (detail.action === 'close') closePlayer();
+      else if (detail.action === 'seek' && typeof detail.seekMs === 'number' && detail.seekMs >= 0) {
+        seek(detail.seekMs / 1000);
+      }
+    };
+    window.addEventListener('alisha:native-media', onNativeMedia);
+    return () => window.removeEventListener('alisha:native-media', onNativeMedia);
+  }, [closePlayer, nextAyah, pause, prevAyah, resume, seek]);
 
   // Register MediaSession hardware/shade action handlers
   useEffect(() => {

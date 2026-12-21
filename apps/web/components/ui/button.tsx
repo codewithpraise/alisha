@@ -5,19 +5,19 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass disabled:pointer-events-none disabled:opacity-45 active:scale-[0.98]',
+  'btn-editorial relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass disabled:pointer-events-none disabled:opacity-55 active:scale-[0.96]',
   {
     variants: {
       variant: {
-        primary: 'bg-brass text-brass-contrast hover:bg-brass-strong shadow-sm',
+        primary: 'btn-editorial-primary bg-brass text-brass-contrast font-semibold shadow-[0_6px_22px_-8px_rgb(var(--accent-rgb)/0.65)]',
         subtle:
-          'bg-raised/80 text-ivory border border-hairline/80 hover:border-brass/50 hover:bg-raised',
-        ghost: 'text-muted hover:text-ivory hover:bg-raised/60',
-        sacred: 'bg-sacred text-sacred-contrast hover:opacity-95',
-        warn: 'bg-warn text-warn-contrast hover:opacity-95',
-        danger: 'bg-danger text-danger-contrast hover:opacity-95',
+          'btn-editorial-subtle bg-raised/85 text-ivory border border-hairline/85 hover:border-brass/60',
+        ghost: 'btn-editorial-ghost text-muted hover:text-ivory hover:bg-raised/65',
+        sacred: 'btn-editorial-sacred bg-sacred text-sacred-contrast font-semibold shadow-[0_6px_20px_-8px_rgb(var(--sacred-rgb)/0.6)]',
+        warn: 'bg-warn text-warn-contrast font-semibold hover:brightness-105',
+        danger: 'bg-danger text-danger-contrast font-semibold hover:brightness-105',
         outline:
-          'border border-hairline text-ivory hover:border-brass/60 hover:text-brass bg-transparent',
+          'btn-editorial-outline border border-hairline text-ivory bg-transparent hover:border-brass/70',
       },
       size: {
         xs: 'h-7 px-3 text-xs',
@@ -39,13 +39,17 @@ export interface ButtonProps
     VariantProps<typeof buttonVariants> {}
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, type = 'button', ...props }, ref) => (
+  ({ className, variant, size, type = 'button', children, ...props }, ref) => (
     <button
       ref={ref}
       type={type}
       className={cn(buttonVariants({ variant, size }), className)}
       {...props}
-    />
+    >
+      <span className="btn-editorial-content relative z-10 inline-flex items-center justify-center gap-2">
+        {children}
+      </span>
+    </button>
   )
 );
 Button.displayName = 'Button';

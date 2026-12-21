@@ -133,7 +133,7 @@ export const WOMENS_DUAS: WomensDuaItem[] = [
     transliteration: 'Rabbana hab lana min azwajina wa dhurriyyatina qurrata a‘yunin waj‘alna lil-muttaqina imama.',
     translation: 'Our Lord, grant us from our spouses and offspring comfort to our eyes, and make us leaders for the righteous.',
     reference: 'Qur’an 25:74',
-    howTo: 'Also pair with reading Surah Maryam and Surah Al-Inshiqaq for ease and reflection.',
+    howTo: 'Pair with reading Surah Maryam (Ch. 19) and Surah Al-Inshiqaq (Ch. 84) for ease and reflection.',
     audioSurah: 25,
     audioStart: 74,
     audioEnd: 74,
@@ -184,6 +184,107 @@ export const HANAFI_WOMENS_RULES = [
   {
     title: 'Qur’an & Mushaf Etiquette (Hanafi)',
     detail: 'Listening freely is encouraged. Avoid touching a physical Mushaf without a detached cloth/barrier or reciting whole verses with the intention of tilawah; short verses said strictly as du’a (e.g. Ayat al-Kursi / Rabbana) are allowed.',
+  },
+];
+
+export interface EvidenceCard {
+  id: string;
+  tier: 'First-Line Clinical' | 'Strong Evidence' | 'Helpful Support' | 'Medical Safety';
+  title: string;
+  mechanism: string;
+  howTo: string;
+  source: string;
+}
+
+/** Fact-checked against ACOG, NHS & Cochrane guidelines for primary dysmenorrhea */
+export const PERIOD_PAIN_SCIENCE: EvidenceCard[] = [
+  {
+    id: 'pre_nsaids',
+    tier: 'First-Line Clinical',
+    title: 'NSAIDs Started 1–2 Days BEFORE Bleeding (or at First Sign)',
+    mechanism:
+      'Painful cramps (primary dysmenorrhea) are driven by uterine prostaglandins that trigger intense muscle contractions and temporarily reduce blood flow. NSAIDs (ibuprofen, naproxen, mefenamic acid) block prostaglandin synthesis directly — stopping pain BEFORE the inflammatory wave peaks.',
+    howTo:
+      'For predictable cycles and severe cramps, clinical guidelines (ACOG / AAFP) show pre-dosing 24–48 hours prior to expected bleeding — or right at the first cramp/spot — on a scheduled basis for the first 2–3 days works far better than waiting until severe pain sets in. Take with food and check with a doctor if you have stomach ulcers, kidney disease, bleeding disorders, or aspirin-sensitive asthma.',
+    source: 'ACOG Practice Bulletin · Cochrane Review',
+  },
+  {
+    id: 'heat_therapy',
+    tier: 'Strong Evidence',
+    title: 'Continuous Local Heat (Heating Pads & Warm Patches)',
+    mechanism:
+      'Topical heat relaxes contracted uterine muscle fibers, dilates local blood vessels to ease ischemia, and interrupts pain signaling along sensory nerves.',
+    howTo:
+      'Randomized clinical trials found continuous low-level heat therapy (40°C / warm heating pad, hot water bottle wrapped in a towel, or adhesive heat patch over the lower abdomen or lower back) provides relief comparable to oral ibuprofen in many women — safe alone or paired right alongside medication. Never place scorching heat directly on bare skin.',
+    source: 'NIH / Cochrane Systematic Review',
+  },
+  {
+    id: 'movement_breathing',
+    tier: 'Helpful Support',
+    title: 'Gentle Walking, Hip Mobility & Slow Breathing',
+    mechanism:
+      'Light aerobic movement boosts endorphins and pelvic circulation; slow diaphragmatic exhalation lowers sympathetic nervous system tension that amplifies cramping.',
+    howTo:
+      'Even 15–20 minutes of gentle walking, child’s pose, cat-cow, or lying with knees propped up on a pillow eases lower-back tightness. Intense workouts are optional — listen to energy levels honestly.',
+    source: 'ACOG · NHS Guidance',
+  },
+  {
+    id: 'mood_nervous_system',
+    tier: 'Helpful Support',
+    title: 'Stress, Sleep & Emotional Regulation (Not “Just In Your Head”)',
+    mechanism:
+      'Stress hormones (cortisol & adrenaline) and sleep deprivation measurably lower pain thresholds and heighten uterine muscle tension, making identical cramps feel much sharper.',
+    howTo:
+      'Protect sleep, soften your schedule during day 1–2 where possible, stay hydrated with warm fluids (ginger or chamomile tea may modestly ease cramps), keep comforting company/scents/dhikr nearby, and drop guilt about resting while Allah Himself excused your prayer.',
+    source: 'NIH / Clinical Pain Psychology',
+  },
+  {
+    id: 'supplements_tens',
+    tier: 'Helpful Support',
+    title: 'Magnesium, Vitamin B1, Ginger & TENS Units',
+    mechanism:
+      'Ginger acts as a mild natural COX inhibitor; magnesium and vitamin B1 (thiamine) help relax smooth muscle; TENS pads deliver gentle pulses that gate pain nerves.',
+    howTo:
+      'Clinical evidence is smaller than for NSAIDs/heat, though many women benefit steadily from warm ginger tea, magnesium-rich foods (or clinician-approved supplements), and drug-free wearable TENS devices.',
+    source: 'Cochrane / ACOG Supportive Options',
+  },
+  {
+    id: 'red_flags',
+    tier: 'Medical Safety',
+    title: 'When Pain Is NOT “Normal” — See a Gynecologist',
+    mechanism:
+      'Severe pain that disrupts school, work, or sleep every month can signal secondary causes like endometriosis, adenomyosis, fibroids, or pelvic infection — all treatable once properly diagnosed.',
+    howTo:
+      'Seek medical review if: NSAIDs + heat fail to bring relief; pain worsens progressively over months; pain starts well outside bleeding days; you soak a pad/tampon every hour; you faint, vomit, or run a fever; or bleeding lasts past 7–10 days.',
+    source: 'ACOG · NHS Red Flags',
+  },
+];
+
+export const PREGNANCY_POSTPARTUM_GUIDE = [
+  {
+    heading: 'Fasting in Pregnancy & Breastfeeding (Hanafi Fiqh)',
+    body: 'If a pregnant or nursing woman has a genuine fear — based on physical signs, prior experience, or a trusted doctor’s advice — that fasting may harm her own health OR her baby’s health, she is fully permitted to break or skip the fast. Under standard Hanafi practice, missed Ramadan fasts are made up later (Qaza only, no Fidya penalty) once health and nursing permit.',
+    source: 'Hanafi Usul · Al-Hidayah · SeekersGuidance',
+  },
+  {
+    heading: 'Prayer Comfort During Pregnancy',
+    body: 'Salah remains obligatory during pregnancy until actual labor bleeding (nifas) begins — however, Islam removes undue hardship. If standing, full bowing (ruku’), or floor prostration (sujud) causes severe pain, dizziness, or medical risk, pray seated on a chair using gentle nodding gestures (isharah) as needed.',
+    source: 'Sahih al-Bukhari 1117',
+  },
+  {
+    heading: 'Medical Safety: Fasting & Pain Relief (NHS & ACOG)',
+    body: 'Before fasting while pregnant or exclusively breastfeeding, consult your OB-GYN or midwife (especially with gestational diabetes, anemia, or high blood pressure). Break the fast IMMEDIATELY if you feel dizzy, faint, develop contractions, dark urine, severe headache, or reduced baby movement. For aches during pregnancy: paracetamol/acetaminophen is generally first-line when advised by your clinician — AVOID NSAIDs (like ibuprofen or aspirin) especially in the third trimester unless specifically prescribed.',
+    source: 'NHS · ACOG Clinical Guidance',
+  },
+  {
+    heading: 'Postpartum Recovery (Nifas — Up to 40 Days)',
+    body: 'In Hanafi fiqh, nifas has NO minimum (purity resumes as soon as bleeding stops cleanly) and a maximum of 40 days. Throughout nifas, all Salah is completely excused with zero Qaza owed. Once bleeding ends, perform Ghusl and resume gently.',
+    source: 'Hanafi Fiqh of Taharah',
+  },
+  {
+    heading: 'Prophetic Welcome for a Newborn',
+    body: 'Sunnah acts include whispering the Adhan softly in the baby’s right ear (many scholars practice Iqamah in the left), performing Tahnik (touching a tiny softened date to the palate), choosing a noble meaningful name, giving charity equal to the silver weight of shaved hair, and offering ‘Aqiqah (ideally on day 7 if able). Protect your child daily with Sahih al-Bukhari 3371.',
+    source: 'Sahih al-Bukhari · Sunan Abi Dawud',
   },
 ];
 

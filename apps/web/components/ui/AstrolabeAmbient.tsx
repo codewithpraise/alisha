@@ -23,12 +23,12 @@ export function AstrolabeAmbient() {
 
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       canvas.style.width = `${width}px`;
@@ -77,7 +77,8 @@ export function AstrolabeAmbient() {
       const g = cs.getPropertyValue('--sky-glow-rgb').trim().replace(/\s+/g, ', ');
       if (a) accentRgb = a;
       if (g) glowRgb = g;
-      isLight = document.documentElement.getAttribute('data-theme') === 'parchment';
+      const themeAttr = document.documentElement.getAttribute('data-theme');
+      isLight = themeAttr === 'parchment' || themeAttr === 'blush';
     };
     readPalette();
 
@@ -87,10 +88,10 @@ export function AstrolabeAmbient() {
 
     const draw = (now: number) => {
       if (document.hidden) {
-        rafId = requestAnimationFrame(draw);
+        rafId = 0;
         return;
       }
-      if (!reduced && now - lastDraw < 32) {
+      if (!reduced && now - lastDraw < 50) {
         rafId = requestAnimationFrame(draw);
         return;
       }
@@ -188,15 +189,29 @@ export function AstrolabeAmbient() {
         }
       }
 
-      if (!reduced) {
+      // Zero idle battery waste when tab is static or hidden
+      if (!reduced && !document.hidden) {
         rafId = requestAnimationFrame(draw);
+      } else {
+        rafId = 0;
       }
     };
 
+    const onVisibility = () => {
+      if (document.hidden) {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else if (!reduced && !rafId) {
+        lastDraw = 0;
+        rafId = requestAnimationFrame(draw);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
     rafId = requestAnimationFrame(draw);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      if (rafId) cancelAnimationFrame(rafId);
+      document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('scroll', onScroll);

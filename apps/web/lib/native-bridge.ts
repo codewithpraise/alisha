@@ -8,6 +8,16 @@ interface SalahBridgeInterface {
   syncState(payload: { stateJson: string }): Promise<{ ok: boolean }>;
   scheduleAlerts(payload: { alertsJson: string }): Promise<{ ok: boolean; count?: number }>;
   setLiveNotificationEnabled(payload: { enabled: boolean }): Promise<{ ok: boolean }>;
+  updateMediaState(payload: {
+    title: string;
+    artist: string;
+    playing: boolean;
+    positionMs: number;
+    durationMs: number;
+    speed: number;
+  }): Promise<{ ok: boolean }>;
+  stopMedia(): Promise<{ ok: boolean }>;
+  openNotificationSettings(): Promise<{ ok: boolean }>;
   consumePendingActions(): Promise<{ actionsJson: string }>;
   requestNotificationPermissions(): Promise<{ granted: boolean; exactAlarms: boolean }>;
 }
@@ -190,6 +200,40 @@ export async function setNativeLiveNotification(enabled: boolean): Promise<void>
     await SalahBridge.setLiveNotificationEnabled({ enabled });
   } catch {
     // plugin unavailable
+  }
+}
+
+export async function syncNativeMedia(payload: {
+  title: string;
+  artist: string;
+  playing: boolean;
+  positionMs: number;
+  durationMs: number;
+  speed: number;
+}): Promise<void> {
+  if (!isNativeAndroid()) return;
+  try {
+    await SalahBridge.updateMediaState(payload);
+  } catch {
+    // plugin unavailable
+  }
+}
+
+export async function stopNativeMedia(): Promise<void> {
+  if (!isNativeAndroid()) return;
+  try {
+    await SalahBridge.stopMedia();
+  } catch {
+    // plugin unavailable
+  }
+}
+
+export async function openNativeNotificationSettings(): Promise<void> {
+  if (!isNativeAndroid()) return;
+  try {
+    await SalahBridge.openNotificationSettings();
+  } catch {
+    // ignore
   }
 }
 

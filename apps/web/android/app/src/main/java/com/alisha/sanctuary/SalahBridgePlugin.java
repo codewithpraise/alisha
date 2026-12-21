@@ -64,7 +64,51 @@ public class SalahBridgePlugin extends Plugin {
             SalahCountdownService.startOrUpdate(ctx);
         } else {
             ctx.stopService(new Intent(ctx, SalahCountdownService.class));
+            android.app.NotificationManager nm = (android.app.NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (nm != null) nm.cancel(SalahCountdownService.NOTIF_ID);
         }
+        JSObject ret = new JSObject();
+        ret.put("ok", true);
+        call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void updateMediaState(PluginCall call) {
+        Context ctx = getContext();
+        String title = call.getString("title", "Al-Qur’an");
+        String artist = call.getString("artist", "Mishary Rashid Alafasy");
+        boolean playing = Boolean.TRUE.equals(call.getBoolean("playing", false));
+        long positionMs = call.getLong("positionMs", 0L);
+        long durationMs = call.getLong("durationMs", 0L);
+        Double speedD = call.getDouble("speed", 1.0);
+        float speed = speedD != null ? speedD.floatValue() : 1.0f;
+        QuranMediaService.update(ctx, title, artist, playing, positionMs, durationMs, speed);
+        JSObject ret = new JSObject();
+        ret.put("ok", true);
+        call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void stopMedia(PluginCall call) {
+        QuranMediaService.stop(getContext());
+        JSObject ret = new JSObject();
+        ret.put("ok", true);
+        call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void openNotificationSettings(PluginCall call) {
+        Context ctx = getContext();
+        Intent i = new Intent();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            i.setAction(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+            i.putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, ctx.getPackageName());
+        } else {
+            i.setAction(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+            i.setData(android.net.Uri.parse("package:" + ctx.getPackageName()));
+        }
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try { ctx.startActivity(i); } catch (Exception ignored) {}
         JSObject ret = new JSObject();
         ret.put("ok", true);
         call.resolve(ret);

@@ -59,18 +59,38 @@ function DhikrContent() {
     }
   }, [mounted, dateKey, params]);
 
+  const RIZQ_PRIORITY_ORDER = [
+    'istighfar',
+    'sayyidul_istighfar',
+    'hasbunallah',
+    'huda_tuqa_ghina',
+    'alhamdulillah',
+    'la_hawla',
+    'ya_hayyu_ya_qayyum',
+    'salawat',
+  ];
+  const sortRizqFirst = (list: DhikrItem[]) =>
+    [...list].sort((a, b) => {
+      const ia = RIZQ_PRIORITY_ORDER.indexOf(a.id);
+      const ib = RIZQ_PRIORITY_ORDER.indexOf(b.id);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+
   const filteredList = useMemo(() => {
     if (selectedSituation) {
       const sit = LIFE_SITUATIONS.find((s) => s.id === selectedSituation);
-      if (sit) return ADHKAR_LIBRARY.filter((d) => sit.dhikrIds.includes(d.id));
+      if (sit) return sortRizqFirst(ADHKAR_LIBRARY.filter((d) => sit.dhikrIds.includes(d.id)));
     }
-    if (category === 'all') return ADHKAR_LIBRARY;
+    if (category === 'all') return sortRizqFirst(ADHKAR_LIBRARY);
     if (['morning', 'evening', 'post_salah', 'sleep'].includes(category)) {
-      return ADHKAR_LIBRARY.filter((d) =>
-        d.routineGroups?.includes(category as 'morning' | 'evening' | 'post_salah' | 'sleep')
+      return sortRizqFirst(
+        ADHKAR_LIBRARY.filter((d) =>
+          d.routineGroups?.includes(category as 'morning' | 'evening' | 'post_salah' | 'sleep')
+        )
       );
     }
-    return ADHKAR_LIBRARY.filter((d) => d.category === category);
+    return sortRizqFirst(ADHKAR_LIBRARY.filter((d) => d.category === category));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [category, selectedSituation]);
 
   const activeDhikr: DhikrItem = useMemo(() => {

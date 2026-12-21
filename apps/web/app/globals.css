@@ -218,6 +218,62 @@
     --accent-strong-rgb: 244 170 132;
   }
 
+  /* In-between Soft Theme: calm muted warm slate-stone (gentle day/night balance) */
+  [data-theme='soft'] {
+    --bg-rgb: 44 43 40;
+    --deep-rgb: 36 35 33;
+    --surface-rgb: 54 52 48;
+    --raised-rgb: 66 63 58;
+    --border-rgb: 98 93 85;
+    --text-rgb: 244 239 231;
+    --muted-rgb: 198 190 178;
+    --subtle-rgb: 162 154 142;
+    --accent-rgb: 218 182 118;
+    --accent-strong-rgb: 236 204 144;
+    --accent-contrast-rgb: 30 26 20;
+    --sacred-rgb: 112 196 156;
+    --sacred-contrast-rgb: 14 28 20;
+    --warn-rgb: 238 178 96;
+    --warn-contrast-rgb: 32 22 8;
+    --danger-rgb: 234 126 118;
+    --danger-contrast-rgb: 34 12 10;
+    --sky-glow-rgb: 186 168 136;
+    --sky-glow-alpha: 0.16;
+    --sky-horizon-a: #2c2b28;
+    --sky-horizon-b: #34322e;
+    --sky-horizon-c: #3f3c36;
+    --grain-opacity: 0.032;
+    color-scheme: dark;
+  }
+
+  /* Soft Pink Theme: Awwwards Gavril&Co-inspired warm alabaster blush & plum-espresso ink (>=11:1 contrast) */
+  [data-theme='blush'] {
+    --bg-rgb: 250 245 243;
+    --deep-rgb: 244 234 232;
+    --surface-rgb: 254 251 250;
+    --raised-rgb: 240 226 225;
+    --border-rgb: 218 196 194;
+    --text-rgb: 38 26 28;
+    --muted-rgb: 98 72 76;
+    --subtle-rgb: 126 98 102;
+    --accent-rgb: 148 74 82;
+    --accent-strong-rgb: 120 56 64;
+    --accent-contrast-rgb: 254 251 250;
+    --sacred-rgb: 34 114 82;
+    --sacred-contrast-rgb: 254 251 250;
+    --warn-rgb: 168 92 24;
+    --warn-contrast-rgb: 254 251 250;
+    --danger-rgb: 170 46 56;
+    --danger-contrast-rgb: 254 251 250;
+    --sky-glow-rgb: 222 174 176;
+    --sky-glow-alpha: 0.24;
+    --sky-horizon-a: #faf5f3;
+    --sky-horizon-b: #f4e6e5;
+    --sky-horizon-c: #ebd5d6;
+    --grain-opacity: 0.025;
+    color-scheme: light;
+  }
+
   [data-theme='parchment'] {
     --bg-rgb: 246 241 230;
     --deep-rgb: 238 232 218;
@@ -394,8 +450,9 @@ html[data-arabic-font='nastaliq'] .font-arabic-script {
   --tj-madd-perm: #e59356;
 }
 
-/* High-contrast Tajweed Ink Palette (Daylight Parchment) */
-[data-theme='parchment'] {
+/* High-contrast Tajweed Ink Palette (Daylight Parchment & Soft Pink Blush) */
+[data-theme='parchment'],
+[data-theme='blush'] {
   --tj-silent: #8b8579;
   --tj-ghunnah: #c2410c;
   --tj-ikhfa: #0f766e;
@@ -468,6 +525,123 @@ html[data-motion='subtle'] *::before,
 html[data-motion='subtle'] *::after {
   animation-duration: 0.08s !important;
   transition-duration: 0.08s !important;
+}
+
+/* ================================================================
+   Codrops / Awwwards Editorial Button Craft (100% GPU CSS, 0 JS loops!)
+   - Directional fill sweep (::before) + soft engraved sheen (::after)
+   - Tactile spring press scale(0.96) for both mouse hover & touch tap
+   ================================================================ */
+.btn-editorial {
+  transition:
+    transform 190ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-editorial::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.btn-editorial::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.btn-editorial-primary::before {
+  background: rgb(var(--accent-strong-rgb));
+}
+.btn-editorial-primary:hover {
+  box-shadow: 0 10px 28px -10px rgb(var(--accent-rgb) / 0.85);
+}
+
+.btn-editorial-sacred::before {
+  background: rgb(var(--sacred-rgb) / 0.85);
+  filter: brightness(1.08);
+}
+
+.btn-editorial-outline::before,
+.btn-editorial-subtle::before {
+  background: rgb(var(--accent-rgb) / 0.16);
+}
+.btn-editorial-outline:hover,
+.btn-editorial-subtle:hover {
+  color: rgb(var(--accent-strong-rgb));
+}
+
+.btn-editorial-ghost::before {
+  background: rgb(var(--accent-rgb) / 0.1);
+}
+
+@media (hover: hover) {
+  .btn-editorial:hover::before {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+  .btn-editorial:hover::after {
+    transform: translateX(340%) skewX(-18deg);
+  }
+  .btn-editorial:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.btn-editorial:active {
+  transform: scale(0.96) !important;
+}
+
+/* Engraved Rub el Hizb splash stroke draw */
+@keyframes splash-draw {
+  from {
+    stroke-dashoffset: 180;
+    opacity: 0.2;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+@keyframes splash-word-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+    letter-spacing: 0.04em;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    letter-spacing: 0em;
+  }
+}
+.animate-splash-draw {
+  stroke-dasharray: 180;
+  animation: splash-draw 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.animate-splash-word {
+  animation: splash-word-rise 620ms 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -18,7 +18,12 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useApp } from '@/lib/app-context';
-import { useQuranAudio } from '@/lib/quran-audio-context';
+import {
+  isNativeAndroid,
+  openNativeNotificationSettings,
+  requestNativeNotificationPermissions,
+  setNativeLiveNotification,
+} from '@/lib/native-bridge';
 import { getHijriParts } from '@/lib/hijri-calendar';
 import {
   getPrayerLabel,
@@ -42,7 +47,7 @@ import { SalahChronometer } from '@/components/salah/SalahChronometer';
 import { EditorialHeader } from '@/components/ui/EditorialHeader';
 import { CraftSurface } from '@/components/ui/CraftSurface';
 import { Button } from '@/components/ui/button';
-import { cn, formatClock, formatCountdown } from '@/lib/utils';
+import { cn, formatClock } from '@/lib/utils';
 import type { ObligatoryKey, QazaUmriCounts } from '@/lib/types';
 
 export default function SalahPage() {
@@ -60,7 +65,6 @@ export default function SalahPage() {
     refreshLocationFromGps,
     refreshAll,
   } = useApp();
-  const audio = useQuranAudio();
   const [locating, setLocating] = useState(false);
   const [qazaTab, setQazaTab] = useState<'pending' | 'archive'>('pending');
   const [umri, setUmri] = useState<QazaUmriCounts>(EMPTY_UMRI);
@@ -80,20 +84,6 @@ export default function SalahPage() {
     return () => window.removeEventListener('alisha:salah-changed', sync);
   }, [mounted, dateKey]);
 
-  // Sync live companion MediaSession countdown if pinned in browser
-  useEffect(() => {
-    if (!audio.companion || audio.companion.kind !== 'salah') return;
-    const total = Math.max(1, (salahState.targetEnd.getTime() - salahState.windowStart.getTime()) / 1000);
-    const elapsed = Math.max(0, total - salahState.remainingSeconds);
-    audio.updateCompanionTimer({
-      title: `${formatCountdown(salahState.remainingSeconds)} left · ${salahState.shortBadge}`,
-      subtitle: `${settings.location.label} · Next: ${getPrayerLabel(salahState.nextPrayer)}`,
-      totalSeconds: total,
-      elapsedSeconds: elapsed,
-    });
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [salahState.remainingSeconds, salahState.shortBadge]);
-
   const handleGps = async () => {
     setLocating(true);
     const ok = await refreshLocationFromGps();
@@ -102,21 +92,33 @@ export default function SalahPage() {
     else toast.error('Could not read GPS — keeping your last saved location');
   };
 
-  const pinLiveShade = () => {
-    if (audio.companion?.kind === 'salah') {
-      audio.stopCompanionTimer();
-      toast('Live Salah shade timer stopped');
+  const togglePhoneShadeTimer = async () => {
+    const nextOn = !settings.notifications.liveShadeCountdown;
+    if (nextOn) {
+      const perm = await requestNativeNotificationPermissions();
+      if (!perm.granted) {
+        toast.error('Allow notifications so the Salah timer can appear in your phone’s notification center.');
+        if (isNativeAndroid()) openNativeNotificationSettings();
+        return;
+      }
+      updateSettings({
+        ...settings,
+        notifications: { ...settings.notifications, liveShadeCountdown: true },
+      });
+      await setNativeLiveNotification(true);
+      toast.success(
+        isNativeAndroid()
+          ? 'Live Salah countdown active in your phone’s notification center'
+          : 'Live Salah countdown enabled in browser notification center'
+      );
       return;
     }
-    const total = Math.max(1, (salahState.targetEnd.getTime() - salahState.windowStart.getTime()) / 1000);
-    audio.startCompanionTimer({
-      kind: 'salah',
-      title: `${formatCountdown(salahState.remainingSeconds)} left · ${salahState.shortBadge}`,
-      subtitle: `${settings.location.label} · Next: ${getPrayerLabel(salahState.nextPrayer)}`,
-      totalSeconds: total,
-      elapsedSeconds: Math.max(0, total - salahState.remainingSeconds),
+    updateSettings({
+      ...settings,
+      notifications: { ...settings.notifications, liveShadeCountdown: false },
     });
-    toast.success('Pinned live countdown to your phone notification shade');
+    await setNativeLiveNotification(false);
+    toast('Removed Salah timer from notification center');
   };
 
   const sch = salahState.schedule;
@@ -192,12 +194,15 @@ export default function SalahPage() {
               ))}
             </select>
             <Button
-              variant={audio.companion?.kind === 'salah' ? 'primary' : 'outline'}
+              variant={settings.notifications.liveShadeCountdown ? 'primary' : 'outline'}
               size="sm"
-              onClick={pinLiveShade}
+              onClick={togglePhoneShadeTimer}
+              title="Keep the live Salah countdown timer inside your phone's notification center (never inside the app screen)"
             >
               <Bell className="h-3.5 w-3.5" />
-              {audio.companion?.kind === 'salah' ? 'Shade Active' : 'Pin Shade'}
+              {settings.notifications.liveShadeCountdown
+                ? 'Notification Timer On'
+                : 'Show Timer in Notifications'}
             </Button>
           </>
         }

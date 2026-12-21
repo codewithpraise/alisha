@@ -26,13 +26,13 @@ public class SalahCountdownService extends Service {
     public static final String CHANNEL_ID = "alisha_live_salah";
     public static final int NOTIF_ID = 4201;
 
-    // Refresh progress bar & state metadata gently every 30s; OS Chronometer ticks every 1s natively with 0 CPU!
+    // Battery-friendly: refresh progress bar gently every 5 min; OS Chronometer ticks every 1s with 0 CPU wakeups!
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable ticker = new Runnable() {
         @Override
         public void run() {
             updateNotification();
-            handler.postDelayed(this, 30_000L);
+            handler.postDelayed(this, 300_000L);
         }
     };
 
@@ -44,7 +44,11 @@ public class SalahCountdownService extends Service {
             } else {
                 ctx.startService(i);
             }
-        } catch (Exception ignored) {}
+        } catch (Exception ignored) {
+            try {
+                ctx.startService(i);
+            } catch (Exception ignored2) {}
+        }
     }
 
     @Override
@@ -63,11 +67,13 @@ public class SalahCountdownService extends Service {
                 startForeground(NOTIF_ID, n);
             }
         } catch (Exception ignored) {
-            stopSelf();
+            // Fallback so timer still shows cleanly in notification shade even if FGS start was restricted
+            NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+            if (nm != null) nm.notify(NOTIF_ID, n);
             return START_NOT_STICKY;
         }
         handler.removeCallbacks(ticker);
-        handler.postDelayed(ticker, 30_000L);
+        handler.postDelayed(ticker, 300_000L);
         return START_STICKY;
     }
 
@@ -217,7 +223,7 @@ public class SalahCountdownService extends Service {
         }
 
         Intent openIntent = new Intent(this, MainActivity.class);
-        openIntent.putExtra("route", excused ? "/purity/" : "/salah/");
+        openIntent.putExtra("alisha_route", excused ? "/purity/" : "/salah/");
         openIntent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent contentPi = PendingIntent.getActivity(
             this,

@@ -20,6 +20,8 @@ import {
 import {
   GHUSL_STEPS_HANAFI,
   HANAFI_WOMENS_RULES,
+  PERIOD_PAIN_SCIENCE,
+  PREGNANCY_POSTPARTUM_GUIDE,
   WOMENS_DUAS,
   type WomensDuaItem,
 } from '@/lib/womens-fiqh';
@@ -30,7 +32,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import type { PurityState } from '@/lib/types';
 
-type TabId = 'tracker' | 'duas' | 'guidance' | 'ghusl';
+type TabId = 'tracker' | 'pain_science' | 'pregnancy' | 'duas' | 'guidance' | 'ghusl';
 
 const SITUATION_FILTERS: { id: 'all' | WomensDuaItem['situation']; label: string }[] = [
   { id: 'all', label: 'All Duas' },
@@ -143,9 +145,11 @@ export default function PurityPage() {
         onChange={setTab}
         items={[
           { id: 'tracker', label: 'Cycle & Auto-Skip' },
-          { id: 'duas', label: 'Pain & Comfort Duas', badge: WOMENS_DUAS.length },
-          { id: 'guidance', label: 'Islamic Rulings' },
-          { id: 'ghusl', label: 'Ghusl Checklist' },
+          { id: 'pain_science', label: 'Pain Relief Guide' },
+          { id: 'pregnancy', label: 'Pregnancy & Nifas' },
+          { id: 'duas', label: 'Pain & Care Duas', badge: WOMENS_DUAS.length },
+          { id: 'guidance', label: 'Hanafi Rulings' },
+          { id: 'ghusl', label: 'Ghusl' },
         ]}
       />
 
@@ -347,6 +351,80 @@ export default function PurityPage() {
               </div>
             )}
           </section>
+        </div>
+      )}
+
+      {/* TAB: EVIDENCE-BASED PERIOD PAIN RELIEF */}
+      {tab === 'pain_science' && (
+        <div className="space-y-5">
+          <div className="border-l-2 border-brass/70 pl-4 text-sm leading-relaxed text-muted">
+            Fact-checked summary of <strong className="text-ivory">ACOG, NHS &amp; Cochrane</strong> clinical guidelines for primary period cramps (<em>dysmenorrhea</em>). Severe pain is real, physiological, and treatable — pair practical medical care with du’a and rest.
+          </div>
+
+          <div className="grid items-start gap-4 md:grid-cols-2">
+            {PERIOD_PAIN_SCIENCE.map((card) => (
+              <CraftSurface key={card.id} className="space-y-3 rounded-3xl p-5 sm:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span
+                    className={cn(
+                      'rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider',
+                      card.tier === 'Medical Safety'
+                        ? 'border-danger/45 bg-danger/12 text-danger'
+                        : card.tier === 'First-Line Clinical'
+                        ? 'border-sacred/45 bg-sacred/12 text-sacred'
+                        : 'border-brass/40 bg-brass/12 text-brass'
+                    )}
+                  >
+                    {card.tier}
+                  </span>
+                  <span className="text-[10.5px] text-subtle">{card.source}</span>
+                </div>
+                <h3 className="font-serif text-2xl leading-snug text-ivory">{card.title}</h3>
+                <p className="text-xs leading-relaxed text-muted">
+                  <strong className="text-ivory/90">Why it works: </strong>
+                  {card.mechanism}
+                </p>
+                <p className="border-t border-hairline/40 pt-3 text-sm leading-relaxed text-ivory/90">
+                  {card.howTo}
+                </p>
+              </CraftSurface>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-hairline/60 bg-raised/35 px-4 py-3 text-xs text-muted">
+            <span>Educational wellness summary — always confirm medication dosing &amp; contraindications with a pharmacist or doctor.</span>
+            <Button variant="subtle" size="xs" onClick={() => { setTab('duas'); setDuaFilter('pain'); }}>
+              Open Pain Duas →
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {/* TAB: PREGNANCY & POSTPARTUM */}
+      {tab === 'pregnancy' && (
+        <div className="space-y-5">
+          <div className="border-l-2 border-sacred/70 pl-4 text-sm leading-relaxed text-muted">
+            Practical <strong className="text-ivory">Hanafi Fiqh + NHS/ACOG safety guidance</strong> covering fasting while pregnant or breastfeeding, praying comfortably, postpartum <em>Nifas</em>, and welcoming a newborn.
+          </div>
+
+          <div className="divide-y divide-hairline/50 border-y border-hairline/50">
+            {PREGNANCY_POSTPARTUM_GUIDE.map((item, idx) => (
+              <section key={item.heading} className="space-y-2 py-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="font-serif text-2xl text-ivory">
+                    <span className="mr-3 font-mono text-xs text-brass">0{idx + 1}</span>
+                    {item.heading}
+                  </h3>
+                  <span className="font-mono text-[10.5px] text-subtle">{item.source}</span>
+                </div>
+                <p className="max-w-3xl text-sm leading-relaxed text-ivory/88">{item.body}</p>
+              </section>
+            ))}
+          </div>
+
+          <Button variant="primary" size="sm" onClick={() => { setTab('duas'); setDuaFilter('pregnancy_birth'); }}>
+            <Heart className="h-3.5 w-3.5" /> Open Pregnancy &amp; Newborn Duas →
+          </Button>
         </div>
       )}
 

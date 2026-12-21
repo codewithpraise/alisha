@@ -7,7 +7,7 @@ export interface HistoryChapter {
   summary: string;
   sections: {
     heading: string;
-    body: string;
+    body?: string;
     source?: string;
     bullets?: string[];
   }[];
@@ -222,6 +222,120 @@ export const ISLAMIC_HISTORY_CHAPTERS: HistoryChapter[] = [
     quiz: [
       { q: 'According to Bukhari 6502, what is the single most beloved thing by which a servant draws near to Allah?', a: 'Fulfilling the obligatory duties (Fara’id) first — above all voluntary extras.' },
       { q: 'What is the cure for envy (hasad) taught by scholars?', a: 'Recognize Allah’s wisdom in distribution, stop comparing, and pray for barakah for that person.' },
+    ],
+  },
+  {
+    id: 'quran_compilation',
+    num: '07',
+    title: 'Revelation & Preservation of the Qur’an',
+    arabicTitle: 'علوم القرآن',
+    subtitle: 'How every single verse was memorized, dictated, cross-checked, and preserved',
+    summary:
+      'Allah Himself guaranteed the Qur’an’s preservation (15:9). Across 23 years of revelation in Makkah and Madinah, every verse underwent a three-layer safeguard: prophetic dictation to scribes, mass public memorization (hifz), and dual-witness archival verification.',
+    sections: [
+      {
+        heading: 'Makki vs Madani Revelations',
+        body: 'Makki surahs (revealed before the 622 CE Hijrah) focus on the heart’s foundation: Tawhid, the Hereafter, stories of prior Prophets, patience under injustice, and awe of creation. Madani surahs build a living society: family law, charity, prayer discipline, treaties, justice, and ethical economics.',
+      },
+      {
+        heading: 'Three Stages of Written Preservation',
+        bullets: [
+          '1. Lifetime of the Prophet ﷺ — Scribes including Zayd ibn Thabit, Ubayy ibn Ka’b, Mu’awiyah, and Ibn Mas’ud wrote verses immediately upon parchment, shoulder-bones, and palm ribs; Jibril reviewed the complete order with the Prophet ﷺ every Ramadan (twice in his final year — Bukhari 4998).',
+          '2. Caliphate of Abu Bakr (RA) — After 70 memorizers fell at Yamamah, Zayd ibn Thabit collected every fragment requiring BOTH two written witnesses AND memorized verification, binding the single master Suhuf.',
+          '3. Caliphate of ‘Uthman (RA) — As Islam reached Persia, Syria, and Egypt, ‘Uthman formed a 4-man committee to produce standardized master Mushafs distributed to major cities with live expert teachers.',
+        ],
+        source: 'Sahih al-Bukhari 4986 · 4987 · 4998',
+      },
+      {
+        heading: 'Understanding Ijazah & Qira’at',
+        body: 'Authentic recitation travels via unbroken oral chain (isnad) directly back to the Prophet ﷺ. The seven/ten canonical Qira’at (e.g., Hafs ‘an ‘Asim, Warsh ‘an Nafi’) are revealed phonetic styles preserving identical core theology and meaning.',
+      },
+    ],
+    quiz: [
+      { q: 'How many times did Jibril review the entire Qur’an with the Prophet ﷺ in his final Ramadan?', a: 'Twice (Sahih al-Bukhari 4998).' },
+      { q: 'Which companion led both Abu Bakr’s and ‘Uthman’s master Qur’an compilations?', a: 'Zayd ibn Thabit (RA).' },
+    ],
+  },
+  {
+    id: 'women_scholars',
+    num: '08',
+    title: 'Great Women Scholars & Pioneers',
+    arabicTitle: 'أعلام النساء',
+    subtitle: 'Mothers of the Believers, jurists, hadith masters, patrons & scientists',
+    summary:
+      'Far from silencing women, classical Islamic civilization relied on women as guardians of hadith, legal advisors, university founders, mystics, and physicians. Imam adh-Dhahabi noted he knew of NO woman accused of fabricating a single hadith.',
+    sections: [
+      {
+        heading: 'Khadijah, ‘A’ishah & Umm Salamah (RA)',
+        bullets: [
+          'Khadijah bint Khuwaylid (RA) — Successful merchant, emotional pillar of early Islam, first believer, and honored directly with salaam from Allah and Jibril (Bukhari 3820).',
+          '‘A’ishah bint Abi Bakr (RA) — Narrated 2,210 hadiths, corrected senior companions on nuanced legal points, and stood among the foremost jurists, poets, and medical authorities of Madinah.',
+          'Umm Salamah (RA) — Deep political wisdom; her counsel during the Treaty of Hudaybiyyah resolved a historic standoff peacefully (Bukhari 2731).',
+        ],
+      },
+      {
+        heading: 'Fatima al-Fihri, Nusaybah & Al-Shifa’ bint Abdullah',
+        bullets: [
+          'Al-Shifa’ bint Abdullah (RA) — Literate educator and healer appointed by Caliph ‘Umar (RA) as market inspector (muhtasibah) over Madinah’s commerce.',
+          'Nusaybah bint Ka’b (Umm ‘Umarah, RA) — Defended the Prophet ﷺ courageously at Uhud until wounded.',
+          'Fatima al-Fihri (d. 880 CE) — Used her lawful inheritance to build the al-Qarawiyyin mosque-university in Fez, Morocco.',
+          'Karimah al-Marwaziyyah (d. 1073 CE) — Renowned authority on Sahih al-Bukhari whose copy scholars traveled across continents to study.',
+          'Fatima al-Juzjaniyyah & Sutaytah al-Mahamili — Celebrated jurists, mathematicians, and teachers of senior male Imams.',
+        ],
+      },
+    ],
+    quiz: [
+      { q: 'Approximately how many hadiths did ‘A’ishah (RA) transmit?', a: '2,210 hadiths — placing her among the top narrators in Islamic history.' },
+    ],
+  },
+  {
+    id: 'golden_age_legacy',
+    num: '09',
+    title: 'Science, Medicine & Waqf Civilization',
+    arabicTitle: 'الحضارة الإسلامية',
+    subtitle: 'When hospitals, libraries, and astronomy were built as acts of worship',
+    summary:
+      'For over 700 years across Baghdad, Cairo, Cordoba, Fez, Samarkand, and Istanbul, Muslim society saw no contradiction between Salah and studying Allah’s creation — turning charity endowments (waqf) into free public institutions.',
+    sections: [
+      {
+        heading: 'Pioneer Scholars Who Shaped the Modern World',
+        bullets: [
+          'Al-Khwarizmi (780–850 CE) — Algebra (al-jabr), Hindu-Arabic numerals, and the concept of algorithms.',
+          'Al-Zahrawi (936–1013 CE, Cordoba) — Father of modern surgery; invented over 200 surgical instruments still recognizable today.',
+          'Ibn al-Haytham (965–1040 CE) — Revolutionized optics, the camera obscura, and hypothesis-driven experimentation.',
+          'Al-Biruni (973–1048 CE) — Calculated Earth’s radius accurately centuries before modern satellites.',
+          'Mariam al-Astrulabi (10th c., Aleppo) — Master maker of precision astronomical astrolabes.',
+          'Ibn Khaldun (1332–1406 CE) — Authored the Muqaddimah, pioneering sociology, historiography, and economics.',
+        ],
+      },
+      {
+        heading: 'The Miracle of Waqf (Endowments)',
+        body: 'Public bimaristan hospitals (e.g. Mansuri Hospital in Cairo, 1284) offered free medical wards, pharmacies, cooling fountains, and even stipends upon discharge so recovering patients never returned to labor prematurely — funded entirely by waqf charity.',
+      },
+    ],
+  },
+  {
+    id: 'aqeedah_overview',
+    num: '10',
+    title: 'Core Creed (Aqeedah) & Divine Attributes',
+    arabicTitle: 'العقيدة الإسلامية',
+    subtitle: 'Knowing Allah cleanly without anthropomorphism or confusion',
+    summary:
+      'Sound Sunni Creed balances transcendence (“There is nothing like unto Him,” 42:11) with nearness (“He is with you wherever you are,” 57:4 — by His knowledge, hearing, sight, and care).',
+    sections: [
+      {
+        heading: 'The Three Pillars of Tawhid',
+        bullets: [
+          'Tawhid ar-Rububiyyah — Recognizing Allah alone creates, sustains, governs, gives life, and decrees all affairs.',
+          'Tawhid al-Uluhiyyah — Directing all worship (salah, du’a, fear, hope, trust, sacrifice) strictly to Allah alone.',
+          'Tawhid al-Asma’ was-Sifat — Affirming the beautiful Names and Attributes Allah revealed in the Qur’an and authentic Sunnah without distortion, denial, or likening Him to creation.',
+        ],
+      },
+      {
+        heading: 'Avoiding Extremes & Online Sectarianism',
+        body: 'The classical way of Ahlus Sunnah (including Imam Abu Hanifa’s Al-Fiqh al-Akbar) preserves humility, guards Muslims against declaring other believers disbelievers lightly (takfir), and keeps focus on love of Allah, following the Sunnah, and serving humanity.',
+        source: 'Al-Fiqh al-Akbar · Imam at-Tahawi',
+      },
     ],
   },
 ];

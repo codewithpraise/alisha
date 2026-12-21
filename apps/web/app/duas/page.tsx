@@ -15,11 +15,17 @@ import { CraftSurface } from '@/components/ui/CraftSurface';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-const ALL_CURATED = [...CURATED_DUAS, ...RABBANA_DUAS, ...EXTRA_SAHIH_DUAS];
+const ALL_CURATED = [...CURATED_DUAS, ...RABBANA_DUAS, ...EXTRA_SAHIH_DUAS].sort((a, b) => {
+  const rank = (cat: string) => (cat === 'rizq_debt' ? 0 : cat === 'forgiveness_repentance' ? 1 : cat === 'rabbana_quranic' ? 2 : 3);
+  return rank(a.category) - rank(b.category);
+});
+const RIZQ_CAT = DUA_CATEGORIES.find((c) => c.id === 'rizq_debt');
+const OTHER_CATS = DUA_CATEGORIES.filter((c) => c.id !== 'rizq_debt');
 const ALL_CATEGORIES = [
-  ...DUA_CATEGORIES.slice(0, 2),
+  { id: 'all', name: 'All (Rizq & Rahmah First)', nameAr: 'الكل' },
+  ...(RIZQ_CAT ? [{ ...RIZQ_CAT, name: 'Rizq, Barakah & Rahmah' }] : []),
   { id: 'rabbana_quranic', name: '40 Rabbana (Qur’an)', nameAr: 'ربنا' },
-  ...DUA_CATEGORIES.slice(2),
+  ...OTHER_CATS.filter((c) => c.id !== 'all'),
 ];
 
 function DuasContent() {

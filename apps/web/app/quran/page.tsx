@@ -34,7 +34,9 @@ import {
 } from '@/lib/offline-data';
 import {
   ARABIC_FONTS,
+  splitTajweedIntoWords,
   TAJWEED_LEGEND,
+  TajweedSegmentsInline,
   TajweedText,
 } from '@/components/quran/TajweedText';
 import { useQuranAudio } from '@/lib/quran-audio-context';
@@ -46,6 +48,7 @@ import {
   loadQuranPlannerItems,
   loadRoutineChecks,
   loadSettings,
+  recordQuranActivity,
   saveLastRead,
   saveQuranPlannerItems,
   saveSettings,
@@ -55,7 +58,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { CraftSurface } from '@/components/ui/CraftSurface';
 import { EditorialHeader } from '@/components/ui/EditorialHeader';
-import { cn, toArabicDigits } from '@/lib/utils';
+import { cn, getDateKey, toArabicDigits } from '@/lib/utils';
 import type { ArabicFontId, AyahItem, QuranPlannerItem, SurahMeta } from '@/lib/types';
 
 const ESSENTIAL_IDS = [67, 56, 32, 36, 18, 55, 23, 1, 2, 94, 112, 113, 114];
@@ -86,6 +89,8 @@ function QuranContent() {
   const audio = useQuranAudio();
 
   const [tab, setTab] = useState<'reader' | 'surahs' | 'virtues' | 'firdaus' | 'planner'>('reader');
+  const [readMode, setReadMode] = useState<'ayah' | 'mushaf'>('ayah');
+  const [mushafSelectedAyah, setMushafSelectedAyah] = useState<number | null>(null);
   const [meta, setMeta] = useState<SurahMeta[]>([]);
   const [selectedSurah, setSelectedSurah] = useState(67);
   const [verses, setVerses] = useState<AyahItem[]>([]);
@@ -486,6 +491,18 @@ function QuranContent() {
                   Recite Surah
                 </Button>
                 <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    const tz = loadSettings().location.timeZone;
+                    const vCount = activeMeta?.versesCount || verses.length;
+                    recordQuranActivity(getDateKey(new Date(), tz), selectedSurah, vCount, 0);
+                    toast.success(`Logged ${activeMeta?.nameSimple || `Surah ${selectedSurah}`} (${vCount} ayahs) to Progress`);
+                  }}
+                >
+                  <Check className="h-3.5 w-3.5" /> Mark Read
+                </Button>
+                <Button
                   variant={isOfflineSaved ? 'sacred' : 'subtle'}
                   size="sm"
                   disabled={audio.downloadingSurah === selectedSurah}
@@ -528,7 +545,61 @@ function QuranContent() {
             </div>
           )}
 
-          {/* Color-Coded Tajweed Interactive Legend */}
+          {/* Color-Coded Tajweed Interactive Legend + Mushaf Reading Mode Switch */}
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="inline-flex items-center rounded-full border border-hairline/75 bg-surface/80 p-0.5 text-xs">
+              <button
+                onClick={() => setReadMode('ayah')}
+                className={cn(
+                  'rounded-full px-3.5 py-1.5 font-medium transition-colors',
+                  readMode === 'ayah' ? 'bg-brass text-brass-contrast font-semibold' : 'text-muted hover:text-ivory'
+                )}
+              >
+                Ayah by Ayah
+              </button>
+              <button
+                onClick={() => {
+                  setReadMode('mushaf');
+                  setMushafSelectedAyah(null);
+                }}
+                className={cn(
+                  'rounded-full px-3.5 py-1.5 font-medium transition-colors',
+                  readMode === 'mushaf' ? 'bg-brass text-brass-contrast font-semibold' : 'text-muted hover:text-ivory'
+                )}
+              >
+                Mushaf View
+              </button>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                onClick={() => {
+                  const next = !showTranslation;
+                  setShowTranslation(next);
+                  updateAudioPrefs({ showTranslation: next });
+                }}
+                className={cn(
+                  'rounded-full border px-3 py-1 text-[11px] font-medium transition-colors',
+                  showTranslation ? 'border-brass/45 bg-brass/12 text-brass' : 'border-hairline text-muted hover:text-ivory'
+                )}
+              >
+                Translation {showTranslation ? 'On' : 'Off'}
+              </button>
+              <button
+                onClick={() => {
+                  const next = !tajweedColors;
+                  setTajweedColors(next);
+                  updateAudioPrefs({ tajweedColors: next });
+                }}
+                className={cn(
+                  'rounded-full border px-3 py-1 text-[11px] font-medium transition-colors',
+                  tajweedColors ? 'border-brass/45 bg-brass/12 text-brass' : 'border-hairline text-muted hover:text-ivory'
+                )}
+              >
+                Tajweed {tajweedColors ? 'On' : 'Off'}
+              </button>
+            </div>
+          </div>
+
           {tajweedColors && (
             <div className="rounded-2xl border border-hairline/60 bg-surface/75 px-4 py-3">
               <button
@@ -561,11 +632,165 @@ function QuranContent() {
             </div>
           )}
 
-          {/* Verses */}
+          {/* Verses — Either Continuous Classical Mushaf Page OR Ayah-by-Ayah Editorial Cards */}
           {loading ? (
             <div className="flex items-center justify-center py-20 text-sm text-muted">
               <Loader2 className="mr-2 h-4 w-4 animate-spin text-brass" />
               Loading Surah…
+            </div>
+          ) : readMode === 'mushaf' ? (
+            <div className="space-y-4">
+              <article
+                dir="rtl"
+                className={cn(
+                  'instrument-card brass-frame mx-auto max-w-4xl rounded-3xl px-5 py-7 sm:px-10 sm:py-10',
+                  'font-arabic-script selectable text-justify leading-[2.45] text-ivory',
+                  ARABIC_SIZES[arabicScale]
+                )}
+                style={{ textAlignLast: 'center' }}
+              >
+                {verses.map((ayah) => {
+                  const key = `${selectedSurah}:${ayah.n}`;
+                  const isActive = audio.isOpen && audio.surah === selectedSurah && audio.currentAyah === ayah.n;
+                  const isSel = mushafSelectedAyah === ayah.n;
+                  const tjMarkup = tajweedMap[String(ayah.n)];
+                  const tjWords = tajweedColors && tjMarkup ? splitTajweedIntoWords(tjMarkup) : null;
+                  const plainWords = surahWords?.[ayah.n]?.map((w) => w.text) || ayah.ar.trim().split(/\s+/);
+
+                  return (
+                    <span
+                      key={ayah.n}
+                      ref={(el) => {
+                        if (el) verseRefs.current.set(ayah.n, el as unknown as HTMLDivElement);
+                      }}
+                      onClick={() => setMushafSelectedAyah(isSel ? null : ayah.n)}
+                      className={cn(
+                        'inline cursor-pointer rounded-xl px-1 py-0.5 transition-colors',
+                        isActive && 'bg-brass/14',
+                        isSel && !isActive && 'bg-raised/85 ring-1 ring-brass/45'
+                      )}
+                      title={`Ayah ${selectedSurah}:${ayah.n} — tap for actions`}
+                    >
+                      {isActive && audio.isPlaying ? (
+                        (tjWords && tjWords.length > 0 ? tjWords : plainWords).map((wordOrSegs, wi) => (
+                          <span
+                            key={wi}
+                            className={cn(
+                              'mx-[1px] inline rounded-lg px-0.5 transition-colors duration-100',
+                              wi === activeWordIdx
+                                ? 'bg-brass/32 ring-1 ring-brass/70'
+                                : ''
+                            )}
+                          >
+                            {Array.isArray(wordOrSegs) ? (
+                              <TajweedSegmentsInline segments={wordOrSegs} />
+                            ) : (
+                              wordOrSegs
+                            )}{' '}
+                          </span>
+                        ))
+                      ) : tajweedColors && tjMarkup ? (
+                        <TajweedText markup={tjMarkup} enabled={tajweedColors} />
+                      ) : (
+                        ayah.ar
+                      )}{' '}
+                      <span
+                        className={cn(
+                          'inline-block px-1 text-[0.68em] text-brass',
+                          bookmarks.includes(key) && 'text-sacred'
+                        )}
+                      >
+                        ۝{toArabicDigits(ayah.n)}
+                      </span>{' '}
+                    </span>
+                  );
+                })}
+              </article>
+
+              {/* Selected Ayah Action Bar inside Mushaf Mode */}
+              {mushafSelectedAyah && (() => {
+                const ayah = verses.find((v) => v.n === mushafSelectedAyah);
+                if (!ayah) return null;
+                const key = `${selectedSurah}:${ayah.n}`;
+                const isSaved = bookmarks.includes(key);
+                return (
+                  <div className="instrument-card mx-auto max-w-4xl space-y-3 rounded-2xl p-4 sm:p-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-semibold text-brass">
+                        {activeMeta?.nameSimple || `Surah ${selectedSurah}`} · Ayah {ayah.n}
+                      </span>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <Button
+                          variant="primary"
+                          size="xs"
+                          onClick={() => {
+                            saveLastRead(selectedSurah, ayah.n, activeMeta?.nameSimple || `Surah ${selectedSurah}`);
+                            audio.playRange({
+                              surah: selectedSurah,
+                              startAyah: ayah.n,
+                              endAyah: activeMeta?.versesCount || verses.length,
+                              totalVerses: activeMeta?.versesCount || verses.length,
+                              surahName: activeMeta?.nameSimple || `Surah ${selectedSurah}`,
+                              skipBismillah: ayah.n > 1,
+                            });
+                          }}
+                        >
+                          <Play className="h-3 w-3 fill-current" /> Listen From Here
+                        </Button>
+                        <Button
+                          variant="subtle"
+                          size="xs"
+                          onClick={() => {
+                            setTafsirAyah(ayah);
+                            setTafsirEdition('maarif');
+                          }}
+                        >
+                          <BookOpen className="h-3 w-3 text-brass" /> 5 Tafsirs
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="xs"
+                          onClick={() => {
+                            const next = toggleQuranBookmark(key);
+                            setBookmarks(next);
+                            toast(next.includes(key) ? `Bookmarked ${key}` : `Removed bookmark ${key}`);
+                          }}
+                        >
+                          <Bookmark className={cn('h-3 w-3', isSaved && 'fill-current text-brass')} />
+                          {isSaved ? 'Saved' : 'Save'}
+                        </Button>
+                        <button
+                          onClick={() => setMushafSelectedAyah(null)}
+                          className="rounded-full p-1 text-muted hover:text-ivory"
+                          aria-label="Close ayah actions"
+                        >
+                          <X className="h-4 w-4" />
+                        </button>
+                      </div>
+                    </div>
+                    {showTranslation && (
+                      <p className="selectable text-sm leading-relaxed text-ivory/90">{ayah.en}</p>
+                    )}
+                  </div>
+                );
+              })()}
+
+              {/* Continuous English translation companion below Mushaf when enabled */}
+              {showTranslation && (
+                <section className="mx-auto max-w-4xl space-y-2 border-t border-hairline/45 pt-5">
+                  <div className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-brass">
+                    English Translation (Mufti Taqi Usmani)
+                  </div>
+                  <div className="space-y-2.5 text-sm leading-relaxed text-ivory/85">
+                    {verses.map((ayah) => (
+                      <p key={ayah.n} className="selectable">
+                        <span className="mr-2 font-mono text-[11px] text-brass">{ayah.n}.</span>
+                        {ayah.en}
+                      </p>
+                    ))}
+                  </div>
+                </section>
+              )}
             </div>
           ) : (
             <div className="space-y-3">
@@ -626,6 +851,7 @@ function QuranContent() {
                                 endAyah: activeMeta?.versesCount || verses.length,
                                 totalVerses: activeMeta?.versesCount || verses.length,
                                 surahName: activeMeta?.nameSimple || `Surah ${selectedSurah}`,
+                                skipBismillah: true,
                               });
                             }}
                           >
@@ -670,21 +896,29 @@ function QuranContent() {
                       <p className={cn('font-arabic-script selectable mt-5 break-words text-right text-ivory', ARABIC_SIZES[arabicScale])}>
                         {isActive && audio.isPlaying ? (
                           <span className="inline">
-                            {(surahWords?.[ayah.n]?.map((w) => w.text) || ayah.ar.trim().split(/\s+/)).map(
-                              (word, wi) => (
+                            {(() => {
+                              const tjMarkup = tajweedColors ? tajweedMap[String(ayah.n)] : undefined;
+                              const tjWords = tjMarkup ? splitTajweedIntoWords(tjMarkup) : null;
+                              const plainWords = surahWords?.[ayah.n]?.map((w) => w.text) || ayah.ar.trim().split(/\s+/);
+                              const list = tjWords && tjWords.length > 0 ? tjWords : plainWords;
+                              return list.map((wordOrSegs, wi) => (
                                 <span
                                   key={wi}
                                   className={cn(
                                     'mx-[2px] inline-block rounded-lg px-1 transition-all duration-100',
                                     wi === activeWordIdx
-                                      ? 'bg-brass/30 text-ivory ring-1 ring-brass/65 shadow-[0_0_18px_rgb(var(--accent-rgb)/0.3)]'
-                                      : 'text-ivory/90'
+                                      ? 'bg-brass/28 ring-1 ring-brass/70 shadow-[0_0_14px_rgb(var(--accent-rgb)/0.25)]'
+                                      : ''
                                   )}
                                 >
-                                  {word}
+                                  {Array.isArray(wordOrSegs) ? (
+                                    <TajweedSegmentsInline segments={wordOrSegs} />
+                                  ) : (
+                                    wordOrSegs
+                                  )}
                                 </span>
-                              )
-                            )}
+                              ));
+                            })()}
                           </span>
                         ) : tajweedColors && tajweedMap[String(ayah.n)] ? (
                           <TajweedText markup={tajweedMap[String(ayah.n)]} enabled={tajweedColors} />

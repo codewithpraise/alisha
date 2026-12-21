@@ -58,17 +58,19 @@ export function PersistentAudioDock() {
     return () => window.removeEventListener('keydown', onKey);
   }, [audio]);
 
-  if (!audio.isOpen && !audio.companion) return null;
+  // Never render Salah countdown inside the app screen — it belongs strictly in the phone's notification center!
+  const visibleCompanion = audio.companion && audio.companion.kind === 'task' ? audio.companion : null;
+  if (!audio.isOpen && !visibleCompanion) return null;
 
-  // Compact companion pill when Salah or Task live timer is running (without Quran audio)
-  if (!audio.isOpen && audio.companion) {
-    const pct = Math.min(100, Math.round((audio.companion.elapsedSeconds / Math.max(1, audio.companion.totalSeconds)) * 100));
+  // Compact pill only for active Focus task timer when navigating elsewhere
+  if (!audio.isOpen && visibleCompanion) {
+    const pct = Math.min(100, Math.round((visibleCompanion.elapsedSeconds / Math.max(1, visibleCompanion.totalSeconds)) * 100));
     return (
       <div className="fixed bottom-[88px] right-3 z-40 left-3 md:left-auto md:bottom-5 md:right-6 md:w-80">
         <div className="instrument-card flex items-center justify-between gap-3 rounded-2xl px-4 py-2.5">
           <div className="min-w-0 flex-1">
-            <div className="break-words text-xs font-semibold leading-snug text-brass">{audio.companion.title}</div>
-            <div className="mt-0.5 break-words text-[11px] text-muted">{audio.companion.subtitle}</div>
+            <div className="break-words text-xs font-semibold leading-snug text-brass">{visibleCompanion.title}</div>
+            <div className="mt-0.5 break-words text-[11px] text-muted">{visibleCompanion.subtitle}</div>
             <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-raised">
               <div className="h-full rounded-full bg-brass transition-all duration-1000" style={{ width: `${pct}%` }} />
             </div>

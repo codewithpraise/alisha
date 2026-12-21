@@ -18,14 +18,14 @@ export const ARABIC_FONTS: {
   { id: 'nastaliq', label: 'Noto Nastaliq', region: 'Urdu / South Asian', sample: 'بِسْمِ اللہِ الرَّحْمٰنِ', cssVar: 'var(--font-nastaliq)' },
 ];
 
-interface RuleMeta {
+export interface TajweedRuleMeta {
   cls: string;
   label: string;
   hint: string;
   swatch: string;
 }
 
-const RULE_MAP: Record<string, RuleMeta> = {
+const RULE_MAP: Record<string, TajweedRuleMeta> = {
   ham_wasl: { cls: 'tj-silent', label: 'Hamzat al-Wasl', hint: 'Silent when joining from previous word', swatch: 'var(--tj-silent)' },
   laam_shamsiyah: { cls: 'tj-silent', label: 'Lam Shamsiyyah', hint: 'Silent lam — merge into the sun letter', swatch: 'var(--tj-silent)' },
   slnt: { cls: 'tj-silent', label: 'Silent Letter', hint: 'Written but not pronounced', swatch: 'var(--tj-silent)' },
@@ -56,10 +56,10 @@ export const TAJWEED_LEGEND: { label: string; hint: string; swatch: string }[] =
   { label: 'Silent / Wasl', hint: 'Skip when joining smoothly', swatch: 'var(--tj-silent)' },
 ];
 
-type Segment = { text: string; rule?: RuleMeta };
+export type TajweedSegment = { text: string; rule?: TajweedRuleMeta };
 
-function parseTajweedMarkup(raw: string): Segment[] {
-  const out: Segment[] = [];
+export function parseTajweedMarkup(raw: string): TajweedSegment[] {
+  const out: TajweedSegment[] = [];
   const regex = /<tajweed\s+class=["']?([a-z_]+)["']?\s*>([\s\S]*?)<\/tajweed>/gi;
   let lastIndex = 0;
   let match: RegExpExecArray | null;
@@ -77,14 +77,35 @@ function parseTajweedMarkup(raw: string): Segment[] {
   return out;
 }
 
-export function TajweedText({ markup, enabled }: { markup?: string; enabled: boolean }) {
-  const segments = useMemo(() => {
-    if (!markup || !enabled) return null;
-    return parseTajweedMarkup(markup);
-  }, [markup, enabled]);
+/**
+ * Splits Tajweed-tagged markup into individual words while preserving EVERY
+ * color-coded <tajweed> span inside each word — so word-by-word audio
+ * highlighting NEVER strips Tajweed coloring!
+ */
+export function splitTajweedIntoWords(raw: string): TajweedSegment[][] {
+  const segments = parseTajweedMarkup(raw);
+  const words: TajweedSegment[][] = [];
+  let current: TajweedSegment[] = [];
 
-  if (!enabled || !segments) return null;
+  for (const seg of segments) {
+    const parts = seg.text.split(/(\s+)/);
+    for (const part of parts) {
+      if (!part) continue;
+      if (/^\s+$/.test(part)) {
+        if (current.length > 0) {
+          words.push(current);
+          current = [];
+        }
+      } else {
+        current.push({ text: part, rule: seg.rule });
+      }
+    }
+  }
+  if (current.length > 0) words.push(current);
+  return words;
+}
 
+export function TajweedSegmentsInline({ segments }: { segments: TajweedSegment[] }) {
   return (
     <>
       {segments.map((seg, idx) =>
@@ -102,4 +123,14 @@ export function TajweedText({ markup, enabled }: { markup?: string; enabled: boo
       )}
     </>
   );
+}
+
+export function TajweedText({ markup, enabled }: { markup?: string; enabled: boolean }) {
+  const segments = useMemo(() => {
+    if (!markup || !enabled) return null;
+    return parseTajweedMarkup(markup);
+  }, [markup, enabled]);
+
+  if (!enabled || !segments) return null;
+  return <TajweedSegmentsInline segments={segments} />;
 }

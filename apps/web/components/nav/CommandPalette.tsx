@@ -11,6 +11,7 @@ import {
   HandHeart,
   HeartHandshake,
   Landmark,
+  Layers,
   ListChecks,
   MapPin,
   MoonStar,
@@ -25,6 +26,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '@/lib/app-context';
 import { ADHKAR_LIBRARY, CURATED_DUAS, LIFE_SITUATIONS } from '@/lib/adhkar-knowledge';
+import { DEEN_TOPICS } from '@/lib/deen-topics';
 import { ASMA_AL_HUSNA } from '@/lib/names-99';
 import { fetchSurahMeta } from '@/lib/offline-data';
 import { PRESET_LOCATIONS } from '@/lib/salah-engine';
@@ -93,7 +95,8 @@ export function CommandPalette() {
                 { label: 'Hadith & Tafsir Library', href: '/hadith', icon: Scale },
                 { label: '99 Names of Allah (Asma al-Husna)', href: '/names', icon: MoonStar },
                 { label: 'Hijri Calendar & Fast Tracker', href: '/calendar', icon: CalendarDays },
-                { label: 'History & Foundations of Islam', href: '/knowledge', icon: Landmark },
+                { label: 'Deen & Life Topics (Marriage, Jinn, Jannah, Afterlife)', href: '/topics', icon: Layers },
+                { label: 'History & Foundations of Islam (10 Chapters)', href: '/knowledge', icon: Landmark },
                 { label: 'Women’s Purity, Hayd, Nifas & Pain Duas', href: '/purity', icon: Droplets },
                 { label: 'Daily Tasks', href: '/tasks', icon: ListChecks },
                 { label: 'Muhasabah & Akhlaq', href: '/muhasabah', icon: HeartHandshake },
@@ -114,6 +117,26 @@ export function CommandPalette() {
                   </Command.Item>
                 );
               })}
+            </Command.Group>
+
+            <Command.Group
+              heading="Deen & Life Topics"
+              className="px-2 pb-1 pt-3 text-[11px] font-medium uppercase tracking-wider text-subtle"
+            >
+              {DEEN_TOPICS.map((tp) => (
+                <Command.Item
+                  key={tp.id}
+                  value={`topic ${tp.title} ${tp.tagline} ${tp.category}`}
+                  onSelect={() => go('/topics')}
+                  className="flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-ivory data-[selected=true]:bg-raised"
+                >
+                  <div className="min-w-0 pr-3">
+                    <div className="break-words font-medium leading-snug">{tp.title}</div>
+                    <div className="break-words text-xs text-muted">{tp.category}</div>
+                  </div>
+                  <span className="shrink-0 font-arabic text-base text-brass">{tp.arabicTitle}</span>
+                </Command.Item>
+              ))}
             </Command.Group>
 
             <Command.Group

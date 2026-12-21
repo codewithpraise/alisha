@@ -46,6 +46,7 @@ const KEYS = {
   sakinahSessions: 'alisha_v1_sakinah_sessions',
   routineChecks: 'alisha_v1_routine_checks',
   quranPlanner: 'alisha_v1_quran_planner',
+  quranActivity: 'alisha_v2_quran_activity',
   focusMinutes: 'alisha_v1_focus_minutes',
   offlineSurahs: 'alisha_v1_offline_audio',
   lastRolloverDate: 'alisha_v1_last_rollover',
@@ -808,6 +809,35 @@ export function loadSakinahSessions(): SakinahSession[] {
 export function addSakinahSession(s: SakinahSession): void {
   const next = [s, ...loadSakinahSessions()].slice(0, 500);
   writeJson(KEYS.sakinahSessions, next);
+}
+
+export interface QuranDayActivity {
+  ayahs: number;
+  seconds: number;
+  surahs: number[];
+}
+
+export function loadQuranActivity(): Record<string, QuranDayActivity> {
+  return readJson<Record<string, QuranDayActivity>>(KEYS.quranActivity, {});
+}
+
+export function recordQuranActivity(
+  dateKey: string,
+  surah: number,
+  ayahsDelta = 1,
+  secondsDelta = 0
+): void {
+  if (!isClient() || surah < 1 || surah > 114) return;
+  const map = loadQuranActivity();
+  const cur = map[dateKey] || { ayahs: 0, seconds: 0, surahs: [] };
+  const surahs = cur.surahs.includes(surah) ? cur.surahs : [...cur.surahs, surah];
+  map[dateKey] = {
+    ayahs: Math.max(0, cur.ayahs + ayahsDelta),
+    seconds: Math.max(0, cur.seconds + Math.round(secondsDelta)),
+    surahs,
+  };
+  writeJson(KEYS.quranActivity, map);
+  window.dispatchEvent(new CustomEvent('alisha:quran-changed'));
 }
 
 // Offline audio manifest

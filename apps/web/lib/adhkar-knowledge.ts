@@ -49,10 +49,10 @@ export interface LifeSituation {
 export const LIFE_SITUATIONS: LifeSituation[] = [
   {
     id: 'rizq_anxiety',
-    label: 'Anxious about rizq',
-    prompt: 'Career, finances, or fear of not having enough tomorrow.',
-    dhikrIds: ['istighfar', 'sayyidul_istighfar', 'hasbunallah', 'huda_tuqa_ghina'],
-    duaIds: ['dua_musa_faqir_rizq', 'dua_hasbiyallahu_7x'],
+    label: 'Rizq, Barakah & Rahmah',
+    prompt: 'Sustenance, mercy, career openings, debt relief & calm trust in Allah.',
+    dhikrIds: ['istighfar', 'sayyidul_istighfar', 'hasbunallah', 'huda_tuqa_ghina', 'alhamdulillah'],
+    duaIds: ['rahmah_hope_affairs', 'rizq_way_out_65_2_3', 'dua_musa_faqir_rizq', 'dua_hasbiyallahu_7x'],
   },
   {
     id: 'burnout_overwhelm',

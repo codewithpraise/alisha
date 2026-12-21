@@ -38,3 +38,35 @@ export function AlishaLogo({ className = 'w-7 h-7' }: { className?: string }) {
     </svg>
   );
 }
+
+/** Graceful diacritized Arabic calligraphic wordmark for Alisha (أَلِيشَا) */
+export function AlishaArabicWordmark({
+  className = 'text-2xl',
+  showRule = false,
+}: {
+  className?: string;
+  showRule?: boolean;
+}) {
+  return (
+    <span className="inline-flex flex-col items-center leading-none" aria-label="Alisha in Arabic">
+      <span
+        dir="rtl"
+        lang="ar"
+        className={`font-arabic-script select-none text-brass drop-shadow-[0_2px_12px_rgb(var(--accent-rgb)/0.28)] ${className}`}
+        style={{ fontFamily: 'var(--font-amiri-quran), var(--font-scheherazade), serif' }}
+      >
+        أَلِيشَا
+      </span>
+      {showRule && (
+        <span
+          aria-hidden="true"
+          className="mt-1.5 flex w-24 items-center gap-1.5 opacity-80"
+        >
+          <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-brass/80" />
+          <span className="h-1 w-1 rotate-45 bg-brass" />
+          <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-brass/80" />
+        </span>
+      )}
+    </span>
+  );
+}

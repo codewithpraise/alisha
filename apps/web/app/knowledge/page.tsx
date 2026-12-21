@@ -24,7 +24,7 @@ export default function KnowledgePage() {
       className="space-y-8"
     >
       <EditorialHeader
-        eyebrow="Foundations · Prophets · Seerah · Classical Eras · Four Madhhabs"
+        eyebrow="10 Encyclopedic Chapters · Foundations · Prophets · Seerah · Qur’an · Women Scholars · Golden Age · Aqeedah"
         title="History & Deen"
         arabicWatermark="التاريخ"
       />
@@ -57,7 +57,7 @@ export default function KnowledgePage() {
           <header className="relative border-b border-hairline/55 pb-8">
             <div className="flex flex-wrap items-baseline justify-between gap-4">
               <span className="font-mono text-xs tracking-[0.22em] text-brass">
-                CHAPTER {chapter.num} OF 0{ISLAMIC_HISTORY_CHAPTERS.length}
+                CHAPTER {chapter.num} OF {String(ISLAMIC_HISTORY_CHAPTERS.length).padStart(2, '0')}
               </span>
               <span className="font-arabic text-3xl text-brass/85">{chapter.arabicTitle}</span>
             </div>

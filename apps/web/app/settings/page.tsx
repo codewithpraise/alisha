@@ -24,7 +24,9 @@ import {
 } from '@/lib/storage';
 import {
   isNativeAndroid,
+  openNativeNotificationSettings,
   requestNativeNotificationPermissions,
+  setNativeLiveNotification,
   showWebNotification,
 } from '@/lib/native-bridge';
 import { Button } from '@/components/ui/button';
@@ -555,7 +557,11 @@ export default function SettingsPage() {
               onClick={async () => {
                 const res = await requestNativeNotificationPermissions();
                 if (res.granted) {
-                  if (!isNativeAndroid()) {
+                  if (isNativeAndroid()) {
+                    if (settings.notifications.liveShadeCountdown) {
+                      await setNativeLiveNotification(true);
+                    }
+                  } else {
                     await showWebNotification(
                       'Alisha · Salah & Adhkar Active',
                       `${upcoming24h.length} reminders queued over the next 24 hours.`
@@ -570,11 +576,17 @@ export default function SettingsPage() {
                   );
                 } else {
                   toast.error('Please allow notifications in browser/phone settings');
+                  if (isNativeAndroid()) openNativeNotificationSettings();
                 }
               }}
             >
               <Bell className="h-3.5 w-3.5" /> Enable Alerts
             </Button>
+            {isNativeAndroid() && (
+              <Button variant="outline" size="xs" onClick={() => openNativeNotificationSettings()}>
+                App Notif Settings
+              </Button>
+            )}
             <Button
               variant="subtle"
               size="xs"
@@ -793,30 +805,73 @@ export default function SettingsPage() {
       <div className="grid items-start gap-5 lg:grid-cols-2">
         <section className="instrument-card rounded-3xl p-5 sm:p-6 space-y-5">
           <h2 className="font-serif text-2xl text-ivory">Appearance, Accent & Motion</h2>
-          <div className="flex flex-wrap gap-2">
-            {(
-              [
-                { id: 'auto', label: 'Auto Living Sky' },
-                { id: 'midnight', label: 'Midnight Ink' },
-                { id: 'lapis', label: 'Royal Lapis' },
-                { id: 'emerald', label: 'Emerald Night' },
-                { id: 'stone', label: 'Andalusian Stone' },
-                { id: 'parchment', label: 'Parchment Daylight' },
-              ] as { id: ThemePreference; label: string }[]
-            ).map((t) => (
-              <button
-                key={t.id}
-                onClick={() => updateSettings({ ...settings, theme: t.id })}
-                className={cn(
-                  'rounded-full border px-3.5 py-1.5 text-xs font-medium',
-                  settings.theme === t.id
-                    ? 'border-brass bg-brass text-brass-contrast font-semibold'
-                    : 'border-hairline text-muted hover:text-ivory'
-                )}
-              >
-                {t.label}
-              </button>
-            ))}
+          {/* 4 Flagship Core Themes: Dark, Soft, Light & Soft Pink */}
+          <div className="space-y-3">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brass">
+              Core Themes
+            </div>
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+              {(
+                [
+                  { id: 'midnight', label: 'Dark', desc: 'Obsidian & brass', swatch: '#0b0d12', ring: '#d6ac5c' },
+                  { id: 'soft', label: 'Soft', desc: 'Muted warm stone', swatch: '#2c2b28', ring: '#dab676' },
+                  { id: 'parchment', label: 'Light', desc: 'Warm ivory paper', swatch: '#f6f1e6', ring: '#926620' },
+                  { id: 'blush', label: 'Soft Pink', desc: 'Muted rose paper', swatch: '#f6eceb', ring: '#944a52' },
+                ] as { id: ThemePreference; label: string; desc: string; swatch: string; ring: string }[]
+              ).map((t) => {
+                const active = settings.theme === t.id;
+                return (
+                  <button
+                    key={t.id}
+                    onClick={() => updateSettings({ ...settings, theme: t.id })}
+                    className={cn(
+                      'flex flex-col items-start gap-2 rounded-2xl border p-3 text-left transition-all active:scale-[0.98]',
+                      active
+                        ? 'border-brass bg-brass/12 text-ivory'
+                        : 'border-hairline/75 bg-surface/60 text-muted hover:border-brass/45 hover:text-ivory'
+                    )}
+                  >
+                    <span
+                      className="h-6 w-6 rounded-full border-2 shadow-sm"
+                      style={{ backgroundColor: t.swatch, borderColor: t.ring }}
+                    />
+                    <div>
+                      <div className="text-xs font-semibold text-ivory">{t.label}</div>
+                      <div className="text-[10.5px] text-subtle">{t.desc}</div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="pt-1">
+              <div className="mb-2 text-[10.5px] uppercase tracking-[0.14em] text-subtle">
+                Sky & Classic Editions
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {(
+                  [
+                    { id: 'auto', label: 'Auto Living Sky' },
+                    { id: 'lapis', label: 'Royal Lapis' },
+                    { id: 'emerald', label: 'Emerald Night' },
+                    { id: 'stone', label: 'Andalusian Stone' },
+                  ] as { id: ThemePreference; label: string }[]
+                ).map((t) => (
+                  <button
+                    key={t.id}
+                    onClick={() => updateSettings({ ...settings, theme: t.id })}
+                    className={cn(
+                      'rounded-full border px-3.5 py-1.5 text-xs font-medium',
+                      settings.theme === t.id
+                        ? 'border-brass bg-brass text-brass-contrast font-semibold'
+                        : 'border-hairline text-muted hover:text-ivory'
+                    )}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
 
           <div>

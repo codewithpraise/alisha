@@ -12,6 +12,7 @@ import {
   HandHeart,
   HeartHandshake,
   Landmark,
+  Layers,
   ListChecks,
   MoonStar,
   PanelLeft,
@@ -32,7 +33,7 @@ import Lenis from 'lenis';
 import { useApp } from '@/lib/app-context';
 import { useQuranAudio } from '@/lib/quran-audio-context';
 import { cn, formatCountdown } from '@/lib/utils';
-import { AlishaLogo } from '@/components/ui/AlishaLogo';
+import { AlishaArabicWordmark, AlishaLogo } from '@/components/ui/AlishaLogo';
 import { AstrolabeAmbient } from '@/components/ui/AstrolabeAmbient';
 
 interface NavEntry {
@@ -56,6 +57,7 @@ const DESKTOP_LIBRARY: NavEntry[] = [
   { href: '/hadith', label: 'Hadith', ar: 'الحديث', icon: Scale },
   { href: '/names', label: '99 Names', ar: 'الأسماء', icon: MoonStar },
   { href: '/calendar', label: 'Calendar & Fasts', ar: 'التقويم', icon: CalendarDays },
+  { href: '/topics', label: 'Deen & Life', ar: 'الحياة', icon: Layers },
   { href: '/knowledge', label: 'History & Deen', ar: 'التاريخ', icon: Landmark },
   { href: '/purity', label: 'Purity & Women', ar: 'الطهارة', icon: Droplets },
   { href: '/muhasabah', label: 'Muhasabah', ar: 'المحاسبة', icon: HeartHandshake },
@@ -87,7 +89,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const audio = useQuranAudio();
   const [sidebarMode, setSidebarMode] = useState<SidebarMode>('expanded');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [headerRetracted, setHeaderRetracted] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    let rafPending = false;
+    const onScroll = () => {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        setHeaderRetracted(window.scrollY > 36);
+        rafPending = false;
+      });
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const visibleLibrary = DESKTOP_LIBRARY.filter(
     (item) => item.href !== '/purity' || settings.showWomensFiqh !== false
@@ -205,7 +224,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   exit={{ opacity: 0, width: 0 }}
                   className="min-w-0 overflow-hidden whitespace-nowrap"
                 >
-                  <div className="font-serif text-[26px] leading-none tracking-tight text-ivory">Alisha</div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-serif text-[25px] leading-none tracking-tight text-ivory">Alisha</span>
+                    <AlishaArabicWordmark className="text-[19px]" />
+                  </div>
                   <div className="mt-0.5 text-[10px] uppercase tracking-[0.2em] text-muted">
                     {mounted ? salahState.skyPhase : 'night'} sky
                   </div>
@@ -372,28 +394,49 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           MAIN COLUMN
          ================================================================ */}
       <div className="relative z-10 flex min-h-[100dvh] w-full min-w-0 max-w-full flex-col transition-[padding-left] duration-300 md:pl-[var(--sidebar-w,252px)]">
-        {/* DEDICATED MOBILE MASTHEAD: Clean Single Row (Sidebar Button in place of Settings!) */}
-        <header className="sticky top-0 z-30 w-full border-b border-hairline/40 bg-deep/85 backdrop-blur-2xl md:hidden">
+        {/* RETRACTABLE MOBILE HEADER: Bar background retracts on scroll; key floating pills stay crisp & legible! */}
+        <header
+          className={cn(
+            'sticky top-0 z-30 w-full transition-[background-color,border-color,backdrop-filter] duration-200 md:hidden',
+            headerRetracted
+              ? 'border-b border-transparent bg-transparent pointer-events-none'
+              : 'border-b border-hairline/40 bg-deep/85 backdrop-blur-xl'
+          )}
+        >
           <div className="pt-safe flex items-center justify-between gap-2 px-3 pb-2.5">
-            <div className="flex shrink-0 items-center gap-2">
+            <div className="pointer-events-auto flex shrink-0 items-center gap-2">
               <button
                 onClick={() => setMobileMenuOpen(true)}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-hairline/75 bg-surface/85 text-ivory transition-colors active:scale-95 hover:border-brass/55"
+                className={cn(
+                  'flex h-9 w-9 items-center justify-center rounded-full border text-ivory transition-all active:scale-95 hover:border-brass/55',
+                  headerRetracted
+                    ? 'border-hairline/90 bg-deep/92 shadow-[0_8px_24px_rgba(0,0,0,0.28)] backdrop-blur-md'
+                    : 'border-hairline/75 bg-surface/85'
+                )}
                 aria-label="Open menu"
               >
                 <PanelLeft className="h-4 w-4 text-brass" />
               </button>
-              <Link href="/" className="flex items-center gap-1.5 text-ivory">
-                <AlishaLogo className="h-5 w-5 text-brass" />
-                <span className="font-serif text-[21px] leading-none tracking-tight">Alisha</span>
+              <Link
+                href="/"
+                className={cn(
+                  'flex items-center gap-1.5 text-ivory transition-all duration-200 overflow-hidden',
+                  headerRetracted ? 'w-0 -translate-x-2 opacity-0 pointer-events-none' : 'w-auto translate-x-0 opacity-100'
+                )}
+                aria-hidden={headerRetracted}
+                tabIndex={headerRetracted ? -1 : 0}
+              >
+                <AlishaLogo className="h-5 w-5 shrink-0 text-brass" />
+                <span className="whitespace-nowrap font-serif text-[21px] leading-none tracking-tight">Alisha</span>
               </Link>
             </div>
 
             <Link
               href={excused ? '/purity' : '/salah'}
               className={cn(
-                'flex min-w-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10.5px] font-semibold leading-none',
-                pillColor
+                'pointer-events-auto flex min-w-0 items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[10.5px] font-semibold leading-none transition-shadow',
+                pillColor,
+                headerRetracted && 'shadow-[0_8px_24px_rgba(0,0,0,0.3)] backdrop-blur-md'
               )}
             >
               <span className="whitespace-nowrap">
@@ -404,11 +447,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </span>
             </Link>
 
-            <div className="flex shrink-0 items-center gap-1.5">
+            <div className="pointer-events-auto flex shrink-0 items-center gap-1.5">
               {audio.isOpen && (
                 <button
                   onClick={() => audio.togglePlay()}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-brass/45 bg-brass/15 text-brass"
+                  className={cn(
+                    'flex h-9 w-9 items-center justify-center rounded-full border border-brass/55 bg-deep/92 text-brass transition-shadow',
+                    headerRetracted && 'shadow-[0_8px_24px_rgba(0,0,0,0.28)] backdrop-blur-md'
+                  )}
                   aria-label={audio.isPlaying ? 'Pause recitation' : 'Play recitation'}
                 >
                   {audio.isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
@@ -416,7 +462,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               )}
               <button
                 onClick={() => setSearchOpen(true)}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-hairline/75 bg-surface/85 text-ivory"
+                className={cn(
+                  'flex h-9 w-9 items-center justify-center rounded-full border text-ivory transition-all',
+                  headerRetracted
+                    ? 'border-hairline/90 bg-deep/92 shadow-[0_8px_24px_rgba(0,0,0,0.28)] backdrop-blur-md'
+                    : 'border-hairline/75 bg-surface/85'
+                )}
                 aria-label="Search"
               >
                 <Search className="h-3.5 w-3.5" />
@@ -463,7 +514,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Link href="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5 text-ivory">
                   <AlishaLogo className="h-7 w-7 text-brass" />
                   <div>
-                    <div className="font-serif text-2xl leading-none">Alisha</div>
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-serif text-2xl leading-none">Alisha</span>
+                      <AlishaArabicWordmark className="text-[19px]" />
+                    </div>
                     <div className="mt-0.5 text-[10px] uppercase tracking-[0.2em] text-muted">
                       {mounted ? salahState.skyPhase : 'night'} sky
                     </div>
@@ -585,7 +639,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         aria-label="Primary mobile navigation"
         className="pb-safe fixed inset-x-3 bottom-2 z-30 md:hidden"
       >
-        <div className="mx-auto grid max-w-md grid-cols-5 rounded-[26px] border border-hairline/75 bg-deep/92 px-1.5 py-1.5 shadow-dock backdrop-blur-2xl">
+        <div className="mx-auto grid max-w-md grid-cols-5 rounded-[26px] border border-hairline/75 bg-deep/94 px-1.5 py-1.5 shadow-dock backdrop-blur-md">
           {MOBILE_BOTTOM_NAV.map((item) => {
             const active = isActivePath(pathname, item.href);
             const Icon = item.icon;

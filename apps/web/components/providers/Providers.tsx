@@ -8,12 +8,14 @@ import { AppShell } from '@/components/nav/AppShell';
 import { CommandPalette } from '@/components/nav/CommandPalette';
 import { PersistentAudioDock } from '@/components/quran/PersistentAudioDock';
 import { ScrollProgressRail } from '@/components/ui/ScrollProgressRail';
+import { SplashScreen } from '@/components/ui/SplashScreen';
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
       <AppProvider>
         <QuranAudioProvider>
+          <SplashScreen />
           <ScrollProgressRail />
           <AppShell>{children}</AppShell>
           <CommandPalette />
