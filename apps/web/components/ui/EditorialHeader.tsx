@@ -3,12 +3,11 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 
 export function EditorialHeader({
-  eyebrow,
   title,
   arabicWatermark,
   rightSlot,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   arabicWatermark: string;
   rightSlot?: React.ReactNode;
@@ -30,22 +29,11 @@ export function EditorialHeader({
 
       <div className="relative z-10 flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <div className="flex items-center gap-2.5">
-            <motion.span
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-block h-[1px] w-7 origin-left bg-brass/80"
-            />
-            <p className="break-words text-[11px] font-medium uppercase tracking-[0.2em] text-brass">
-              {eyebrow}
-            </p>
-          </div>
           <motion.h1
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-2 font-serif text-[clamp(2.85rem,6.5vw,5.2rem)] leading-[0.94] tracking-[-0.02em] text-ivory"
+            className="font-serif text-[clamp(2.85rem,6.5vw,5.2rem)] leading-[0.94] tracking-[-0.02em] text-ivory"
           >
             {title}
           </motion.h1>

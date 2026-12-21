@@ -1,0 +1,565 @@
+[
+  {
+    "id": "hist-13-quran-preservation",
+    "num": "13",
+    "era": "Sciences & Scholars",
+    "title": "Qur’an Revelation, Compilation & Qira’at",
+    "arabicTitle": "علوم القرآن",
+    "subtitle": "Ahruf, canonical Qira’at, rasm standardization, diacritics & oral transmission",
+    "summary": "The Qur’an was preserved through public mass memorization (tawatur) and written manuscripts checked by multiple witnesses. From prophetic dictation in Makkah and Madinah through Abu Bakr’s Suhuf, ‘Uthman’s codices, diacritical dotting, vowel marks, and the Ten canonical Qira’at, each stage relied on named scholarly accountability.",
+    "sections": [
+      {
+        "heading": "Prophetic Dictation, Makki & Madani Context",
+        "body": "Revelation unfolded over twenty-three years (610–632 CE), divided into Makki surahs—typically shorter, addressing monotheism, resurrection, and moral accountability—and Madani surahs, detailing law, treaties, worship, and governance. The Prophet ﷺ dictated each passage to scribes including Zayd ibn Thabit, Ubayy ibn Ka‘b, Mu‘adh ibn Jabal, and ‘Ali ibn Abi Talib, fixing each verse’s placement within its surah. Fragments survived on parchment, shoulder blades, flat stones, and palm stalks, while hundreds of Companions memorized entire portions for daily prayer. Jibril reviewed the text with the Prophet ﷺ each Ramadan, and twice in the final Ramadan.",
+        "source": "Sahih al-Bukhari 4998 · Sahih Muslim 2450"
+      },
+      {
+        "heading": "Abu Bakr’s Suhuf & ‘Uthman’s Master Mushafs",
+        "body": "After the Battle of Yamamah (11 AH / 633 CE) claimed scores of reciters, ‘Umar ibn al-Khattab urged Caliph Abu Bakr to compile the text into a bound reference (Suhuf). Zayd ibn Thabit required dual evidence for every verse: memorized recall plus two written witnesses confirming prophetic dictation. Around 25 AH (646–650 CE), after dialect disputes emerged among armies in Armenia and Azerbaijan, Caliph ‘Uthman commissioned Zayd, ‘Abdullah ibn az-Zubayr, Sa‘id ibn al-‘As, and ‘Abd al-Rahman ibn al-Harith to copy master Mushafs from Abu Bakr’s Suhuf. Each copy went to a major city alongside a trained teacher so oral transmission governed written scripts.",
+        "source": "Sahih al-Bukhari 4986 · 4987"
+      },
+      {
+        "heading": "The Seven Ahruf (Modes of Revelation)",
+        "body": "Authentic narrations affirm the Qur’an was revealed in seven ahruf (linguistic modes) easing recitation across Arabian dialects. Scholars including Ibn Qutaybah, Ibn al-Jazari, and al-Qurtubi distinguish ahruf from the later seven Qira’at: ahruf encompassed authorized minor variations in pronunciation, morphology, or phrasing without contradicting creed or law. ‘Uthman’s codex retained those modes compatible with the shared consonantal skeleton (rasm), setting aside private marginal glosses written into personal notebooks.",
+        "source": "Sahih al-Bukhari 4992 · Ibn al-Jazari, Al-Nashr"
+      },
+      {
+        "heading": "Rasm, I‘jam Dots & Tashkeel Vowelization",
+        "body": "Early seventh-century Arabic script recorded only the consonantal outline (rasm), omitting both vowel marks and dots that distinguish letters of identical shape such as ba’, ta’, tha’, nun, and ya’. As non-Arab communities entered Islam in Iraq, Persia, Egypt, and North Africa, reading errors risked distorting grammar. Scholars solved this in three distinct phases without ever altering the inherited ‘Uthmani rasm:",
+        "bullets": [
+          "Abu al-Aswad ad-Du’ali (c. 603–689 CE), reportedly encouraged by ‘Ali ibn Abi Talib and later the Basran governor Ziyad, introduced colored round dots (usually red) above, beside, or below consonants to mark fatha, damma, kasra, and tanwin.",
+          "Nasr ibn ‘Asim al-Laythi (d. 89 AH / 708 CE) and Yahya ibn Ya‘mar, commissioned under governor al-Hajjaj ibn Yusuf during Caliph ‘Abd al-Malik’s reign, standardized black ink i‘jam dots (single, double, and triple) to separate homographic consonants.",
+          "Al-Khalil ibn Ahmad al-Farahidi (c. 718–786/791 CE) replaced ambiguous colored vowel dots with the modern tashkeel strokes still printed today—small slanted dashes for fatha and kasra, a miniature waw for damma, plus shaddah and sukun."
+        ],
+        "source": "Abu ‘Amr al-Dani, Al-Muhkam fi Naqt al-Masahif"
+      },
+      {
+        "heading": "The Ten Canonical Qira’at & Hafs vs. Warsh",
+        "body": "Because early scholars in Madinah, Makkah, Damascus, Basra, and Kufa transmitted readings matching the ‘Uthmani rasm, canonical Qira’at crystallized. Ibn Mujahid (245–324 AH / 859–936 CE) selected seven readings in Kitab al-Sab‘a, and Ibn al-Jazari (751–833 AH / 1350–1429 CE) documented three more in Al-Nashr fi al-Qira’at al-‘Ashr. Each meets three conditions: mass-transmitted unbroken chain (sanad), agreement with the ‘Uthmani rasm, and sound Arabic grammar.",
+        "bullets": [
+          "Hafs ‘an ‘Asim (Hafs ibn Sulayman, c. 90–180 AH / 706–796 CE) transmits the Kufan reading of ‘Asim ibn Abi an-Najud; boosted by Ottoman printing and the 1924 Cairo edition, it is the most widely read text globally today.",
+          "Warsh ‘an Nafi‘ (Warsh, 110–197 AH / 728–813 CE) transmits the Madinan reading of Nafi‘ via Egypt and remains standard across North and West Africa.",
+          "Qalun ‘an Nafi‘ prevails in Libya, Tunisia, and parts of Mauritania, while ad-Duri ‘an Abi ‘Amr remains widespread in Sudan and parts of East and West Africa."
+        ],
+        "source": "Ibn Mujahid, Kitab al-Sab‘a · Ibn al-Jazari, Al-Nashr"
+      },
+      {
+        "heading": "Oral Ijazah & The Living Sanad",
+        "body": "Silent manuscripts alone never served as the sole authority for sacred recitation. A student earning an ijazah recites all 114 surahs from memory before a certified shaykh, proving exact articulation (makharij) and elongation rules (tajwid), and receives a signed lineage tracing back to the Prophet ﷺ. Early surviving witnesses—the Birmingham folio (radiocarbon-dated 568–645 CE), Topkapi Mushaf, and Sana‘a palimpsest upper text—closely confirm the orally preserved ‘Uthmani rasm.",
+        "source": "Al-Suyuti, Al-Itqan fi ‘Ulum al-Qur’an"
+      }
+    ],
+    "timeline": [
+      {
+        "year": "610–632 CE",
+        "title": "Prophetic Dictation & Review",
+        "detail": "Verses revealed over 23 years, recorded by scribes and reviewed with Jibril each Ramadan, twice in the final year."
+      },
+      {
+        "year": "633 CE (12 AH)",
+        "title": "Abu Bakr’s Suhuf",
+        "detail": "Zayd ibn Thabit compiles the entire Qur’an onto unified sheets using memorized recall plus two written witnesses."
+      },
+      {
+        "year": "c. 650 CE (25–30 AH)",
+        "title": "‘Uthmani Standardization",
+        "detail": "Master Mushafs copied from Abu Bakr’s Suhuf are dispatched to major garrison cities alongside trained reciters."
+      },
+      {
+        "year": "Late 7th c. CE",
+        "title": "Vowel & Consonant Dotting",
+        "detail": "Abu al-Aswad ad-Du’ali marks vowels with colored dots; Nasr ibn ‘Asim and Yahya ibn Ya‘mar standardize i‘jam consonant dots."
+      },
+      {
+        "year": "c. 780 CE",
+        "title": "Modern Tashkeel System",
+        "detail": "Al-Khalil ibn Ahmad introduces small strokes and miniature letters for vowels, still used in printed Mushafs today."
+      },
+      {
+        "year": "936 / 1429 CE",
+        "title": "Canonization of Seven & Ten Qira’at",
+        "detail": "Ibn Mujahid codifies the Seven Qira’at; centuries later Ibn al-Jazari completes documentation of the Ten canonical readings."
+      }
+    ],
+    "quiz": [
+      {
+        "q": "What dual-verification rule did Zayd ibn Thabit apply when compiling Abu Bakr’s Suhuf?",
+        "a": "Every verse had to be corroborated by both living memorized recall and two written witnesses confirming it had been dictated in the Prophet’s ﷺ presence."
+      },
+      {
+        "q": "How do the consonantal dots (i‘jam) differ from vowel marks (tashkeel), and who shaped each?",
+        "a": "I‘jam dots distinguish identically shaped consonants (systematized by Nasr ibn ‘Asim and Yahya ibn Ya‘mar), whereas vowel marks show short vowels—pioneered as colored dots by Abu al-Aswad ad-Du’ali and refined into modern strokes by Al-Khalil ibn Ahmad."
+      },
+      {
+        "q": "Which three criteria must a Qur’anic reading meet to be accepted among the Ten canonical Qira’at?",
+        "a": "It must possess an unbroken, authentically transmitted chain (sanad), agree with the ‘Uthmani consonantal skeleton (rasm), and conform to sound Arabic grammar."
+      }
+    ]
+  },
+  {
+    "id": "hist-14-hadith-sciences",
+    "num": "14",
+    "era": "Sciences & Scholars",
+    "title": "Hadith Sciences & Kutub al-Sittah",
+    "arabicTitle": "علوم الحديث",
+    "subtitle": "Isnad auditing, jarh wa ta‘dil, rihlah fi talab al-‘ilm & grading rigor",
+    "summary": "To distinguish authentic prophetic reports from errors, partisan spin, and outright fabrications, early Muslim scholars built an empirical audit system centuries before modern historiography. By pairing every text (matn) with a named transmission chain (isnad), compiling biographical dictionaries of tens of thousands of narrators, and crisscrossing continents to verify reports face-to-face, muhaddithun established the Six Canonical Books (Kutub al-Sittah) and a nuanced grading hierarchy.",
+    "sections": [
+      {
+        "heading": "Anatomy of a Hadith: Isnad & Matn",
+        "body": "Every recorded hadith consists of two parts: the isnad (chain of transmitters linking the collector back to the Prophet ﷺ) and the matn (actual wording or reported action). After political civil strife (fitnah) emerged in the mid-first century AH, scholars stopped accepting unattributed quotations. As the Tabi‘i scholar Muhammad ibn Sirin (d. 110 AH / 729 CE) stated, 'Previously they did not ask about the isnad, but when fitnah broke out they said: Name us your men.' Evaluating a report demanded verifying both parts independently—a forged or doctrinally incoherent matn invalidated even a seemingly smooth chain, and a broken or dishonest chain prevented citing a report as proof regardless of how pious its wording sounded.",
+        "source": "Sahih Muslim, Muqaddimah"
+      },
+      {
+        "heading": "Al-Jarh wa at-Ta‘dil & Biographical Criticism",
+        "body": "No single civilization in antiquity produced biographical databases comparable to ‘ilm ar-rijal (science of narrators). Scholars such as Yahya ibn Ma‘in (d. 233 AH), Ahmad ibn Hanbal (d. 241 AH), Ibn Abi Hatim (d. 327 AH), al-Dhahabi (d. 748 AH), and Ibn Hajar al-‘Asqalani (d. 852 AH) cataloged hundreds of thousands of entries recording birth and death years, travel itineraries, teachers, students, handwriting habits, memory sharpness in old age, and moral integrity. Al-jarh wa at-ta‘dil (impugnment and validation) applied objective labels distinguishing deliberate liars from honest narrators with slipping memory (sayyi’ al-hifz) or sectarian bias—critiquing transmission reliability strictly to protect the Prophet’s ﷺ words, never for personal gossip.",
+        "source": "Ibn al-Salah, Muqaddimah · Ibn Hajar, Tahdhib at-Tahdhib"
+      },
+      {
+        "heading": "Rihlah fi Talab al-‘Ilm: Journeys for Verification",
+        "body": "Verification was never confined to one city’s archives. Scholars embarked on arduous journeys (rihlah fi talab al-‘ilm) stretching from Bukhara and Nishapur to Baghdad, Damascus, Makkah, Madinah, Cairo, and Cordoba. Companions themselves modeled this rigor: Jabir ibn ‘Abdullah traveled a full month by camel to Egypt solely to confirm one hadith directly from ‘Abdullah ibn Unays. Later, Imam al-Bukhari spent sixteen years traveling across Transoxiana, Khurasan, Iraq, the Hijaz, and Egypt, interviewing over a thousand teachers to cross-check narrator meetings, regional phrasing, and hidden defects (‘ilal).",
+        "source": "Al-Khatib al-Baghdadi, Al-Rihlah fi Talab al-Hadith"
+      },
+      {
+        "heading": "The Six Canonical Books & Earlier Pillars",
+        "body": "By the late third century AH, six Sunni collections gained broad recognition as Kutub al-Sittah, complemented by foundational second- and third-century compilations:",
+        "bullets": [
+          "Sahih al-Bukhari (d. 256 AH / 870 CE): ~7,275 entries (including repetitions; ~2,602 unique texts), requiring documented face-to-face meeting (liqa’) between every adjacent pair of narrators.",
+          "Sahih Muslim (d. 261 AH / 875 CE): organized all transmission routes for each hadith side-by-side in one place, excelling in structural comparison and subtle textual precision.",
+          "Sunan Abi Dawud (d. 275 AH / 889 CE): focused on legal reports (ahkam), noting defects candidly.",
+          "Jami‘ at-Tirmidhi (d. 279 AH / 892 CE): pioneered explicit grading terminology (hasan, gharib) and recorded jurists’ positions after each hadith.",
+          "Sunan an-Nasa’i (d. 303 AH / 915 CE) and Sunan Ibn Majah (d. 273 AH / 887 CE), joining earlier pillars: Muwatta Imam Malik (d. 179 AH) and Musnad Ahmad (d. 241 AH), plus later ethics anthologies like al-Nawawi’s Riyad as-Salihin."
+        ],
+        "source": "Al-Dhahabi, Siyar A‘lam an-Nubala’"
+      },
+      {
+        "heading": "Nuance in Hadith Grading Tiers",
+        "body": "Classifying a report requires five criteria for Sahih (authentic) status: unbroken chain (ittisal as-sanad), moral uprightness (‘adalah), memory/written accuracy (dabt), absence of contradiction against stronger narrators (shudhudh), and absence of hidden structural defects (‘illah). Crucially, grading applies to a transmission chain—meaning a report graded da‘if (weak) through one path may rise to hasan li-ghayrihi (good via corroboration) when backed by independent chains free of fabrication. Scholars strictly barred weak reports from establishing obligatory law or creed, while allowing mildly weak reports on virtuous deeds (fada’il al-a‘mal) only under conditions set by figures such as Ibn Hajar (non-severe weakness, falling under an established Qur’anic/Sunnah principle, and never claiming prophetic certainty). Mawdu‘ (fabricated) reports are never narrated except to warn against them.",
+        "source": "Ibn Hajar, Nuzhat al-Nazar"
+      },
+      {
+        "heading": "Cross-Checking Written Records & Modern Manuscripts",
+        "body": "Far from being purely oral folklore, early hadith study integrated notebooks (suhuf) very early. Companions such as ‘Abdullah ibn ‘Amr ibn al-‘As compiled Al-Sahifah as-Sadiqah during the Prophet’s ﷺ lifetime, and Hammam ibn Munabbih (d. 131 AH) wrote down Abu Hurayrah’s narrations—a manuscript discovered in modern times whose texts match the later Musnad Ahmad and Sahih compilations almost word for word. Checking written notebooks against teacher dictation (sama‘) prevented transcription slips before paper replaced parchment in the late eighth century.",
+        "source": "Sahih al-Bukhari 113 · Sahifat Hammam ibn Munabbih"
+      }
+    ],
+    "timeline": [
+      {
+        "year": "c. 610–632 CE",
+        "title": "Early Companion Notebooks",
+        "detail": "Companions memorize and occasionally record prophetic teachings, including ‘Abdullah ibn ‘Amr’s Al-Sahifah as-Sadiqah."
+      },
+      {
+        "year": "c. 660–720 CE",
+        "title": "Formalization of Isnad Inquiry",
+        "detail": "Following political strife, scholars demand named transmission chains and begin systematic biographical checks."
+      },
+      {
+        "year": "c. 775 CE (159 AH)",
+        "title": "Al-Muwatta of Imam Malik",
+        "detail": "Earliest surviving major written compendium uniting prophetic hadith, Companion rulings, and Madinan practice."
+      },
+      {
+        "year": "855 CE (241 AH)",
+        "title": "Completion of Musnad Ahmad",
+        "detail": "Imam Ahmad ibn Hanbal organizes roughly 27,000–28,000 reports arranged by Companion narrator rather than legal chapter."
+      },
+      {
+        "year": "870–915 CE",
+        "title": "Era of Kutub al-Sittah",
+        "detail": "Al-Bukhari, Muslim, Ibn Majah, Abu Dawud, at-Tirmidhi, and an-Nasa’i finalize the Six Canonical Collections."
+      },
+      {
+        "year": "1245 / 1452 CE",
+        "title": "Codified Hadith Terminology",
+        "detail": "Ibn al-Salah’s Muqaddimah and Ibn Hajar’s Nuzhat al-Nazar standardize terminology across Sunni scholarship."
+      }
+    ],
+    "quiz": [
+      {
+        "q": "What five conditions must a hadith meet to be graded Sahih?",
+        "a": "An unbroken chain, upright narrator character (‘adalah), accurate memory or records (dabt), no contradiction with more reliable reports (shudhudh), and no hidden defect (‘illah)."
+      },
+      {
+        "q": "How did Imam al-Bukhari’s condition for adjacent narrators differ from Imam Muslim’s?",
+        "a": "Al-Bukhari required positive proof that two adjacent narrators actually met face-to-face (liqa’), whereas Muslim accepted proven contemporaneity combined with realistic possibility of meeting (mu‘asarah)."
+      },
+      {
+        "q": "Does calling a hadith chain da‘if always mean the Prophet ﷺ could not have said something similar?",
+        "a": "No. A da‘if grade evaluates a specific chain’s strength; it prohibits claiming prophetic certainty or independent law from that chain alone, though independent corroborating routes can elevate it to hasan li-ghayrihi."
+      }
+    ]
+  },
+  {
+    "id": "hist-15-four-imams-madhhabs",
+    "num": "15",
+    "era": "Sciences & Scholars",
+    "title": "The Four Sunni Imams & Usul al-Fiqh",
+    "arabicTitle": "الأئمة الأربعة",
+    "subtitle": "Founders, master disciples, legal methodology & disciplined humility",
+    "summary": "The four enduring Sunni schools of law (madhhabs) are not rival denominations; they are transparent legal frameworks deriving rulings from the same Qur’an and Sunnah through structured jurisprudence (usul al-fiqh). Rather than isolated geniuses, each school survived because brilliant disciples documented, debated, tested, and codified their teachers’ principles across Iraq, the Hijaz, Egypt, and North Africa.",
+    "sections": [
+      {
+        "heading": "Imam Abu Hanifa & His Kufan Disciples",
+        "body": "Abu Hanifa an-Nu‘man ibn Thabit (80–150 AH / 699–767 CE), a Kufan silk merchant in Ibn Mas‘ud’s scholarly lineage, studied eighteen years with Hammad ibn Abi Sulayman. He chaired a forty-scholar council debating real and hypothetical cases until reaching reasoned consensus, and endured flogging and imprisonment under Caliph al-Mansur rather than accept a compromised judgeship. Two senior disciples spread Hanafi law across Iraq, Central Asia, India, and the Ottoman realm:",
+        "bullets": [
+          "Abu Yusuf (113–182 AH / 729–798 CE): appointed Grand Judge (Qadi al-Qudat) in Baghdad under Harun ar-Rashid; authored Kitab al-Kharaj on public finance, taxation, and fair governance.",
+          "Muhammad ibn al-Hasan ash-Shaybani (132–189 AH / 749–805 CE): systematized Hanafi jurisprudence in the six Zahir ar-Riwayah texts and drafted Kitab as-Siyar al-Kabir, a landmark treatise on international law and warfare ethics."
+        ],
+        "source": "Ibn ‘Abd al-Barr, Al-Intiqa’ · Al-Dhahabi, Siyar"
+      },
+      {
+        "heading": "Imam Malik ibn Anas & ‘Amal Ahl al-Madinah",
+        "body": "Malik ibn Anas (93–179 AH / 711–795 CE) spent nearly his entire life in Madinah, treating the collective living practice (‘amal) of thousands of Madinan citizens—direct descendants of the Companions—as an authentic, living window onto prophetic custom. His Muwatta unified hadith, legal verdicts, and ethical norms after decades of pruning. When Caliph al-Mansur offered to hang Al-Muwatta inside the Ka‘bah and impose it uniformly upon the empire, Malik famously declined, insisting Companions had dispersed across regions carrying diverse authentic insights. His Egyptian student ‘Abd al-Rahman ibn al-Qasim (c. 132–191 AH / 749–806 CE) spent twenty years studying with Malik and supplied the answers recorded in Al-Mudawwanah al-Kubra—the cornerstone Maliki reference compiled by Sahnun across North and West Africa and al-Andalus.",
+        "source": "Al-Muwatta · Qadi ‘Iyad, Tartib al-Madarik"
+      },
+      {
+        "heading": "Imam ash-Shafi‘i & The Codification of Usul al-Fiqh",
+        "body": "Muhammad ibn Idris ash-Shafi‘i (150–204 AH / 767–820 CE) served as the great methodological bridge of classical Islam: he memorized Al-Muwatta and studied directly under Malik in Madinah, then traveled to Baghdad to debate and learn Hanafi jurisprudence under Muhammad ash-Shaybani. Seeking clear shared criteria separating authentic proof from local custom or excessive speculation, he composed Ar-Risalah—the foundational treatise of usul al-fiqh (principles of jurisprudence)—explicitly ranking Qur’an, authenticated Sunnah, scholarly consensus (ijma‘), and disciplined analogy (qiyas). After settling in Egypt, he revised earlier rulings (al-madhhab al-qadim vs. al-jadid) to fit fresh hadith evidence and local conditions. His premier Egyptian pupil Isma‘il ibn Yahya al-Muzani (175–264 AH / 791–878 CE) distilled his teachings into the Mukhtasar al-Muzani, launching centuries of Shafi‘i commentary across Egypt, the Levant, Yemen, East Africa, and Southeast Asia.",
+        "source": "Al-Shafi‘i, Ar-Risalah · Al-Bayhaqi, Manaqib ash-Shafi‘i"
+      },
+      {
+        "heading": "Imam Ahmad ibn Hanbal & Steadfast Integrity",
+        "body": "Ahmad ibn Hanbal (164–241 AH / 780–855 CE) studied under ash-Shafi‘i and Abu Yusuf, traveled widely to collect roughly 27,000–28,000 narrations in his Musnad, and built a jurisprudence deeply anchored in literal prophetic reports and Companion verdicts—hesitating to offer speculative opinions when a scriptural text existed. His defining historical trial occurred during the Mihnah (inquisition, 833–848 CE), when three Abbasid caliphs pressured scholars to endorse the doctrine that the Qur’an was created rather than God’s uncreated speech. Isolated in prison and flogged until unconscious, Ahmad refused to bend, earning enduring moral authority across Sunni Islam. His sons Salih and ‘Abdullah, alongside students like Abu Bakr al-Khallal (d. 311 AH), gathered his legal responses into what became the Hanbali school.",
+        "source": "Ibn al-Jawzi, Manaqib al-Imam Ahmad"
+      },
+      {
+        "heading": "Why Valid Disagreement Strengthened Law",
+        "body": "Disagreements among the four schools—such as whether touching a spouse breaks wudu, whether Bismillah is recited aloud in prayer, or how long a traveler shortens prayers—stem from predictable interpretive triggers: whether a word carries literal or figurative scope, how a solitary hadith weighs against general practice, or which grammatical reading applies. Far from breeding hostility, the Imams practiced mutual deference: ash-Shafi‘i declined to raise his hands in qunut during Fajr while praying beside Abu Hanifa’s tomb out of respect, and Imam Malik refused state enforcement of his own book. Scholarly consensus held that each school remains a valid, accountable path for obeying revelation rather than inventing rules from personal desire.",
+        "source": "Ibn Taymiyyah, Raf‘ al-Malam · Shah Waliullah, Al-Insaf"
+      },
+      {
+        "heading": "Comparative Map of Core Methodology",
+        "bullets": [
+          "Hanafi: Strong emphasis on Qur’an, Sunnah, Companions’ opinions, istihsan (juristic preference to prevent hardship), and ‘urf (sound local custom), thriving in cosmopolitan trade cities.",
+          "Maliki: Gives significant weight to ‘amal ahl al-Madinah (living cumulative practice of Madinah) and masalih mursalah (unrestricted public welfare).",
+          "Shafi‘i: Formal hierarchy of Qur’an, authentic Sunnah, ijma‘, and strict qiyas; rejects istihsan when perceived as arbitrary and limits Madinan practice to binding narration.",
+          "Hanbali: Prioritizes direct textual proof (nass), Companion statements, and even weak-yet-unfabricated narrations over purely speculative analogy where no stronger text exists."
+        ],
+        "source": "Mohammad Hashim Kamali, Principles of Islamic Jurisprudence"
+      }
+    ],
+    "timeline": [
+      {
+        "year": "699–767 CE (80–150 AH)",
+        "title": "Imam Abu Hanifa",
+        "detail": "Builds Kufa’s deliberative legal council; disciples Abu Yusuf and ash-Shaybani codify public finance and international law."
+      },
+      {
+        "year": "711–795 CE (93–179 AH)",
+        "title": "Imam Malik ibn Anas",
+        "detail": "Composes Al-Muwatta in Madinah; Ibn al-Qasim preserves his legal rulings for North Africa and al-Andalus."
+      },
+      {
+        "year": "767–820 CE (150–204 AH)",
+        "title": "Imam ash-Shafi‘i",
+        "detail": "Bridges Hijazi and Iraqi methods, writing Ar-Risalah to formalize usul al-fiqh; al-Muzani abridges his Egyptian corpus."
+      },
+      {
+        "year": "780–855 CE (164–241 AH)",
+        "title": "Imam Ahmad ibn Hanbal",
+        "detail": "Compiles the Musnad and withstands the Abbasid Mihnah (833–848 CE) defending Sunni creed."
+      },
+      {
+        "year": "798 / 805 CE",
+        "title": "Canonization of Hanafi Manuals",
+        "detail": "Deaths of Abu Yusuf and ash-Shaybani after completing Kitab al-Kharaj and the Zahir ar-Riwayah corpus."
+      },
+      {
+        "year": "878 CE (264 AH)",
+        "title": "Al-Muzani’s Mukhtasar Spreads",
+        "detail": "Death of ash-Shafi‘i’s top Egyptian pupil, whose concise legal manual trained generations of Shafi‘i jurists."
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Which two disciples of Imam Abu Hanifa codified public finance and international law respectively?",
+        "a": "Abu Yusuf (author of Kitab al-Kharaj on taxation and governance) and Muhammad ash-Shaybani (author of Kitab as-Siyar al-Kabir and the Zahir ar-Riwayah corpus)."
+      },
+      {
+        "q": "Why did Imam Malik refuse Caliph al-Mansur’s offer to impose Al-Muwatta as the sole law code?",
+        "a": "Because Companions had spread across Muslim lands carrying diverse authentic prophetic practices and rulings, so no single city’s summary should forcibly erase legitimate diversity."
+      },
+      {
+        "q": "How did Imam ash-Shafi‘i connect the schools of Madinah and Kufa?",
+        "a": "He studied directly under Imam Malik in Madinah and under Hanafi master Muhammad ash-Shaybani in Baghdad before authoring Ar-Risalah to establish shared principles of usul al-fiqh."
+      }
+    ]
+  },
+  {
+    "id": "hist-16-tafsir-tradition",
+    "num": "16",
+    "era": "Sciences & Scholars",
+    "title": "Classical & Hanafi Tafsir Tradition",
+    "arabicTitle": "تاريخ التفسير",
+    "subtitle": "From At-Tabari & Al-Razi to Ibn Kathir, Al-Jalalayn & Ma‘ariful Qur’an",
+    "summary": "Understanding the Qur’an relies on disciplined exegesis (tafsir), anchored first in explaining the Qur’an by other Qur’anic verses, then by authentic Sunnah, Companion insights, Arabic philology, and occasions of revelation (asbab al-nuzul). Across eleven centuries, major commentators approached the same revelation with complementary strengths—archival narration, rhetorical analysis, legal deduction, theological debate, and accessible modern guidance.",
+    "sections": [
+      {
+        "heading": "Two Core Currents: Tafsir bil-Ma’thur & bil-Ra’y",
+        "body": "Classical scholars divide exegesis into two broad, overlapping disciplines. Tafsir bil-ma’thur (narration-based exegesis) prioritizes interpreting verses via related Qur’anic passages, prophetic hadith, and statements of the Companions and Tabi‘in such as Ibn ‘Abbas, Mujahid, and Qatadah. Tafsir bil-ra’y (reasoned or analytical exegesis) is strictly bounded—never arbitrary personal guessing (ra’y madhmum), but disciplined analysis drawing on Arabic syntax, rhetoric (balaghah), jurisprudence, and theology (ra’y mahmud). The finest encyclopedic works weave both currents together so linguistic brilliance never slips free of prophetic grounding.",
+        "source": "Ibn Taymiyyah, Muqaddimah fi Usul at-Tafsir"
+      },
+      {
+        "heading": "At-Tabari & The Foundation of Narration",
+        "body": "Abu Ja‘far Muhammad ibn Jarir at-Tabari (224–310 AH / 839–923 CE) authored Jami‘ al-Bayan, widely regarded as the bedrock of classical tafsir. Traveling from Amul to Rayy, Baghdad, Basra, Syria, and Egypt, at-Tabari preserved thousands of early exegetical chains word for word—yet he was no mere compiler. After listing rival interpretations from Companions and early linguists, he routinely weighed grammar, context, and scriptural coherence to conclude which opinion was strongest. Nearly every major commentary written afterward drew directly from his archival groundwork.",
+        "source": "At-Tabari, Jami‘ al-Bayan"
+      },
+      {
+        "heading": "Rhetoric & Theological Precision: Az-Zamakhshari, Ar-Razi & Al-Baydawi",
+        "body": "Between the twelfth and thirteenth centuries, philology and theology reshaped tafsir writing across Khwarazm, Persia, and Central Asia:",
+        "bullets": [
+          "Al-Kashshaf by Mahmud ibn ‘Umar az-Zamakhshari (1074–1143 CE): prized for analyzing Arabic eloquence, metaphor, and sentence order. Because az-Zamakhshari held Mu‘tazilite theological views, Sunni scholars read him critically—extracting his rhetorical insights while flagging doctrinal divergences (audited notably by Ibn al-Munayyir).",
+          "Mafatih al-Ghayb (At-Tafsir al-Kabir) by Fakhr ad-Din ar-Razi (1149–1209 CE): an encyclopedic Ash‘ari philosophical and linguistic commentary tackling logical objections, cosmology, and thematic links between adjacent verses and surahs.",
+          "Anwar at-Tanzil by Nasir ad-Din al-Baydawi (d. c. 1292 or 1319 CE): a compact madrasa classic that distilled az-Zamakhshari’s rhetorical finesse while filtering out Mu‘tazilite doctrine, integrating Sunni creed and Shafi‘i legal notes—remaining a standard curriculum text from Istanbul to Cairo and South Asia."
+        ],
+        "source": "Al-Dhahabi, At-Tafsir wal-Mufassirun"
+      },
+      {
+        "heading": "Al-Qurtubi & Ibn Kathir: Law & Verified Narration",
+        "body": "Moving west to al-Andalus and Mamluk Damascus, two giants became household references worldwide. Abu ‘Abdullah al-Qurtubi (d. 671 AH / 1273 CE) composed Al-Jami‘ li-Ahkam al-Qur’an, a twenty-volume legal commentary examining every verse connected to worship, commerce, ethics, and governance; though Maliki himself, he quoted Hanafi, Shafi‘i, and Hanbali proofs with scrupulous fairness before explaining his preference. In Damascus, ‘Imad ad-Din Isma‘il ibn Kathir (700–774 AH / 1301–1373 CE)—student of Ibn Taymiyyah and al-Mizzi—wrote Tafsir al-Qur’an al-‘Azim, applying stringent hadith criticism to filter out unverified Isra’iliyyat (biblical folklore) and keeping explanations tightly tethered to authentic prophetic narrations and cross-referenced verses.",
+        "source": "Al-Qurtubi, Al-Jami‘ · Ibn Kathir, Tafsir al-Qur’an al-‘Azim"
+      },
+      {
+        "heading": "Al-Jalalayn: Precision in Miniature",
+        "body": "Completed across two generations in fifteenth-century Cairo, Tafsir al-Jalalayn ('Tafsir of the Two Jalals') demonstrates disciplined economy of language. Jalal ad-Din al-Mahalli (1389–1459 CE) wrote the commentary from Surah al-Kahf through Surah an-Nas plus al-Fatihah; after his death, his prolific student Jalal ad-Din as-Suyuti (1445–1505 CE) completed Surahs al-Baqarah through al-Isra’ in forty days, carefully matching his teacher’s terse style. Often shorter in total word count than the verses it glosses, Al-Jalalayn supplies exact vocabulary, implied pronouns, variant readings, and grammatical links, making it an enduring gateway text for students mastering Arabic Qur’an reading.",
+        "source": "Al-Mahalli & Al-Suyuti, Tafsir al-Jalalayn"
+      },
+      {
+        "heading": "Modern Accessible & Hanafi Exegesis",
+        "body": "Modern literacy brought a renewed demand for commentaries uniting classical fidelity with clear contemporary prose. In the Hanafi tradition of South Asia, Mufti Muhammad Shafi‘ ‘Uthmani (1897–1976 CE), former Grand Mufti of Darul Uloom Deoband and later founder of Darul Uloom Karachi, originally delivered Ma‘ariful Qur’an as weekly Urdu radio lectures before compiling the eight-volume work. It pairs translation, revelation context, spiritual reflection, and practical Hanafi rulings in everyday language—and was later translated into English under the supervision of his son, Justice Mufti Taqi Usmani. Alongside it, contemporary teams compiled Al-Mukhtasar fi at-Tafsir (the Abridged Explanation of the Qur’an), offering concise, verse-by-verse plain meanings, moral takeaways, and thematic summaries tailored for global readers without specialist training.",
+        "source": "Mufti Muhammad Shafi‘, Ma‘ariful Qur’an · Al-Mukhtasar fi at-Tafsir"
+      }
+    ],
+    "timeline": [
+      {
+        "year": "923 CE (310 AH)",
+        "title": "At-Tabari Completes Jami‘ al-Bayan",
+        "detail": "First massive encyclopedic tafsir preserving early Companion and Tabi‘in chains alongside grammatical judgment."
+      },
+      {
+        "year": "1134 CE (528 AH)",
+        "title": "Az-Zamakhshari Finishes Al-Kashshaf",
+        "detail": "Benchmarked rhetorical commentary studied widely for Arabic eloquence while carefully audited for Mu‘tazilite theology."
+      },
+      {
+        "year": "1209 CE (606 AH)",
+        "title": "Death of Fakhr ad-Din ar-Razi",
+        "detail": "Leaves Mafatih al-Ghayb, exploring philosophy, cosmology, and thematic cohesion across the Qur’an."
+      },
+      {
+        "year": "1273 CE (671 AH)",
+        "title": "Death of Al-Qurtubi",
+        "detail": "Completes Al-Jami‘ li-Ahkam al-Qur’an, the premier comparative legal exegesis."
+      },
+      {
+        "year": "1373 CE (774 AH)",
+        "title": "Death of Ibn Kathir",
+        "detail": "Popularizes narration-based exegesis rigorously cross-checked with hadith authenticity."
+      },
+      {
+        "year": "1459 / 1505 CE",
+        "title": "Two Jalals Finish Al-Jalalayn",
+        "detail": "Al-Mahalli and as-Suyuti create the world’s most widely studied concise linguistic gloss."
+      },
+      {
+        "year": "1976 CE",
+        "title": "Completion of Ma‘ariful Qur’an",
+        "detail": "Mufti Muhammad Shafi‘ leaves an accessible eight-volume Hanafi commentary later translated globally."
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Why do classical Sunni scholars admire az-Zamakhshari’s Al-Kashshaf yet advise reading it alongside Sunni critiques like al-Baydawi?",
+        "a": "Because az-Zamakhshari’s analysis of Arabic rhetoric and sentence structure is unusually incisive, yet his text promotes Mu‘tazilite theological claims that al-Baydawi filtered out while keeping the linguistic value."
+      },
+      {
+        "q": "Which two authors composed Tafsir al-Jalalayn, and why is it named that way?",
+        "a": "Jalal ad-Din al-Mahalli began the commentary and Jalal ad-Din as-Suyuti completed it after his teacher’s death—hence 'the Two Jalals.'"
+      },
+      {
+        "q": "How did Ma‘ariful Qur’an originally begin before becoming an eight-volume written tafsir?",
+        "a": "It originated as a series of weekly Urdu radio talks by Mufti Muhammad Shafi‘ aimed at explaining classical meanings and Hanafi guidance clearly to everyday listeners."
+      }
+    ]
+  },
+  {
+    "id": "hist-17-women-scholars",
+    "num": "17",
+    "era": "Sciences & Scholars",
+    "title": "Women Scholars, Jurists & University Founders",
+    "arabicTitle": "العالمات المسلمات",
+    "subtitle": "Over 8,000 documented al-Muhaddithat, calligraphers, Sufis & patrons",
+    "summary": "Biographical dictionaries compiled by medieval male historians—including Ibn Hajar, as-Sakhawi, al-Khatib al-Baghdadi, and modern scholar Dr. Akram Nadwi—document more than 8,000 female hadith masters (al-muhaddithat), jurists, calligraphers, and university patrons. Women did not sit on the margins of classical learning: they audited canonical books inside major mosques, ran endowments, corrected famous imams, and granted authoritative ijazahs to scholars such as Ibn Hajar al-‘Asqalani and Ibn ‘Asakir.",
+    "sections": [
+      {
+        "heading": "Prophetic & Early Generation Foundations",
+        "body": "Islamic scholarship by women opened inside the Prophet’s ﷺ own household. ‘A’ishah bint Abi Bakr (RA, d. 58 AH / 678 CE) narrated 2,210 hadiths, delivered legal rulings across seven caliphates, mastered Arabic poetry, genealogy, and folk medicine, and famously corrected senior Companions in Badr ad-Din az-Zarkashi’s compilation Al-Ijabah whenever a hasty report conflicted with Qur’anic context. Alongside her, Hafsah bint ‘Umar guarded Abu Bakr’s master Suhuf until ‘Uthman commissioned copies; Umm Salamah advised on treaty diplomacy at Hudaybiyyah; and ash-Shifa’ bint ‘Abdullah taught literacy to Hafsah and was later entrusted by Caliph ‘Umar with oversight roles in Madinah’s market.",
+        "source": "Az-Zarkashi, Al-Ijabah · Ibn Sa‘d, At-Tabaqat"
+      },
+      {
+        "heading": "Umm ad-Darda’ as-Sughra: Teaching Inside the Mosque",
+        "body": "Hujaymah bint Huyayy, known as Umm ad-Darda’ as-Sughra ('the Younger,' d. c. 81 AH / 700 CE), epitomized the public authority of early female jurists. Orphaned young and mentored by the Companion Abu ad-Darda’, she mastered hadith and fiqh in Damascus and Jerusalem, sitting openly in men’s and women’s study circles inside the Umayyad Mosque. Umayyad Caliph ‘Abd al-Malik ibn Marwan himself sat attentively in her classes, once leaning on her shoulder as she walked slowly due to old age. She taught leading authorities including Makhul and Ibrahim ibn Abi ‘Ablah, and historians praise her sharp legal reasoning, ascetic simplicity, and fearless counsel to rulers.",
+        "source": "Ibn ‘Asakir, Tarikh Dimashq · Al-Dhahabi, Siyar"
+      },
+      {
+        "heading": "Fatima al-Fihri & The Founding of Al-Qarawiyyin",
+        "body": "Around 859 CE (245 AH), Fatima bint Muhammad al-Fihri (c. 800–880 CE)—an educated immigrant from Kairouan, Tunisia—used her family’s lawful inheritance to found the Mosque and madrasa of al-Qarawiyyin in Fez, Morocco. Tradition holds she fasted throughout the entire construction cycle until the inaugural prayer was offered. Her sister Maryam concurrently endowed the nearby Andalusian Mosque. Al-Qarawiyyin evolved into one of the world’s oldest continuously operating degree-granting universities, drawing students from across North Africa, sub-Saharan Africa, and Europe—including Pope Sylvester II (Gerbert of Aurillac) by later account, Maimonides (who studied in Fez), and historian Ibn Khaldun.",
+        "source": "Ibn Abi Zar‘, Rawd al-Qirtas"
+      },
+      {
+        "heading": "Karimah al-Marwaziyyah: Custodian of Sahih al-Bukhari",
+        "body": "Born in Merv (modern Turkmenistan) around 969 CE, Karimah bint Ahmad al-Marwaziyyah (c. 969–1069 CE / d. 463 AH) traveled with her father to Syria and finally settled near the Ka‘bah in Makkah, dedicating her life to teaching Sahih al-Bukhari. Because she studied the authoritative text under Abu al-Haytham al-Kushmihani—one of the highest-ranked chains to al-Bukhari’s original pupil al-Firabri—male scholars trekked thousands of miles across the Muslim world solely to hear her recite it. Among her students stood al-Khatib al-Baghdadi, who traveled to Makkah specifically to read the entire Sahih before her in five intensive days. Known for piety, lifelong celibacy, and razor-sharp textual precision, she always refused to grant an ijazah unless she had personally verified every word against her master copy.",
+        "source": "Al-Dhahabi, Siyar A‘lam an-Nubala’ · Al-Khatib al-Baghdadi"
+      },
+      {
+        "heading": "Shuhdah & Zaynab bint al-Kamal: Pride of Baghdad & Damascus",
+        "body": "In Abbasid Baghdad, Shuhdah bint Ahmad al-Ibari (c. 1089–1178 CE / d. 574 AH) earned the honorific Fakhr an-Nisa’ ('Pride of Women') as both a master calligrapher and premier hadith transmitter. Students packed her lectures inside Baghdad’s palaces and mosques to acquire high chains (isnad ‘ali) reaching back to early Abbasid authorities; she also supported scholars financially through her own prestige and patronage. A century later in Damascus, Zaynab bint Ahmad al-Maqdisiyyah—known as Zaynab bint al-Kamal (1248–1339 CE / 646–740 AH)—accumulated over four hundred books and tracts through camel-loads of certificates obtained in childhood, becoming one of the most heavily cited teachers of late medieval Islam. Celebrated traveler Ibn Battuta sought her ijazah during his 1326 visit to Damascus, and Ibn Hajar al-‘Asqalani studied directly under scholars trained by her.",
+        "source": "Ibn Hajar, Ad-Durar al-Kaminah · Ibn Battuta, Rihlah"
+      },
+      {
+        "heading": "A’ishah al-Ba‘uniyyah & The Legacy of 8,000+ Muhaddithat",
+        "body": "A’ishah bint Yusuf al-Ba‘uniyyah (c. 1455/56–1517 CE / d. 922 AH), born in Damascus into a family of Shafi‘i jurists, authored more Arabic works in prose and verse than any other woman before the modern era—including Al-Muntakhab fi Usul ar-Rutab (Principles of Sufi Stations) and famous praise poems on the Prophet ﷺ. She mastered jurisprudence, grammar, and theology, earning formal authorization (ijazah) to issue fatwas and teach law in Damascus and Cairo, where she even debated scholars before the Mamluk Sultan al-Ghawri. Her career fits a broader pattern documented in Dr. Mohammad Akram Nadwi’s multi-volume biographical survey Al-Wafa’ bi-Asma’ an-Nisa’, which catalogs over 8,000 female hadith scholars spanning fifteen centuries—not one of whom, Nadwi notes, was ever accused by medieval critics of fabricating a hadith.",
+        "source": "A’ishah al-Ba‘uniyyah, Al-Muntakhab · M. Akram Nadwi, Al-Muhaddithat"
+      }
+    ],
+    "timeline": [
+      {
+        "year": "d. 678 CE (58 AH)",
+        "title": "‘A’ishah bint Abi Bakr",
+        "detail": "Leaves 2,210 narrated hadiths and a lasting body of juristic corrections and medical knowledge."
+      },
+      {
+        "year": "d. c. 700 CE (81 AH)",
+        "title": "Umm ad-Darda’ as-Sughra",
+        "detail": "Teaches jurisprudence inside Damascus’s Umayyad Mosque with Caliph ‘Abd al-Malik attending her circle."
+      },
+      {
+        "year": "859 CE (245 AH)",
+        "title": "Al-Qarawiyyin Founded",
+        "detail": "Fatima al-Fihri endows Fez’s mosque-university, operating continuously down to modern times."
+      },
+      {
+        "year": "969–1069 CE",
+        "title": "Karimah al-Marwaziyyah",
+        "detail": "Revered in Makkah as the premier living transmitter of Sahih al-Bukhari, auditing al-Khatib al-Baghdadi."
+      },
+      {
+        "year": "1089–1178 CE",
+        "title": "Shuhdah al-Baghdadiyyah",
+        "detail": "Titled Fakhr an-Nisa’; masters calligraphy and transmits top hadith collections in Baghdad."
+      },
+      {
+        "year": "1248–1339 CE",
+        "title": "Zaynab bint al-Kamal",
+        "detail": "Transmits over 400 works in Damascus; sought out by Ibn Battuta and teachers of Ibn Hajar."
+      },
+      {
+        "year": "c. 1455–1517 CE",
+        "title": "A’ishah al-Ba‘uniyyah",
+        "detail": "Authorized mufti, teacher, and most prolific pre-modern female author in Arabic."
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Which famous Abbasid historian traveled to Makkah specifically to read Sahih al-Bukhari aloud before Karimah al-Marwaziyyah?",
+        "a": "Al-Khatib al-Baghdadi, who completed reading the entire Sahih with her in five days."
+      },
+      {
+        "q": "What distinction distinguishes A’ishah al-Ba‘uniyyah in pre-modern Arabic literature and law?",
+        "a": "She authored more surviving Arabic books and poetry than any other woman before the modern era and held formal ijazah to teach and issue fatwas."
+      },
+      {
+        "q": "Which striking statistical observation did Dr. Akram Nadwi note across thousands of female hadith scholars in biographical dictionaries?",
+        "a": "Medieval critics who rigorously flagged unreliable or dishonest male narrators never recorded a single woman hadith scholar as having fabricated a hadith."
+      }
+    ]
+  },
+  {
+    "id": "hist-18-science-medicine-math",
+    "num": "18",
+    "era": "Sciences & Scholars",
+    "title": "Muslim Scientists, Medicine & Engineering",
+    "arabicTitle": "العلوم والحضارة",
+    "subtitle": "Algebra, experimental optics, anatomy, surgical tools, automata & sociology",
+    "summary": "From the eighth through fourteenth centuries, scholars across Baghdad, Cordoba, Cairo, Ghazni, and Tunis pursued natural philosophy, mathematics, and medicine as forms of careful reflection (tafakkur) on creation. Translating Greek, Persian, and Sanskrit treatises was only the starting line: they falsified classical errors through observation, invented new mathematical disciplines, designed lasting surgical instruments, and wrote foundational works on optics, circulation, and human civilization.",
+    "sections": [
+      {
+        "heading": "Mathematics & Geodesy: Al-Khwarizmi & Al-Biruni",
+        "body": "At Baghdad’s Abbasid court, Muhammad ibn Musa al-Khwarizmi (c. 780–850 CE) authored Al-Kitab al-Mukhtasar fi Hisab al-Jabr wal-Muqabalah ('The Compendious Book on Calculation by Completion and Balancing'), establishing algebra as an independent field solving linear and quadratic equations systematically. His treatise on Indian place-value numerals—translated into Latin as Algoritmi de Numero Indorum—introduced decimal arithmetic and zero to Europe and bequeathed the word 'algorithm.' Two centuries later, Central Asian polymath Abu Rayhan al-Biruni (973–1048 CE) measured Earth’s radius from a hilltop in Nandana (modern Pakistan) using trigonometry and horizon-dip angles, obtaining a value closely matching modern measurements, while composing major works on comparative religion (Tahqiq ma lil-Hind), specific gravity, and astronomy.",
+        "source": "Al-Khwarizmi, Al-Jabr · Al-Biruni, Al-Qanun al-Mas‘udi"
+      },
+      {
+        "heading": "Optics & Experimental Method: Ibn al-Haytham",
+        "body": "Working in Fatimid Cairo, Abu ‘Ali al-Hasan ibn al-Haytham (Latin: Alhazen, 965–1040 CE) revolutionized physics by testing claims with controlled experiments rather than invoking philosophical authority alone. Against Euclid and Ptolemy’s emission theory—which claimed eyes shoot invisible rays out to objects—Ibn al-Haytham used pinhole darkroom boxes (al-bayt al-muzlim, camera obscura), lenses, and mirrors to prove that light travels in straight lines from illuminated objects into the eye. His seven-volume Kitab al-Manazir (Book of Optics) analyzed reflection, refraction, binocular depth perception, and optical illusions, shaping Roger Bacon, Johannes Kepler, and later European experimental science.",
+        "source": "Ibn al-Haytham, Kitab al-Manazir"
+      },
+      {
+        "heading": "Medicine & Surgery: Ibn Sina & Az-Zahrawi",
+        "body": "Abu ‘Ali al-Husayn ibn Sina (Avicenna, 980–1037 CE) synthesized centuries of medical experience into Al-Qanun fi at-Tibb (The Canon of Medicine), a five-book encyclopedia covering anatomy, pharmacology, contagious spread via water and soil, quarantine concepts, and systematic clinical trials of new drugs (testing pure remedies in controlled doses). Translated into Latin by Gerard of Cremona, The Canon stayed mandatory in European universities such as Montpellier and Padua into the seventeenth century. Simultaneously in Umayyad Cordoba, Abu al-Qasim az-Zahrawi (Abulcasis, 936–1013 CE) completed his thirty-volume Kitab at-Tasrif, illustrating over 200 surgical instruments—including forceps, scalpels, bone saws, and specialized scissors—introducing dissolvable catgut internal sutures, documenting ectopic pregnancy, and emphasizing compassionate bedside care.",
+        "source": "Ibn Sina, Al-Qanun · Az-Zahrawi, At-Tasrif"
+      },
+      {
+        "heading": "Anatomy & Blood Circulation: Ibn an-Nafis",
+        "body": "In 1242 CE, the Damascene-trained physician and Shafi‘i jurist ‘Ala’ ad-Din ibn an-Nafis (1210/1213–1288 CE)—later chief physician of Cairo’s al-Mansuri Hospital—composed Sharh Tashrih al-Qanun Ibn Sina (Commentary on the Anatomy of Avicenna’s Canon). Breaking squarely with Galen’s 1,000-year dogma of invisible pores perforating the heart’s thick interventricular septum, Ibn an-Nafis correctly described pulmonary (minor) circulation: blood leaves the right ventricle via the pulmonary artery into the lungs, mixes with inhaled air in spongy pulmonary tissue, and returns via the pulmonary vein to the left ventricle. His Arabic treatise also noted that the heart’s own muscle is nourished by coronary vessels rather than pooled blood inside its chambers.",
+        "source": "Ibn an-Nafis, Sharh Tashrih al-Qanun (1242 CE)"
+      },
+      {
+        "heading": "Mechanical Engineering & Astrolabes: Al-Jazari & Al-‘Ijliyyah",
+        "body": "Precision metalwork thrived from northern Mesopotamia to Syria. Badi‘ az-Zaman al-Jazari (1136–1206 CE), chief engineer for the Artuqid court in Diyarbakir, illustrated fifty ingenious devices in Kitab fi Ma‘rifat al-Hiyal al-Handasiyyah (1206 CE): double-acting reciprocating water-raising pumps, crankshaft-connecting-rod mechanisms, camshafts, conical valves, segmental gears, a programmable mechanical musical boat, and the ornate Elephant Water Clock balancing cross-cultural astronomical motifs. Earlier in tenth-century Aleppo, an artisan recorded in Ibn al-Nadim’s Al-Fihrist as al-‘Ijliyyah bint al-‘Ijli—popularly known in modern writing as Maryam al-Astrulabi—engineered precision brass astrolabes for ruler Sayf ad-Dawla (r. 944–967 CE), enabling sailors and astronomers to compute time, latitude, star altitudes, and qibla direction.",
+        "source": "Al-Jazari, Compendium (1206 CE) · Ibn al-Nadim, Al-Fihrist"
+      },
+      {
+        "heading": "Social Science & Historiography: Ibn Khaldun",
+        "body": "Rounding out the classical intellectual arc, Tunis-born jurist and diplomat ‘Abd al-Rahman ibn Khaldun (1332–1406 CE) wrote the Muqaddimah (1377 CE) as an introduction to world history, founding a systematic study of human civilization (‘ilm al-‘umran). Anticipating modern sociology, economics, and demography, he analyzed social cohesion (‘asabiyyah), urban cycles, division of labor, supply and demand, taxation curves (observing that steep late-dynasty taxes shrink total revenue), and climatic influences—treating history not as random royal gossip but as verifiable patterns governed by social cause and effect.",
+        "source": "Ibn Khaldun, Al-Muqaddimah (1377 CE)"
+      }
+    ],
+    "timeline": [
+      {
+        "year": "c. 820 CE",
+        "title": "Al-Khwarizmi’s Algebra",
+        "detail": "Writes Al-Jabr in Abbasid Baghdad, establishing systematic algebra and advancing Hindu-Arabic decimal computation."
+      },
+      {
+        "year": "c. 944–967 CE",
+        "title": "Al-‘Ijliyyah in Aleppo",
+        "detail": "Constructs brass astrolabes under Sayf ad-Dawla, documented by bibliographer Ibn al-Nadim."
+      },
+      {
+        "year": "c. 1000 / 1025 CE",
+        "title": "At-Tasrif & The Canon",
+        "detail": "Az-Zahrawi catalogs 200+ surgical tools in Cordoba; Ibn Sina finishes The Canon of Medicine in Persia."
+      },
+      {
+        "year": "1011–1021 CE",
+        "title": "Book of Optics Completed",
+        "detail": "Ibn al-Haytham demonstrates intromission theory of vision and controlled optical experimentation in Cairo."
+      },
+      {
+        "year": "1206 / 1242 CE",
+        "title": "Al-Jazari & Ibn an-Nafis",
+        "detail": "Al-Jazari completes his engineering manual; Ibn an-Nafis accurately documents pulmonary blood circulation."
+      },
+      {
+        "year": "1377 CE",
+        "title": "Ibn Khaldun’s Muqaddimah",
+        "detail": "Articulates social cohesion, economic taxation cycles, and critical historiography."
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Which long-standing Galenic error did Ibn an-Nafis refute in his 1242 CE commentary?",
+        "a": "He refuted the claim that invisible pores let blood pass directly through the heart’s thick septum, correctly describing blood flowing from the right ventricle through the lungs to the left ventricle."
+      },
+      {
+        "q": "How did Ibn al-Haytham change the ancient theory of human vision?",
+        "a": "He overturned Euclid and Ptolemy’s emission theory using pinhole experiments, proving that light rays enter the eye from external illuminated objects rather than radiating out of the eye."
+      },
+      {
+        "q": "What economic phenomenon did Ibn Khaldun describe in his Muqaddimah regarding taxation?",
+        "a": "He observed that while low taxes encourage enterprise and expand total state income, excessive taxation by aging dynasties discourages trade and shrinks overall revenue."
+      }
+    ]
+  }
+]

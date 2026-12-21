@@ -1,0 +1,378 @@
+[
+  {
+    "id": "university-career-faith",
+    "num": "55",
+    "category": "Modern Life",
+    "title": "Faith at University, Career & High-Pressure Work",
+    "arabicTitle": "الدين والعمل",
+    "tagline": "Guarding Salah, ethics & excellence (itqan) inside demanding schedules",
+    "readMinutes": 7,
+    "summary": "Islam never asks you to retreat from ambition, medicine, law, engineering, design, research, or honest trade. Instead, it turns ordinary competence into worship whenever you anchor Salah at the center of your day, honor contracts without cutting corners, and pursue excellence (itqan) purely for the sake of Allah.",
+    "keyQuote": {
+      "arabic": "إِنَّ اللَّهَ يُحِبُّ إِذَا عَمِلَ أَحَدُكُمْ عَمَلًا أَنْ يُتْقِنَهُ",
+      "translation": "Indeed, Allah loves that when one of you does a job, they do it with excellence (itqan).",
+      "source": "Al-Bayhaqi, Shu'ab al-Iman · Hasan (Silsilah al-Sahihah 1113)"
+    },
+    "sections": [
+      {
+        "heading": "Reframing Study and Work as ‘Ibadah",
+        "body": "A dangerous misconception splits life into “sacred time” inside the masjid and “secular time” inside lecture halls, hospitals, or offices. The Qur’an rejects that split. Right after commanding believers to attend the Friday prayer, Allah says: “And when the prayer has been concluded, disperse within the land and seek from the bounty of Allah” (62:10). Studying anatomy to heal patients, writing clean reliable software, building safe bridges, teaching children patiently, or running an ethical shop becomes ongoing worship when driven by sincere intention (niyyah), lawful livelihood, and service to people.",
+        "source": "Qur’an 62:10 · 20:114"
+      },
+      {
+        "heading": "Protecting Salah Without Friction or Drama",
+        "body": "Most prayer struggles at university or corporate workplaces come from vague hesitation rather than genuine hostility. Treat Salah times like non-negotiable standing commitments rather than awkward favors asked at the last minute. Calm predictability earns far more respect than apologetic rushing.",
+        "points": [
+          "Put recurring 10-minute holds on your digital calendar for Dhuhr, Asr, and Maghrib — adjust them gently every month as seasons shift.",
+          "Scout quiet stairwells, empty seminar rooms, wellness rooms, or multi-faith spaces during your first week on campus or at a new job.",
+          "Keep a compact travel prayer mat and small refillable wudu bottle in your backpack or desk drawer so you never rely on scrambled timing.",
+          "When a critical exam, surgery, or live deadline genuinely overlaps with a prayer window, learn valid fiqh concessions beforehand from a trusted scholar rather than dropping Salah altogether."
+        ]
+      },
+      {
+        "heading": "Academic Integrity & Workplace Ethics",
+        "body": "Shortcut culture whispers that everyone pads timesheets, plagiarizes paragraphs, hides defects from clients, or exaggerates metrics during interviews. For a believer, barakah (divine blessing) matters far more than raw speed or inflated titles. Income or credentials gained through deceit quietly erode peace of mind and invite instability even when numbers look impressive on paper. Before submitting an essay, contract, invoice, or pull request, ask one plain question: “Would I feel calm signing my name beneath this if Allah stood visibly beside my desk?”",
+        "points": [
+          "Refuse academic cheating, ghostwritten papers, leaked exam keys, and fabricated lab data — even when classmates normalize them.",
+          "Deliver honest work for honest pay: minimize idle clock-watching during paid hours and clearly disclose conflicts of interest.",
+          "Pause before accepting roles in industries built directly on riba (interest-based lending), gambling, deceptive advertising, or clear harm; seek halal alternatives diligently while trusting Allah for provision."
+        ]
+      },
+      {
+        "heading": "Excellence (Itqan) Alongside Rest",
+        "body": "High-pressure environments frequently confuse overwork with excellence. Prophetic itqan is careful craftsmanship, punctuality, and reliability — never glorifying sleepless exhaustion while neglecting parents, health, or night rest. Begin exams and major work blocks with “Bismillah” and “Rabbi zidni ‘ilma” (My Lord, increase me in knowledge — Qur’an 20:114), take focused uninterrupted sprints, close your laptop with “Alhamdulillah,” and leave the outcome in Allah’s Hands."
+      }
+    ],
+    "mythsVsFacts": [
+      {
+        "myth": "Focusing intensely on a university degree or career automatically makes someone worldly and weak in iman.",
+        "fact": "Wealth, knowledge, and technical mastery are tools, not sins. Many Companions — including ‘Uthman ibn ‘Affan, ‘Abd al-Rahman ibn ‘Awf, and Khadijah (RA) — combined immense professional competence with extraordinary generosity and devotion."
+      },
+      {
+        "myth": "If a workplace refuses formal prayer rooms, you have no choice except to skip midday prayers.",
+        "fact": "Any clean, dry floor space works for Salah — even a quiet office corner, parked car area, or shaded courtyard. Speaking politely with HR or a manager often opens a simple 10-minute break far more easily than expected."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What should I do if an internship or graduate job mixes minor questionable elements with mostly halal work?",
+        "a": "Assess carefully whether the core contract directly facilitates haram (such as drafting usurious loans or selling intoxicants) versus peripheral exposure (such as general IT or accounting for a broad retail company). Consult a qualified local scholar familiar with your jurisdiction and keep actively scanning for cleaner options."
+      },
+      {
+        "q": "How do I stay calm when everyone around me seems miles ahead in grades, internships, or salaries?",
+        "a": "Separate effort from outcome. Allah judges the honesty of your preparation, never whether your CV matches a classmate’s timeline. Remember rizq (provision) is written with precision; no classmate can take what belongs to you, and envy only drains the focus needed to master your own craft."
+      }
+    ],
+    "reflection": "Excellence in your craft — paired with calm integrity and steady Salah — is often the clearest da’wah your colleagues will ever witness.",
+    "relatedHref": "/tasks",
+    "relatedLabel": "Organize Daily Faith Tasks"
+  },
+  {
+    "id": "minority-interfaith-courtesy",
+    "num": "56",
+    "category": "Modern Life",
+    "title": "Living With Dignity & Kindness Among All Faiths",
+    "arabicTitle": "الرحمة والتعايش",
+    "tagline": "Firm convictions paired with warmth, fairness & zero hostility",
+    "readMinutes": 7,
+    "summary": "Whether living as a minority in a Western city or alongside diverse neighbors in a pluralistic hometown, a Muslim carries neither arrogance nor apology. Qur’an 60:8 lays down crystal-clear ethics: toward non-Muslims who live peacefully with you, Allah encourages active righteousness (birr) and scrupulous justice (qist). Good character opens hearts far faster than endless arguments.",
+    "keyQuote": {
+      "arabic": "لَا يَنْهَاكُمُ اللَّهُ عَنِ الَّذِينَ لَمْ يُقَاتِلُوكُمْ فِي الدِّينِ وَلَمْ يُخْرِجُوكُم مِّن دِيَارِكُمْ أَن تَبَرُّوهُمْ وَتُقْسِطُوا إِلَيْهِمْ ۚ إِنَّ اللَّهَ يُحِبُّ الْمُقْسِطِينَ",
+      "translation": "Allah does not forbid you from those who do not fight you because of religion and do not expel you from your homes — from being righteous toward them and acting justly toward them. Indeed, Allah loves those who act justly.",
+      "source": "Qur’an 60:8"
+    },
+    "sections": [
+      {
+        "heading": "Birr and Qist: The Qur’anic Standard for Neighbors",
+        "body": "Notice the remarkable Arabic word Allah chooses in Surah Al-Mumtahanah (60:8): “birr” — the very same word the Qur’an uses for tender, dutiful goodness toward one’s own parents. Alongside it stands “qist” — active, balanced justice that refuses double standards. Diversity itself is framed not as an error to erase but as a divine design encouraging mutual recognition: “O mankind, indeed We have created you from male and female and made you peoples and tribes that you may know one another” (49:13). Your dignity as a believer rises whenever neighbors feel safer, fairer treatment, and genuine kindness around your household.",
+        "source": "Qur’an 60:8 · 49:13"
+      },
+      {
+        "heading": "Honoring Every Human Soul",
+        "body": "Prophetic warmth never waited for theological agreement. When a funeral procession passed by Prophet Muhammad ﷺ in Madinah, he stood up immediately in respect. When a companion remarked, “It is the funeral of a Jew,” the Prophet ﷺ gently replied: “Is it not a soul?” (Sahih al-Bukhari 1312). He traded fairly with Jewish merchants, honored treaties rigorously, visited sick neighbors of other faiths, and commanded kindness toward animals and trees alike. Upholding firm Islamic belief (tawhid) and showing effortless human tenderness strengthen one another rather than competing.",
+        "source": "Sahih al-Bukhari 1312"
+      },
+      {
+        "heading": "Explaining Boundaries Gently Without Hiding",
+        "body": "People living across diverse societies often feel awkward asking about prayer breaks, fasting, halal food, handshakes, or avoiding alcohol — not because they dislike Islam, but because they fear causing offense. Clear, warm, matter-of-fact explanations dissolve tension almost instantly.",
+        "points": [
+          "Say “I don’t drink, thank you — sparkling water is great!” with a relaxed smile rather than giving a stiff lecture at team dinners.",
+          "Explain Ramadan calmly when coworkers offer snacks: “I’m fasting from dawn to sunset this month for spiritual focus — please go ahead and enjoy your lunch!”",
+          "Share food during Eid, visit sick neighbors with fruit or tea, and express genuine condolences during family losses regardless of background.",
+          "When handling misunderstandings or unfair questions, follow Qur’an 16:125: speak with wisdom, goodly instruction, and calm fairness — never insult sacred figures held dear by others (6:108)."
+        ]
+      },
+      {
+        "heading": "Integrity When Facing Prejudice",
+        "body": "Living respectfully never means tolerating abuse, discrimination, or harassment in silence. Stand up calmly for lawful rights through clear documentation, community advocacy, and legal channels when needed, while refusing to let bitterness turn your heart hostile toward whole groups of innocent people. Remember the Qur’anic anchor: “Do not let the hatred of a people prevent you from being just. Be just; that is nearer to righteousness” (5:8)."
+      }
+    ],
+    "mythsVsFacts": [
+      {
+        "myth": "Good Muslims must stay cold, suspicious, or completely isolated from non-Muslim coworkers and neighbors.",
+        "fact": "Qur’an 60:8 explicitly permits and encourages righteousness (birr) and fairness (qist) toward peaceful non-Muslims. Islam teaches spiritual rootedness alongside open-hearted civic decency — never tribal isolation."
+      },
+      {
+        "myth": "Blending in quietly — hiding your name, prayers, or dietary choices — keeps the peace better than honest visibility.",
+        "fact": "Calm authenticity earns deeper long-term trust than anxious hiding. You never need to preach uninvited, nor do you need to shrink away from practices that anchor your conscience."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is it permissible to buy gifts, attend a wedding meal, or help a non-Muslim neighbor who is ill?",
+        "a": "Yes — exchanging wholesome gifts, sharing lawful food, caring for elderly neighbors, and visiting the sick are praised acts of birr and neighborly mercy. Simply avoid participating in rituals that affirm beliefs contrary to Islam or consuming unlawful food or drink."
+      },
+      {
+        "q": "How should I respond if someone repeats a stereotype about Islam aggressively?",
+        "a": "First distinguish curious ignorance from bad-faith provocation. Answer curious questions plainly with patience and lived examples. With deliberate hostility, hold composure, state your boundary concisely, and disengage cleanly rather than fueling anger online or offline."
+      }
+    ],
+    "reflection": "Can my honesty, fairness, and warmth make everyone on my street or team feel genuinely respected — even before we ever discuss theology?"
+  },
+  {
+    "id": "loneliness-burnout-focus",
+    "num": "57",
+    "category": "Modern Life",
+    "title": "Loneliness, Burnout & Overwhelmed Minds",
+    "arabicTitle": "الوحدة والإرهاق",
+    "tagline": "When your brain feels fried — returning to one gentle step at a time",
+    "readMinutes": 7,
+    "summary": "Even in crowded lecture halls and active group chats, modern life quietly breeds deep loneliness, chronic exhaustion, and fractured focus. Remember Allah never demands superhuman sprints from fragile clay: “The most regular, constant deeds are most beloved to Allah, even though they may be few” (Sahih al-Bukhari 6465).",
+    "keyQuote": {
+      "arabic": "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",
+      "translation": "Allah does not burden a soul beyond what it can bear.",
+      "source": "Qur’an 2:286"
+    },
+    "sections": [
+      {
+        "heading": "Why Connected Life Still Feels So Lonely",
+        "body": "Scrolling through hundreds of updates tricks the mind into assuming connection has happened when the nervous system has actually received zero eye contact, zero shared meals, and zero unhurried listening. Add relentless productivity metrics, glowing screens past midnight, and constant comparison — and suddenly even loving believers wake up feeling numb, foggy, and strangely distant from Allah. Naming exhaustion honestly is not ingratitude; it is recognizing your human limits as a servant created from earth, not silicon."
+      },
+      {
+        "heading": "Allah’s Gentle Ceiling of Ease",
+        "body": "During moments of heavy fatigue, guilt often adds a crushing second layer: “I didn’t finish my juz, I missed tahajjud, I barely held focus in prayer — maybe Allah is tired of me.” Replace that distorted voice with revelation. Qur’an 94:5–6 repeats twice: “For indeed, with hardship will be ease. Indeed, with hardship will be ease.” And in Sahih al-Bukhari 6465, ‘Aishah (RA) narrates the Prophet’s ﷺ enduring safeguard against spiritual burnout: “Take upon yourselves only those deeds that are within your ability.” A quiet, unhurried Fard prayer done while exhausted outweighs an angry, resentful marathon built on pride.",
+        "source": "Sahih al-Bukhari 6465 · Qur’an 94:5–6"
+      },
+      {
+        "heading": "A Minimalist Reset Plan for Burned-Out Weeks",
+        "body": "When executive function drops low, ambitious 12-item checklists backfire and feed shame. Shrink every pillar down to its bare sustainable seed until strength returns:",
+        "points": [
+          "Anchor purely on the 5 core Fard prayers on time, keeping extra voluntary targets paused without guilt for a week or two.",
+          "Shrink daily Qur’an to 3 slow ayahs with translation — consistency preserves relationship even when energy sits near zero.",
+          "Tend the physical vessel first: 1 glass of water upon waking, a 10-minute outdoor sunlight walk without earbuds, real protein meals, and bedtime screens shut off 45 minutes early.",
+          "Take one 90-second quiet breath break between heavy tasks, repeating “SubhanAllahi wa bihamdihi” or “Ya Hayyu Ya Qayyum, bi-rahmatika astaghith.”"
+        ]
+      },
+      {
+        "heading": "Rebuilding Real Companionship",
+        "body": "Isolation intensifies every distorted thought. Even the greatest human being, Prophet Muhammad ﷺ, never carried crushing distress alone: he trembled home to Khadijah (RA) after the first revelation, wept openly among companions, and walked beside Abu Bakr (RA) in the dark cave of Thawr. Message one trustworthy friend for a short coffee or walk, attend one calm weekly masjid halaqah without pressure to socialize loudly, and seek a qualified counselor or doctor whenever numbness, hopelessness, or brain fog lasts for weeks."
+      }
+    ],
+    "mythsVsFacts": [
+      {
+        "myth": "Feeling deeply lonely means my faith is broken because Allah is near to every believer.",
+        "fact": "Allah is indeed closer to you than your jugular vein (Qur’an 50:16), yet He also created humans to need human companionship, warm conversation, and community. Prophetic stories explicitly honor longing for loyal friends and allies."
+      },
+      {
+        "myth": "Burnout is cured by pushing harder with stricter willpower and waking up two hours earlier.",
+        "fact": "Chronic depletion signals an imbalance between output and recovery. Sleep, nutrition, saying “no” gently, and lightening voluntary loads often restore spiritual sweetness faster than forcing extra hours."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How do I restore focus (khushu’) when my mind feels too fried to sit still for two minutes?",
+        "a": "Start before stepping onto the prayer mat: drop phone scrolling at least 10 minutes earlier, perform slow cool wudu, and whisper just one ayah’s meaning gently during prayer instead of demanding total silence from a tired brain. Attention rebuilds like muscle."
+      },
+      {
+        "q": "Is it wrong to cancel social plans or decline extra community volunteering while recovering from burnout?",
+        "a": "Not at all. Communicating kindly — “I care about this, and right now my health and schedule need rest so I can show up honestly later” — protects sincerity and prevents quiet resentment."
+      }
+    ],
+    "reflection": "Allah knows you are human, not a machine — protect your minimum consistent seeds today and let recovery be part of your gratitude.",
+    "relatedHref": "/sakinah",
+    "relatedLabel": "Open Sakinah Breathing"
+  },
+  {
+    "id": "addiction-breaking-loops",
+    "num": "58",
+    "category": "Modern Life",
+    "title": "Breaking Addiction & Secret Habit Loops",
+    "arabicTitle": "كسر العادات",
+    "tagline": "Environmental design, zero despair & honest accountability",
+    "readMinutes": 8,
+    "summary": "Whether battling doomscrolling, explicit content, nicotine, compulsive gaming, gambling, or substance habits, raw willpower collapses reliably at 1 AM when tired, stressed, and alone. True Islamic recovery pairs sincere Tawbah with smart physical friction, healthy replacement rewards, restful sleep, and real human support.",
+    "keyQuote": {
+      "arabic": "إِنَّ الْحَسَنَاتِ يُذْهِبْنَ السَّيِّئَاتِ",
+      "translation": "Indeed, good deeds do away with misdeeds.",
+      "source": "Qur’an 11:114"
+    },
+    "sections": [
+      {
+        "heading": "Shame Keeps the Loop Alive — Hope Breaks It",
+        "body": "Most destructive habits survive on a cruel two-step trap: stress triggers a quick dopamine escape, and afterward crushing shame whispers, “You’re a hypocrite — stop pretending to pray.” Notice who profits from that despair: never Allah. In Surah Az-Zumar (39:53), Allah addresses servants who crossed severe boundaries against themselves: “Do not despair of the mercy of Allah. Indeed, Allah forgives all sins.” And in Sahih Muslim (2749), the Prophet ﷺ reassured believers that Allah loves servants who stumble, own their slip honestly, and return in sincere istighfar again and again.",
+        "source": "Qur’an 39:53 · Sahih Muslim 2749"
+      },
+      {
+        "heading": "Why Willpower Fails Against Engineered Triggers",
+        "body": "Every compulsive loop follows a predictable neuroscience cycle: cue (trigger) → craving → routine → quick numbing reward. Modern apps, betting platforms, and feeds are literally engineered by thousands of designers to hijack that loop during tired evenings. Instead of promising “I’ll resist tomorrow,” redesign the room so the unhealthy option takes real effort while the healthy option sits within reach."
+      },
+      {
+        "heading": "Four Practical Pillars of Lasting Recovery",
+        "body": "Combine spiritual anchoring with concrete behavioral structure every single week:",
+        "points": [
+          "Map your real triggers honestly (HALT: Hungry, Angry, Lonely, Tired — plus boredom, exam stress, or carrying your phone into bed or the bathroom).",
+          "Install hard physical friction: charge phones outside the bedroom using a cheap analog alarm clock, configure strict DNS/content blockers with a trusted friend holding the passcode, delete trigger apps entirely, and avoid high-risk hangouts.",
+          "Replace the empty reward instead of leaving a vacuum: when an urge spikes, change rooms immediately, splash cold water, take 10 brisk push-ups or a short walk, recite Qur’an aloud, or text an accountability partner.",
+          "Follow every slip immediately with renewal, never a month-long spiral: wash, perform wudu, pray 2 sincere rak’ahs (Salat al-Tawbah), give a small anonymous charity, and tighten whichever environmental gap let the trigger sneak back in."
+        ]
+      },
+      {
+        "heading": "Professional Help & Honest Accountability",
+        "body": "With chemical addictions (alcohol, opioids, nicotine, severe gambling) or deeply entrenched compulsive behaviors, quitting alone in secret rarely holds long-term. Seek qualified addiction physicians, licensed therapists, structured recovery circles, or confidential Muslim counseling platforms without shame. Protecting confidentiality — never exposing your past publicly for gossip — aligns with Islam’s etiquette of satr (concealment), while speaking safely to a qualified helper or trusted mentor brings life-saving traction."
+      }
+    ],
+    "mythsVsFacts": [
+      {
+        "myth": "Relapsing once means my previous Tawbah was fake and all progress reset to zero.",
+        "fact": "Learning to shorten recovery time — from months, to days, to minutes — is real progress. As long as your heart genuinely regrets the sin, stops it, and intends not to return, Allah accepts sincere fresh repentance every time."
+      },
+      {
+        "myth": "If I were truly pious, strong temptations would never cross my mind again.",
+        "fact": "Temptation itself is NOT a sin. Resistance, stepping away from triggers, and calling on Allah in the moment carry immense reward — even when the urge feels uncomfortable for twenty minutes before passing like a wave."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Should I tell my family or spouse every detail of a secret struggle?",
+        "a": "Be careful and wise: Islam discourages broadcasting concealed sins unnecessarily. However, if an addiction directly endangers finances, safety, health, or marital trust, consult a trustworthy scholar or licensed counselor on how to share honestly, pursue treatment, and rebuild safety responsibly."
+      },
+      {
+        "q": "What if urges hit hardest right after midnight when I can’t fall asleep?",
+        "a": "Make a strict non-negotiable household rule: zero glowing screens behind closed bedroom doors after Isha or 10:30 PM. Keep a physical notebook, printed Qur’an, or light print book beside the bed so tired boredom never meets an endless algorithm."
+      }
+    ],
+    "reflection": "Ask Allah quietly tonight: “Ya Allah, make what is pure beloved to my heart, remove the craving for what harms me, and surround me with companions who steady my steps.”"
+  },
+  {
+    "id": "waiting-rejection-heartbreak",
+    "num": "59",
+    "category": "Modern Life",
+    "title": "Waiting, Rejection & Healing Heartbreak",
+    "arabicTitle": "جبر الخواطر",
+    "tagline": "When timelines feel delayed — trusting Al-Latif’s gentle hidden timing",
+    "readMinutes": 7,
+    "summary": "A rejected residency match, years of delayed marriage, infertility, miscarriage, lost savings, or a sudden broken engagement cut deeply. Remember Al-Jabbar — The Mender of broken hearts — never refuses a sincere prayer arbitrarily. Every faithful du’a is either granted directly, stored for greater reward, or silently shields you from unseen harm (Musnad Ahmad 11133).",
+    "keyQuote": {
+      "arabic": "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ",
+      "translation": "And your Lord is going to give you, and you will be satisfied.",
+      "source": "Qur’an 93:5"
+    },
+    "sections": [
+      {
+        "heading": "Why Closed Doors Hurt So Sharply",
+        "body": "Islam never asks you to shrug off rejection with numb slogans. When a dream you prayed tahajjud for collapses, your chest hurts because you are human — and Allah loves honesty more than stiff performance. Even Prophet Ya’qub (AS) wept until his eyes turned white with grief, and Prophet Muhammad ﷺ felt crushing sadness during the Year of Sorrow (‘Am al-Huzn) after losing Khadijah (RA) and Abu Talib. Healing starts when you admit aloud to your Lord, “Ya Allah, this hurts deeply, and I don’t understand it yet — yet I refuse to stop trusting Your mercy.”"
+      },
+      {
+        "heading": "The Three Hidden Answers to Every Du’a",
+        "body": "In Musnad Ahmad (11133, graded Sahih/Hasan by hadith verifiers), the Prophet ﷺ lifted the veil over waiting seasons: whenever a believer calls upon Allah without asking for sin or breaking family ties, Allah gives one of three gifts — He grants the request in this life, He saves it as a vastly richer reward in the Hereafter, or He deflects an equivalent harm heading quietly toward them. From inside the tunnel, “not yet” feels identical to “never”; from Al-Hakim’s vantage point, it is often surgical mercy protecting both you and the door itself.",
+        "source": "Musnad Ahmad 11133 · Qur’an 2:216"
+      },
+      {
+        "heading": "Waiting Seasons Across Prophetic History",
+        "body": "Notice how Allah intentionally keeps long timelines inside the Qur’an so hurried hearts stop measuring worth by age brackets:",
+        "points": [
+          "Prophet Ibrahim and Sarah (AS) carried patience across decades into old age before receiving glad tidings of Ishaq and Isma’il.",
+          "Prophet Zakariyya (AS) whispered a soft private prayer with graying hair and frail bones — and was blessed with Yahya (AS).",
+          "Prophet Yusuf (AS) sat forgotten in prison for years after refusing temptation, unaware that Egypt’s leadership stood right beyond those walls.",
+          "Surah Ad-Duha (93) arrived after a painful pause in revelation specifically to whisper: “Your Lord has not taken leave of you, nor has He detested you.”"
+        ]
+      },
+      {
+        "heading": "Living Fully Inside the Wait",
+        "body": "Do not freeze your entire life in pause mode waiting for a visa, ring, acceptance email, or pregnancy test. Guard your tongue from bitter gossip about others’ milestones, mute social feeds that trigger painful comparison, and pour waiting energy into things that enrich whoever you are becoming: mastering your craft, building warm friendships, caring for your health, learning Qur’an, serving parents, and journaling raw gratitude alongside honest tears."
+      }
+    ],
+    "mythsVsFacts": [
+      {
+        "myth": "A painful rejection or long delay proves Allah is punishing me for old mistakes.",
+        "fact": "Prophets themselves — the closest souls to Allah — faced barren years, exile, betrayal, and loss. Delays are frequently tests of trust, elevation of rank, or redirection toward something far healthier than what we pleaded for."
+      },
+      {
+        "myth": "After heartbreak, praying “Please let me stop caring completely” is the safest path.",
+        "fact": "Ask instead for healing, clarity, and healthy openness. Numbed hearts miss real joy later; mended hearts step into future blessings with sharper wisdom and deeper gratitude."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Should I stop praying for something specific once it gets rejected once?",
+        "a": "Keep making istikharah (seeking Allah’s best choice) alongside broad, trusting du’a: “Ya Allah, if this path holds goodness for my deen, life, and Hereafter, open it smoothly; and if not, turn my heart gently toward what is better and make me content with it.”"
+      },
+      {
+        "q": "How do I deal with intrusive questions from relatives about marriage, children, or jobs?",
+        "a": "Prepare one calm, gracious line in advance — for instance: “Everything happens in Allah’s best timing; please keep me in your du’as!” — and smoothly pivot the conversation. You owe nobody a justification for qadar."
+      }
+    ],
+    "reflection": "Remind your anxious chest tonight: Qur’an 2:216 holds — you see one square inch of the tapestry, while Al-Latif sees the whole masterpiece."
+  },
+  {
+    "id": "legacy-civic-service",
+    "num": "60",
+    "category": "Modern Life",
+    "title": "Leaving a Living Legacy & Serving Humanity",
+    "arabicTitle": "الأثر والنفع",
+    "tagline": "The most beloved people to Allah are those most beneficial to others",
+    "readMinutes": 6,
+    "summary": "When asked plainly who is most beloved to Allah and which deeds shine brightest, the Prophet ﷺ did not name the person with the loudest platform or longest robe. He answered: “The most beloved of people to Allah are those who are most beneficial to people” — lifting grief, paying a debt, feeding hunger, or walking beside someone in need (Silsilah al-Sahihah 906).",
+    "keyQuote": {
+      "arabic": "أَحَبُّ النَّاسِ إِلَى اللَّهِ أَنْفَعُهُمْ لِلنَّاسِ",
+      "translation": "The most beloved of people to Allah are those who are most beneficial to people.",
+      "source": "Al-Mu'jam al-Awsat · Sahih (Silsilah al-Sahihah 906)"
+    },
+    "sections": [
+      {
+        "heading": "Worship That Leaves Your Own Prayer Mat",
+        "body": "Personal devotion (huquq Allah) anchors your soul — and service to creation (huquq al-‘ibad) proves that worship actually transformed your character. In Surah Al-Ma’un (107), Allah delivers a piercing warning against prayers that coexist peacefully alongside ignoring orphans and refusing small acts of neighborly kindness. Walking a frightened neighbor to an appointment, checking quietly on an elderly widower, tutoring a struggling teenager, or removing broken glass from a sidewalk may look tiny on social media yet weighs mountains with Allah."
+      },
+      {
+        "heading": "Three Streams That Outlive Your Last Breath",
+        "body": "In Sahih Muslim (1631), the Prophet ﷺ drew a breathtaking map of legacy: “When a human being dies, their deeds come to an end except for three: ongoing charity (sadaqah jariyah), beneficial knowledge, and a righteous child who prays for them.” Notice you do not need millions to open all three streams — a single clear tutorial, donated textbook, clean water share, honest mentorship, or patiently raised child quietly ripples reward into your scale decades after your funeral.",
+        "source": "Sahih Muslim 1631"
+      },
+      {
+        "heading": "Practical Ways to Build Everyday Legacy",
+        "body": "Great legacies rarely start with giant foundations; they grow out of small, steady faithfulness inside your actual street and profession:",
+        "points": [
+          "Fund verified long-term assets: clean drinking water wells, local clinics, student scholarships, free Qur’an printing, or public library shelves.",
+          "Share your hard-earned skill without gatekeeping — mentor junior colleagues, teach literacy or coding freely, or record accurate open guides.",
+          "Show up for civic care: keep shared streets clean, recycle responsibly, donate blood, vote thoughtfully where applicable, and speak up fairly for vulnerable workers and minorities.",
+          "Leave your own family kitchen, workplace team, and local masjid gentler, safer, and cleaner than the day you arrived."
+        ]
+      },
+      {
+        "heading": "Guarding Sincerity in Service",
+        "body": "Whenever you help others, ego loves sneaking in through applause, ungratefulness tests, or frustration when people forget your kindness. Remember Qur’an 76:9: “We feed you only for the countenance of Allah. We wish not from you reward or gratitude.” Quiet, uncredited goodness keeps your heart light, free from disappointment, and fully compensated by the One who never forgets even an atom’s weight of mercy (99:7)."
+      }
+    ],
+    "mythsVsFacts": [
+      {
+        "myth": "Only wealthy donors or famous charity founders can leave genuine sadaqah jariyah.",
+        "fact": "Planting a shade tree, donating a single reusable medical tool, sharing reliable free knowledge, or helping sponsor a student alongside ten friends all build lasting ongoing reward proportionate to sincere effort."
+      },
+      {
+        "myth": "Serving humanity only counts when helping fellow Muslims.",
+        "fact": "Mercy in Islam reaches every living creature — even giving cool water to a thirsty stray dog earned forgiveness in an authentic hadith (Sahih al-Bukhari 2363). Help anyone in genuine need with dignity and impartiality."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How do I choose trustworthy charities so donations actually reach people?",
+        "a": "Look for audited annual financial reports, registered charity transparency, clear local execution partners, and dignified storytelling that never exploits beneficiaries’ trauma for fundraising clicks."
+      },
+      {
+        "q": "What if I want to help, yet I have almost no spare money as a student right now?",
+        "a": "Give time, focus, and warm presence: an hour of tutoring, listening kindly to a lonely relative, organizing donated coats, proofreading a friend’s résumé, or picking up litter counts richly as charity."
+      }
+    ],
+    "reflection": "Pause for thirty seconds: what single quiet fingerprint of mercy could still bless someone five years from today?"
+  }
+]

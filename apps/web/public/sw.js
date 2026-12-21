@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'alisha-shell-v7';
-const DATA_CACHE = 'alisha-data-v7';
+const SHELL_CACHE = 'alisha-shell-v8';
+const DATA_CACHE = 'alisha-data-v8';
 
 const APP_SHELL = [
   '/',

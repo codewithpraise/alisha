@@ -1,0 +1,391 @@
+[
+  {
+    "id": "taharah-wudu-ghusl",
+    "num": "49",
+    "category": "Everyday Fiqh",
+    "title": "Taharah, Wudu, Tayammum & Ghusl (Hanafi Guide)",
+    "arabicTitle": "الطهارة والوضوء",
+    "tagline": "Four fards of Wudu, three fards of Ghusl & staying clean without OCD stress",
+    "readMinutes": 8,
+    "summary": "Cleanliness is half of faith (Sahih Muslim 223). Yet countless believers suffer exhausting anxiety over microscopic splashes, imaginary doubts, or endless re-washing. Learning exact obligatory (fard) boundaries versus Sunnah refinements — following reliable Hanafi jurisprudence while honoring other schools — keeps purification serene, crisp, and joyful.",
+    "keyQuote": {
+      "arabic": "إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ",
+      "translation": "Indeed, Allah loves those who repent and those who purify themselves.",
+      "source": "Qur’an 2:222"
+    },
+    "sections": [
+      {
+        "heading": "Four Fard (Obligatory) Acts of Wudu (Hanafi)",
+        "body": "Without completing all four acts once thoroughly, wudu is incomplete. Washing three times, rinsing mouth and nose, saying Bismillah, using miswak, wiping the full head and ears, and maintaining sequence are Sunnah practices that enrich wudu greatly — yet knowing the core four removes panic when water is tight or time runs short:",
+        "points": [
+          "1. Wash the entire face once — from hairline to beneath the chin, and from earlobe to earlobe (bearded men ensure skin beneath light hair or outer hair surface of a thick beard is washed).",
+          "2. Wash both arms completely including elbows once, letting water pass cleanly under rings and watch straps.",
+          "3. Wipe (masah) at least one-quarter of the head once with wet hands.",
+          "4. Wash both feet completely including both ankle bones once, passing fingers between toes as Sunnah."
+        ],
+        "source": "Qur’an 5:6 · Hanafi Fiqh"
+      },
+      {
+        "heading": "Three Fard Acts of Ghusl (Hanafi)",
+        "body": "Major ritual impurity (janabah, menstruation, or post-natal bleeding ending) is lifted completely when these three pillars are fulfilled cleanly using pure running water. Sunnah ghusl begins with washing hands, cleaning private areas, making a full wudu, then pouring water over the entire body three times — head, right side, left side:",
+        "points": [
+          "1. Rinse the entire inside of the mouth thoroughly (madmadah), gargling unless fasting.",
+          "2. Rinse inside the nose up to the soft nasal bone (istinshaq), gently if fasting.",
+          "3. Pour water thoroughly over the entire body leaving no dry spot — including ears, navel, and under folds; braided hair need not be fully undone if water reaches the scalp roots properly."
+        ]
+      },
+      {
+        "heading": "Tayammum (Dry Purification) & Wiping Over Socks",
+        "body": "When pure water is genuinely unreachable (typically over one shar’i mile away), too scarce for survival, or medically harmful to a wound or fever, Allah gifts tayammum. Form the intention, strike clean natural earth, stone, clay, or unglazed brick lightly with open palms, shake off excess dust, and wipe the full face once. Strike a second time and wipe both arms thoroughly including elbows once. Travelers and residents may also perform masah (wet wiping) over qualifying leather or fully waterproof thick socks (khuffayn) put on in a state of complete wudu: 24 hours for a resident, 72 hours for a qualifying musafir."
+      },
+      {
+        "heading": "Calming Waswas (Purification Doubts & OCD)",
+        "body": "In Islamic law, certainty is never erased by mere doubt (al-yaqin la yazulu bish-shakk). If you know you performed wudu and later merely wonder “Did something happen?” assume your wudu remains valid. Do not inspect clothes obsessively for imaginary droplets, and keep water usage modest following the Prophet’s ﷺ example — wasting gallons harms both ethics and peace of mind. Note gently for learners: schools vary cleanly on minor points (for example, Shafi’i fiqh counts intention as fard in wudu and breaks wudu upon direct skin contact between non-mahram spouses, whereas Hanafi fiqh treats intention in wudu as Sunnah mu’akkadah and does not break wudu through affectionate touch alone)."
+      }
+    ],
+    "mythsVsFacts": [
+      {
+        "myth": "Wudu breaks if you get angry, glance at something bad, or hold your spouse’s hand.",
+        "fact": "In Hanafi fiqh, wudu breaks primarily through bodily exits (urine, stool, wind), flowing blood or pus that leaves its wound site, a mouthful of vomit, deep sleep lying down or leaning such that one would fall if support moved, fainting, or laughing audibly during an adult ruku’/sujud prayer — never simple anger or ordinary affectionate touch."
+      },
+      {
+        "myth": "Ghusl is invalid unless you repeat every pouring exactly three times in strict order.",
+        "fact": "Thrice-pouring and sequencing are blessed Sunnahs; once all three fards (mouth, nose, entire body wet) are achieved thoroughly in any order, your ghusl is legally valid."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can I wear nail polish or thick waterproof barrier creams during wudu?",
+        "a": "Standard waterproof lacquer forms a physical film blocking water from reaching the nail plate, invalidating wudu unless removed beforehand. Ordinary water-permeable oils, light lotions that absorb into skin, and natural henna staining do not block water."
+      },
+      {
+        "q": "What if a cut keeps dripping lightly or a medical condition causes constant leakage (ma’dhur)?",
+        "a": "Hanafi fiqh provides clear mercy: if an excuse persists across an entire prayer window without a pause long enough to make wudu and pray fard, you qualify as a ma’dhur — perform one fresh wudu per prayer time, pray comfortably, and ignore that specific continuous excuse until the next prayer enters."
+      }
+    ],
+    "reflection": "Let cool water running across your face and forearms wash away impatience too — step away from the sink calm, unhurried, and renewed.",
+    "relatedHref": "/purity",
+    "relatedLabel": "Open Purity & Taharah Companion"
+  },
+  {
+    "id": "travel-illness-salah",
+    "num": "50",
+    "category": "Everyday Fiqh",
+    "title": "Travel Prayers (Qasr), Illness & Making Up Missed Prayers",
+    "arabicTitle": "صلاة المسافر والمريض",
+    "tagline": "Allah’s gifts of mercy on journeys, flights, hospital beds & recovery",
+    "readMinutes": 7,
+    "summary": "Islam never asks you to abandon Salah on an international flight or collapse beside a hospital bed. Instead, the Lawgiver lifts hardship through shortened traveler prayers (qasr), seated or nodding prayer (isharah), and realistic recovery plans for missed prayers. Accepting ease gratefully is itself humble obedience.",
+    "keyQuote": {
+      "arabic": "وَمَا جَعَلَ عَلَيْكُمْ فِي الدِّينِ مِنْ حَرَجٍ",
+      "translation": "And He has not placed upon you in the religion any hardship.",
+      "source": "Qur’an 22:78"
+    },
+    "sections": [
+      {
+        "heading": "Hanafi Traveler (Musafir) Rules",
+        "body": "The moment you leave the inhabited boundary of your home city intending a journey of at least 48 shar’i miles (approximately 77.25 km / 48 miles), you enter the legal state of musafir. As long as you do not intend to stay in one single destination for 15 full consecutive days or more, you remain a musafir throughout your trip until re-entering your hometown.",
+        "points": [
+          "Shorten 4-rak’ah Fard prayers (Dhuhr, Asr, and Isha) to 2 rak’ahs — in Hanafi fiqh, shortening (qasr) when praying alone or leading fellow travelers is wajib (mandatory), not merely optional.",
+          "Fajr (2 rak’ahs), Maghrib (3 rak’ahs), and Witr (3 rak’ahs) stay completely unchanged.",
+          "If praying behind a resident (muqim) imam, follow the imam for all 4 rak’ahs cleanly.",
+          "While traveling hurriedly, optional Sunnah prayers may be eased, except the strongly emphasized 2 Sunnah of Fajr if time allows. Note: Shafi’i, Maliki, and Hanbali schools allow shortening for stays under roughly 4 full days (excluding arrival/departure) and permit combining Dhuhr/Asr or Maghrib/Isha during travel."
+        ],
+        "source": "Qur’an 4:101 · Hanafi Fiqh"
+      },
+      {
+        "heading": "Praying on Flights, Trains & Busy Transit",
+        "body": "Before boarding a long flight, note roughly when prayer windows enter along your route using reliable calculation apps — windows follow the sun visible outside the aircraft, never simply your departure city’s clock. Whenever safe and allowed by crew, pray standing in a cleared galley/vestibule corner facing the approximate qiblah. If turbulence, seatbelt signs, or space truly prevent standing, sit facing forward and perform ruk’u and sujud by nodding slightly lower for prostration; later double-check with a local Hanafi scholar whether repeating on the ground applies to your specific circumstance."
+      },
+      {
+        "heading": "Praying While Unwell or Hospitalized",
+        "body": "Illness softens physical form without breaking your direct line to Allah:",
+        "points": [
+          "If standing causes genuine pain, dizziness, delayed healing, or inability to bow/prostrate safely, pray sitting on a chair or bed cleanly facing qiblah.",
+          "If floor prostration isn’t possible, use isharah (gentle head nodding): nod slightly for ruku’ and noticeably lower for sujud — never place a pillow on your lap to touch with your forehead.",
+          "If unable to sit upright, lie on your right side (or back with feet angled toward qiblah if easier) and nod gently. If unconscious for more than five consecutive prayer times, those missed prayers are forgiven in Hanafi fiqh without makeup."
+        ]
+      },
+      {
+        "heading": "Making Up Missed Prayers (Qaza) Without Despair",
+        "body": "If you ever missed Fard prayers (or Witr) through sleep, surgery, or earlier seasons of life, avoid guilt spirals and build a calm arithmetic plan. Only Fard prayers and Witr require makeup (not past Sunnahs), and prayers missed while traveling are made up as 2 rak’ahs whereas home prayers stay 4. Many believers clear old seasons gently by praying one extra qaza right after each matching daily prayer — steady mercy without overwhelm."
+      }
+    ],
+    "mythsVsFacts": [
+      {
+        "myth": "Praying 4 rak’ahs on a short business trip is “more pious” than accepting 2 rak’ahs of qasr.",
+        "fact": "In Hanafi fiqh, intentionally completing 4 rak’ahs as a musafir praying alone goes against mandatory shortening. Allah literally loves when His concessions are accepted just as He dislikes disobedience."
+      },
+      {
+        "myth": "You must pause Salah completely while staying on an IV drip or inside a hospital gown.",
+        "fact": "Small blood traces, hospital tubing, or inability to wash legs freely do not suspend Salah. Tayammum, dry wiping, chair prayer, and gentle nodding keep your heart connected directly through recovery."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "When I travel back to my parents’ house where I grew up and moved away permanently, am I a resident or musafir?",
+        "a": "Once you permanently establish a new home (watan asli) elsewhere and no longer intend to permanently live in your parents’ home, returning there for under 15 days makes you a musafir in Hanafi fiqh — unless you kept permanent residence there."
+      },
+      {
+        "q": "If I have dozens of old missed prayers, should I skip Sunnah prayers until every qaza is finished?",
+        "a": "Keep protecting the daily Fard and key Sunnah mu’akkadah prayers whenever possible while chipping steadily at qaza prayers alongside them; scholars generally advise balancing consistency without burning out or dropping your current routine."
+      }
+    ],
+    "reflection": "Never throw away Salah in an airport or hospital room — accept Allah’s generous shortcuts warmly and keep talking to Him right there.",
+    "relatedHref": "/salah",
+    "relatedLabel": "Open Salah & Qaza Tracker"
+  },
+  {
+    "id": "jumuah-eid-janazah",
+    "num": "51",
+    "category": "Everyday Fiqh",
+    "title": "Jumu’ah, Two Eids & Janazah (Funeral) Etiquette",
+    "arabicTitle": "الجمعة والعيد والجنازة",
+    "tagline": "Weekly reset, joyful gratitude & honoring every departed soul gently",
+    "readMinutes": 7,
+    "summary": "Friday is the weekly ‘Eid of believers — filled with light, Salawat, Surah Al-Kahf, early arrival, and a hidden hour of answered supplication. Understanding the sacred rhythms of Jumu’ah, Eid al-Fitr and Eid al-Adha, and funerary mercy (Janazah) anchors community life in quiet dignity and shared compassion.",
+    "keyQuote": {
+      "arabic": "إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا",
+      "translation": "Indeed, Allah confers blessing upon the Prophet, and His angels ask Him to do so. O you who have believed, ask Allah to confer blessing upon him and ask Allah to grant him peace.",
+      "source": "Qur’an 33:56"
+    },
+    "sections": [
+      {
+        "heading": "Reviving the Weekly Rhythm of Jumu’ah",
+        "body": "Qur’an 62:9 calls believers to drop worldly buying and selling and hasten calmly toward the remembrance of Allah once the Jumu’ah call sounds. Friday also contains an extraordinary hour in which sincere supplication is answered — scholars highlight two strong windows: the brief pause between the imam sitting between khutbahs and completing the prayer, and the final serene hour before Maghrib.",
+        "points": [
+          "Perform ghusl, trim nails, wear clean neat clothes, and apply gentle fragrance (for men; women attend modestly without strong perfume per Sunnah guidance).",
+          "Recite Surah Al-Kahf (Chapter 18) between Thursday Maghrib and Friday Maghrib — light shining between two Fridays.",
+          "Multiply Salawat upon Prophet Muhammad ﷺ throughout the day and arrive early enough to walk unhurriedly without stepping over shoulders.",
+          "Listen attentively in silence during the Arabic khutbah — avoid chatting, replying to texts, or even telling someone nearby “shush” while the imam speaks."
+        ],
+        "source": "Qur’an 62:9 · Sahih al-Bukhari 935"
+      },
+      {
+        "heading": "The Two Eids: Gratitude Made Visible",
+        "body": "Eid al-Fitr celebrates a month of mercy and requires Sadaqah al-Fitr (Fitrana) paid before the Eid prayer so struggling families celebrate with dignity too. Eat an odd number of dates before leaving for Eid al-Fitr prayer; on Eid al-Adha, delay eating until returning if offering Qurbani (Udhiyah). In Hanafi fiqh, Eid prayer is wajib for qualifying men and consists of 2 congregational rak’ahs without adhan or iqamah, featuring three extra takbirs after the opening thana in the first rak’ah and three extra takbirs right before ruku’ in the second rak’ah, followed by the khutbah. Take one route going and another returning, sharing crisp Takbirat al-Tashriq, genuine reconciliation, and joyful hospitality."
+      },
+      {
+        "heading": "Janazah: The Final Gift We Offer One Another",
+        "body": "Salat al-Janazah is fard kifayah (a communal obligation fulfilled if enough believers attend) performed entirely standing with zero ruku’ or sujud and four takbirs: after the 1st takbir recite thana (glorification); after the 2nd send Salawat (Durood Ibrahim); after the 3rd make heartfelt du’a for forgiveness of the deceased; after the 4th offer salam turning head right then left. Accompany the procession calmly, lower voices near graves, avoid theatrical wailing or superstitions, and pray for steadfastness once buried."
+      },
+      {
+        "heading": "Ta’ziyah: Loving Grieving Families Practically",
+        "body": "When Ja’far ibn Abi Talib (RA) fell in martyrdom, Prophet Muhammad ﷺ did not ask his widow to boil tea for crowds — he immediately told neighbors: “Prepare food for the family of Ja’far, for something has come to keep them preoccupied” (Sunan Abi Dawud 3132, Hasan). Keep condolence visits short, warm, and unburdening: offer groceries, school pickups, quiet presence, or cooked meals rather than turning a heartbroken living room into an exhausting banquet.",
+        "source": "Sunan Abi Dawud 3132 · Hasan"
+      }
+    ],
+    "mythsVsFacts": [
+      {
+        "myth": "Missing one Jumu’ah automatically expels someone from Islam.",
+        "fact": "Warning hadiths strongly caution against lazily skipping three consecutive Jumu’ahs out of negligence (sealing hearts), yet missing due to genuine illness, travel, or unavoidable hardship is excused — make up Dhuhr calmly and renew consistency."
+      },
+      {
+        "myth": "Condolence etiquette requires grieving families to host three-day feasts for hundreds of guests.",
+        "fact": "Traditional Sunnah is the exact opposite: neighbors and extended family bring nourishing food and gentle logistical help to the bereaved household."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is Jumu’ah prayer obligatory for women or travelers?",
+        "a": "In Hanafi and majority fiqh, attending Jumu’ah in congregation is obligatory upon adult, resident, healthy men, while women, travelers, and the ill are excused and pray Dhuhr at home — though women may happily attend Jumu’ah when accessible and safe."
+      },
+      {
+        "q": "What should I say when offering condolences (ta’ziyah)?",
+        "a": "Simple prophetic words carry unmatched comfort: “Inna lillahi ma akhadha, wa lahu ma a’ta, wa kullu shay’in ‘indahu bi-ajalin musamma — fal-tasbir wal-tahtasib” (“To Allah belongs what He took and what He gave, and everything with Him has an appointed term; so be patient and hope for reward” — Sahih al-Bukhari 1284), or a sincere, plain “May Allah forgive them, widen their grave, and wrap your family in patience.”"
+      }
+    ],
+    "reflection": "Pause right now and send ten slow, unhurried Salawat upon Prophet Muhammad ﷺ.",
+    "relatedHref": "/calendar",
+    "relatedLabel": "Open Hijri & Friday Calendar"
+  },
+  {
+    "id": "halal-food-dining",
+    "num": "52",
+    "category": "Everyday Fiqh",
+    "title": "Halal Food, Dining Adab & Avoiding Waste",
+    "arabicTitle": "الحلال وآداب الطعام",
+    "tagline": "Purity on the plate keeps du’a answered & gratitude alive",
+    "readMinutes": 6,
+    "summary": "“O mankind, eat from whatever is on earth that is lawful and good” (Qur’an 2:168). Islamic food ethics hold two harmonious wings: halal (permissible under sacred law — free from pork, alcohol, blood, carrion, and improperly slaughtered meat) and tayyib (clean, nourishing, ethically sourced, and respectfully un-wasted).",
+    "keyQuote": {
+      "arabic": "يَا أَيُّهَا النَّاسُ كُلُوا مِمَّا فِي الْأَرْضِ حَلَالًا طَيِّبًا",
+      "translation": "O mankind, eat from whatever is on earth that is lawful and good.",
+      "source": "Qur’an 2:168"
+    },
+    "sections": [
+      {
+        "heading": "Why Purity on the Plate Shapes the Heart",
+        "body": "In Sahih Muslim (1015), the Prophet ﷺ described a desperate traveler raising dusty hands to the sky calling “O Lord, O Lord!” — while his food, drink, clothing, and nourishment were all haram — and asked gently: “How can his supplication be answered?” Careful attention to halal income and halal meals protects spiritual clarity and softness of heart. Equally, remember “tayyib”: ultra-processed excess, cruel livestock treatment, or stolen labor never reflect the Qur’an’s wholesome standard even when a basic stamp appears on packaging.",
+        "source": "Sahih Muslim 1015"
+      },
+      {
+        "heading": "Practical Modern Ingredient Checks",
+        "body": "Modern supermarkets often blend animal-derived additives and alcohol extracts under obscure labels. Approach reading labels with calm wisdom rather than paranoia:",
+        "points": [
+          "Watch gelatin (capsules, marshmallows, gummy candy, yogurt thickeners) — confirm plant-based (agar/pectin), fish, or certified halal beef gelatin.",
+          "Check cheeses and baked goods for animal rennet, L-cysteine, or mono-/diglycerides from unspecified animal fats; many vegetarian/microbial enzyme brands are widely available.",
+          "Vanilla extract and cooking wine often retain alcohol; opt for alcohol-free vanilla bean paste/powder or halal glycerin extracts. Natural vinegar (including fermented wine vinegar fully transformed into acetic acid) is widely recognized as permissible.",
+          "Verify meat certification (dhabihah) reliably through trusted local certifiers — if unsure at a mixed restaurant, enjoy delicious vegetarian or seafood options warmly without friction (note Hanafi fiqh permits fish with standard aquatic definitions while differing on non-fish shellfish such as shrimp/crab, so follow your trusted local scholar calmly)."
+        ]
+      },
+      {
+        "heading": "Prophetic Table Manners (Adab al-Ta’am)",
+        "body": "Every ordinary meal becomes quiet worship through simple timeless habits taught directly by Prophet Muhammad ﷺ:",
+        "points": [
+          "Wash hands beforehand, say “Bismillah” aloud, eat with the right hand, and take from what is nearest you on shared platters (Sahih al-Bukhari 5376). If you forget Bismillah mid-meal, say “Bismillahi awwalahu wa akhirahu.”",
+          "Never criticize food cooked with effort — Abu Hurairah (RA) testified the Prophet ﷺ ate warmly what he liked and left silently what he disliked (Sahih al-Bukhari 5409).",
+          "Stop before heavy fullness: “A third for food, a third for drink, and a third for breath” (Jami’ at-Tirmidhi 2380) — protecting energy for prayer, study, and health.",
+          "Finish every grain peacefully, avoid throwing away edible plates (Qur’an 7:31), and conclude with “Alhamdulillahil-ladhi at’amana wa saqana wa ja’alana muslimin.”"
+        ],
+        "source": "Sahih al-Bukhari 5376 · 5409 · Tirmidhi 2380"
+      },
+      {
+        "heading": "Hospitality Without Extravagance",
+        "body": "Meals in Islam weave affection between hearts. Share plates with friends, feed fasting neighbors, tip delivery workers fairly, and invite students away from home for ordinary soup and rice — never delaying hospitality waiting for five-course luxury."
+      }
+    ],
+    "mythsVsFacts": [
+      {
+        "myth": "Cooking with wine burns off 100% of the alcohol, making dishes automatically halal.",
+        "fact": "Laboratory tests show significant alcohol often remains after simmering or baking, and scholars prohibit intentionally adding intoxicating wine to food even in small amounts — use rich broths, grape juice, lemon, or vinegar instead."
+      },
+      {
+        "myth": "Being polite means mocking cooks’ mistakes jokingly or posting untouched banquet tables for photos.",
+        "fact": "Prophetic courtesy honors cooks’ labor silently, avoids performative excess, and treats every grain of rizq as an accountable trust."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is eating seafood permissible across madhhabs?",
+        "a": "All four schools permit fish effortlessly. On non-fish sea creatures like shrimp, prawns, crab, and lobster, Shafi’i, Maliki, and Hanbali fiqh permit them freely, whereas classical Hanafi fiqh restricts aquatic food strictly to true fish (with varied views among Hanafi scholars specifically regarding shrimp). Follow your trusted scholar with respect toward fellow Muslims."
+      },
+      {
+        "q": "What should I do if I accidentally swallowed a trace of haram ingredient without knowing?",
+        "a": "There is zero sin for an honest accident! Stop eating it once realized, rinse calmly, say Astaghfirullah softly if careless, and move forward peacefully — Allah never holds mistakes or forgetfulness against His servants (Qur’an 2:286)."
+      }
+    ],
+    "reflection": "Before your next bite, thank Allah for the farmers, cooks, and hands that carried that plate — and eat unhurriedly without a phone in front of you."
+  },
+  {
+    "id": "clothing-awrah-hijab",
+    "num": "53",
+    "category": "Everyday Fiqh",
+    "title": "Dress, Awrah, Hijab & Grooming",
+    "arabicTitle": "اللباس والزينة",
+    "tagline": "Dignity without obsession — clean, modest, comfortable beauty for everyone",
+    "readMinutes": 6,
+    "summary": "“Indeed, Allah is Beautiful and loves beauty” (Sahih Muslim 91). Islamic dress never celebrates ugliness, wrinkled neglect, or harsh policing. It pairs dignified modesty (haya) for both men and women with crisp hygiene, comfortable breathable fabric, neat grooming, and warm character that honors the body Allah entrusted to you.",
+    "keyQuote": {
+      "arabic": "إِنَّ اللَّهَ جَمِيلٌ يُحِبُّ الْجَمَالَ",
+      "translation": "Indeed, Allah is Beautiful and loves beauty.",
+      "source": "Sahih Muslim 91"
+    },
+    "sections": [
+      {
+        "heading": "Modesty Begins With the Gaze and the Heart",
+        "body": "Notice the deliberate sequence in Surah An-Nur (24:30–31): Allah commands believing men FIRST to lower their gaze and guard their modesty, and then addresses believing women with the same inward foundation before describing outer dress. Hijab in its fullest Qur’anic sense is a shared spiritual ethic — covering dignity, speech, online presence, posture, and mutual respect — never a burden dumped solely onto women while men ignore humility.",
+        "source": "Qur’an 24:30–31 · 7:26"
+      },
+      {
+        "heading": "Balanced Awrah Overview (Hanafi)",
+        "body": "Understanding clear baseline rulings removes guesswork while keeping hearts gentle:",
+        "points": [
+          "For men: the minimum awrah stretches from the navel to the knee (in Hanafi fiqh, the knee itself is included inside the awrah). Clothes should be loose and opaque enough not to cling tightly, with shoulders covered respectfully during Salah and modest attire worn in public.",
+          "For women before non-mahrams and in Salah: loose, opaque clothing covering the entire body except the face, hands (up to wrists), and feet (with Hanafi scholars famously affirming feet are outside awrah in Salah; note respectfully that other madhhabs include differing nuances on feet and optional niqab).",
+          "General fabric guidelines: avoid sheer/see-through layers, overly tight cuts, garments meant purely to show off vanity (libas al-shuhrah), and pure silk or gold jewelry specifically for adult men (both remain lawful and honored adornments for women)."
+        ]
+      },
+      {
+        "heading": "Grooming, Cleanliness & Unforced Beauty",
+        "body": "Prophetic hygiene reads remarkably crisp and modern: brushing teeth regularly (miswak or toothbrush), keeping nails trimmed, combing hair neatly, wearing clean pressed clothes free of odor, trimming underarm and pubic hair within 40 days, and bathing cleanly. Wearing thoughtful colors, subtle neat styling, and crisp tailoring within modest bounds celebrates gratitude — Allah explicitly loves seeing the trace of His blessing gently visible upon His servant (Jami’ at-Tirmidhi 2819)."
+      },
+      {
+        "heading": "Compassion Over Public Shaming",
+        "body": "Every soul walks its journey of growth at a different pace. Harshly mocking, gossiping about, or lecturing sisters without hijab — or dismissing bearded brothers with imperfect tempers — destroys dignity and drives hearts away from Allah. True nasihat (sincere advice) is rare, private, warm, free of ego, and paired with real friendship. Remember Qur’an 7:26: “The garment of righteousness (taqwa) — that is best.”"
+      }
+    ],
+    "mythsVsFacts": [
+      {
+        "myth": "Modesty rules apply only to women; men can wear ultra-tight gym shorts anywhere without issue.",
+        "fact": "Islamic awrah and haya bind men strictly as well — covering cleanly past the knees, dressing modestly in gyms or beaches, and lowering the gaze remain direct Qur’anic obligations for men."
+      },
+      {
+        "myth": "Dressing modestly requires wearing strictly black, oversized, or unattractive clothes.",
+        "fact": "Colors, clean silhouettes, linen, wool, tasteful embroidery, and breathable modern fabrics are completely permissible whenever garments remain opaque, loose, and free from showy arrogance."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can a woman still pray Salah even if she is working on wearing hijab consistently in daily life?",
+        "a": "Absolutely yes! Never let an imperfection in one area talk you out of Salah. Dress fully and modestly during prayer, stand before Allah with total love, and let daily prayer soften every remaining step over time."
+      },
+      {
+        "q": "Are breathable fabrics or modern modest sportswear acceptable?",
+        "a": "Yes — loose joggers, longline athletic tunics, secure moisture-wicking headscarves, and comfortable sneakers allow full physical fitness, swimming in segregated spaces, and hiking while guarding modesty cleanly."
+      }
+    ],
+    "reflection": "Wear dignity lightly today — neat, modest, comfortable, and accompanied by a warm gaze that makes others feel safe."
+  },
+  {
+    "id": "inheritance-mirath-rights",
+    "num": "54",
+    "category": "Everyday Fiqh",
+    "title": "Inheritance (Mirath), Gifts & Women’s Legal Shares",
+    "arabicTitle": "الميراث والحقوق",
+    "tagline": "Divinely fixed shares — never erase daughters, wives, or mothers",
+    "readMinutes": 7,
+    "summary": "Fourteen centuries ago — in an era when women across major empires were denied property or literally inherited like estate goods — Surah An-Nisa (4:7–12) granted irrevocable, divinely fixed legal inheritance shares directly to daughters, wives, mothers, and sisters. Honoring mirath faithfully protects family justice and shields vulnerable heirs from greed.",
+    "keyQuote": {
+      "arabic": "لِلرِّجَالِ نَصِيبٌ مِمَّا تَرَكَ الْوَالِدَانِ وَالْأَقْرَبُونَ وَلِلنِّسَاءِ نَصِيبٌ مِمَّا تَرَكَ الْوَالِدَانِ وَالْأَقْرَبُونَ مِمَّا قَلَّ مِنْهُ أَوْ كَثُرَ ۚ نَصِيبًا مَفْرُوضًا",
+      "translation": "For men is a share of what parents and close relatives leave, and for women is a share of what parents and close relatives leave, be it little or much — an obligatory share.",
+      "source": "Qur’an 4:7"
+    },
+    "sections": [
+      {
+        "heading": "The Strict Four-Step Order After Someone Passes",
+        "body": "Before a single plot of land, bank account, or piece of gold jewelry divides among children, Islamic law enforces an exact sequence so creditors and widows are never cheated:",
+        "points": [
+          "1. Reasonable, dignified funeral and burial expenses drawn from the estate.",
+          "2. All verified debts settled in full — including loans, unpaid wages, Zakah owed if specified, and any unpaid mahr (bridal gift) owed to a surviving wife.",
+          "3. Valid will (wasiyyah) executed up to a maximum of one-third (1/3) of the remaining net estate, strictly for non-heirs or charities (never altering the fixed Qur’anic shares of legal heirs without everyone’s free, unpressured adult consent).",
+          "4. Distribution of all remaining wealth according to fixed Qur’anic shares (fara’id) laid out in Surah An-Nisa (4:11–12, 4:176)."
+        ],
+        "source": "Qur’an 4:11–12 · Sahih al-Bukhari 2742"
+      },
+      {
+        "heading": "Ending Cultural Denial of Women’s Shares",
+        "body": "Across many cultures, brothers keep the house, land, and business intact while subtly pressuring sisters to “forgive” their share “for the sake of harmony” or “because we paid for your wedding.” Islamic law condemns this coercion unambiguously as zulm (grave oppression) and eating unlawful wealth. A sister’s gift back to a brother is only valid if offered completely freely, knowingly, after first legally receiving full ownership and control — never extracted through guilt, silence, or emotional threats."
+      },
+      {
+        "heading": "Understanding the Ratio Wisely (Not Just Soundbites)",
+        "body": "Critics often isolate one line — “a son receives twice the share of a daughter” — without examining the broader financial architecture. Islamic inheritance is actually asymmetrical around financial obligation, not human worth: a son carries legally binding obligations (nafaqah) to house and maintain his wife, children, unmarried sisters, and needy parents using his share, plus pay mahr; a daughter keeps every penny of her inheritance independently for life with zero duty to spend a cent on household bills. Moreover, inheritance is NOT uniformly 2:1: when a deceased person leaves children, mother and father each receive an exact equal 1/6, and maternal half-siblings share completely equally regardless of gender."
+      },
+      {
+        "heading": "Lifetime Gifts (Hibah) & Written Clarity",
+        "body": "Parents remain completely free to gift property during healthy life, yet prophetic fairness strongly counsels treating children equitably without playing destructive favorites (Sahih al-Bukhari 2587). Writing a clear, legally recognized Islamic will compatible with your country’s civil law prevents bitter courtroom feuds right when grieving siblings need solidarity most. Always engage a qualified fara’id specialist when dividing actual estates — small family combinations change fractions significantly."
+      }
+    ],
+    "mythsVsFacts": [
+      {
+        "myth": "A parent can legally write a will giving 100% of their home to the eldest son or one favorite child.",
+        "fact": "Bequeathing more than one-third, or favoring an existing heir through a will without the free informed consent of all other heirs after death, violates explicit prophetic law (Sahih al-Bukhari 2742; Sunan Abi Dawud 2870)."
+      },
+      {
+        "myth": "Paying for a daughter’s wedding party automatically cancels her share of her father’s estate.",
+        "fact": "Wedding gifts given during life are gifts — they NEVER offset, cancel, or replace a daughter’s divinely mandated share of land, cash, gold, or shares after passing."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can I leave a bequest to an adopted child or stepchild in Islam?",
+        "a": "Because non-biological adopted children do not fall under automatic blood shares, leaving them up to the allowable one-third (1/3) via wasiyyah — or transferring gifts cleanly during healthy life — is a deeply compassionate, fully lawful way to secure their future."
+      },
+      {
+        "q": "What if one sibling cared for elderly parents full-time for years while others lived abroad?",
+        "a": "The inheritance shares remain fixed by Allah — yet honoring that sibling during life through agreed caregiver stipends, documented gratitude gifts, or unpressured appreciation from siblings afterward keeps justice and warmth intact."
+      }
+    ],
+    "reflection": "Fairness in property honors Allah far more than quiet silence built on someone’s stolen right."
+  }
+]

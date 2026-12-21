@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "totalChapters": 48,
+  "packs": [
+    "eras-prophets-seerah.json",
+    "caliphates-empires.json",
+    "sciences-scholars.json",
+    "sects-modern-tazkiyah.json",
+    "prophets-biographies.json",
+    "global-dynasties-regions.json",
+    "institutions-arts-economics.json",
+    "major-movements-biographies.json"
+  ]
+}
