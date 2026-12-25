@@ -77,6 +77,11 @@ export const DEFAULT_SETTINGS: AppSettings = {
     cardDensity: 'balanced',
     touchGlow: true,
     haptics: true,
+    displayFont: 'lora',
+    bodyFont: 'jakarta',
+    fontTracking: 'normal',
+    textColorPreset: 'theme',
+    customTextColor: '#f3efe6',
   },
   notifications: {
     liveShadeCountdown: true,
@@ -94,6 +99,10 @@ export const DEFAULT_SETTINGS: AppSettings = {
     sleepReminderTime: '22:30',
     fridayAdhkar: true,
     tahajjudWindow: true,
+    dailyAyah: true,
+    dailyAyahTime: '08:30',
+    dailyHadith: true,
+    dailyHadithTime: '19:30',
     taskReminders: true,
     prayerSound: {
       fajr: 'takbir',
@@ -113,8 +122,10 @@ export const DEFAULT_SETTINGS: AppSettings = {
     showWordByWord: true,
     arabicScale: 'md',
     arabicFont: 'scheherazade',
+    scriptStyle: 'uthmani',
     tajweedColors: true,
     autoScroll: true,
+    keepScreenOn: true,
   },
 };
 

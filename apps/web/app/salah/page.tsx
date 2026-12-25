@@ -26,6 +26,7 @@ import {
 } from '@/lib/native-bridge';
 import { getHijriParts } from '@/lib/hijri-calendar';
 import {
+  getMadhabMeta,
   getPrayerLabel,
   PRESET_LOCATIONS,
 } from '@/lib/salah-engine';
@@ -161,8 +162,8 @@ export default function SalahPage() {
       <EditorialHeader
         eyebrow={
           mounted
-            ? `${sch.methodLabel} · ${settings.madhab === 'hanafi' ? 'Hanafi' : 'Shafi’i'}${hijriToday ? ` · ${hijriToday.formatted}` : ''}`
-            : 'Hanafi prayer windows'
+            ? `${sch.methodLabel} · ${getMadhabMeta(settings.madhab).label}${hijriToday ? ` · ${hijriToday.formatted}` : ''}`
+            : 'Salah prayer windows'
         }
         title="Salah"
         arabicWatermark="الصلاة"
@@ -207,6 +208,43 @@ export default function SalahPage() {
           </>
         }
       />
+
+      {/* 4-Madhhab Filter & Exact Location Coordinates Strip */}
+      <div className="instrument-card flex flex-col gap-3 rounded-2xl p-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {(['hanafi', 'shafi', 'maliki', 'hanbali'] as const).map((m) => (
+            <button
+              key={m}
+              type="button"
+              onClick={() => {
+                updateSettings({ ...settings, madhab: m });
+                toast.success(`Switched timings to ${getMadhabMeta(m).label}`);
+              }}
+              className={cn(
+                'rounded-full border px-3 py-1 text-xs font-medium transition-colors',
+                settings.madhab === m
+                  ? 'border-brass bg-brass text-brass-contrast font-semibold'
+                  : 'border-hairline text-muted hover:text-ivory'
+              )}
+            >
+              {getMadhabMeta(m).label}
+            </button>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted">
+          <span>
+            Asr: <strong className="text-ivory">{getMadhabMeta(settings.madhab).asrRule}</strong>
+          </span>
+          <span>
+            Witr: <strong className="text-ivory">{getMadhabMeta(settings.madhab).witrStatus}</strong>
+          </span>
+          {mounted && (
+            <span className="font-mono text-[10.5px] text-subtle">
+              {settings.location.lat.toFixed(4)}°, {settings.location.lon.toFixed(4)}°
+            </span>
+          )}
+        </div>
+      </div>
 
       {/* Calm Period / Post-Natal Excused Banner */}
       {mounted && activePurityCycle && (

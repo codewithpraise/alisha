@@ -15,6 +15,7 @@ import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.IBinder;
+import android.os.SystemClock;
 import android.support.v4.media.MediaMetadataCompat;
 import android.support.v4.media.session.MediaSessionCompat;
 import android.support.v4.media.session.PlaybackStateCompat;
@@ -256,7 +257,7 @@ public class QuranMediaService extends Service {
         int state = isPlaying ? PlaybackStateCompat.STATE_PLAYING : PlaybackStateCompat.STATE_PAUSED;
         PlaybackStateCompat.Builder sb = new PlaybackStateCompat.Builder()
             .setActions(actions)
-            .setState(state, positionMs, isPlaying ? speed : 0f);
+            .setState(state, positionMs, isPlaying ? speed : 0f, SystemClock.elapsedRealtime());
         mediaSession.setPlaybackState(sb.build());
     }
 
@@ -292,6 +293,7 @@ public class QuranMediaService extends Service {
             .setSubText("Al-Qur’an")
             .setColor(Color.parseColor("#C99B3B"))
             .setLargeIcon(cachedArtwork)
+            .setShowWhen(false)
             .setContentIntent(contentPi)
             .setDeleteIntent(serviceAction(ACTION_STOP, 504))
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)

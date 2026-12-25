@@ -14,6 +14,7 @@ import {
   Layers,
   ListChecks,
   MapPin,
+  Mic,
   MoonStar,
   Play,
   Scale,
@@ -23,7 +24,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '@/lib/app-context';
 import { useQuranAudio } from '@/lib/quran-audio-context';
-import { CURATED_DAILY_AYAT } from '@/lib/adhkar-knowledge';
+import { CURATED_DAILY_AYAT, CURATED_DAILY_HADITHS } from '@/lib/adhkar-knowledge';
 import { getHijriParts } from '@/lib/hijri-calendar';
 import { getPrayerLabel } from '@/lib/salah-engine';
 import { getTodayDhikrCounts, loadTasks, saveTasks } from '@/lib/storage';
@@ -69,6 +70,11 @@ export default function TodayPage() {
   const dailyAyah = useMemo(() => {
     const dayIndex = Math.floor(now.getTime() / 86_400_000) % CURATED_DAILY_AYAT.length;
     return CURATED_DAILY_AYAT[dayIndex];
+  }, [now]);
+
+  const dailyHadith = useMemo(() => {
+    const dayIndex = Math.floor(now.getTime() / 86_400_000) % CURATED_DAILY_HADITHS.length;
+    return CURATED_DAILY_HADITHS[dayIndex];
   }, [now]);
 
   const sch = salahState.schedule;
@@ -123,8 +129,10 @@ export default function TodayPage() {
   };
 
   const exploreItems = [
-    { href: '/duas', title: 'Duas', ar: 'الأدعية', sub: 'Rizq, Barakah & Rahmah first · Sahih, 40 Rabbana & Hisn', icon: ScrollText },
+    { href: '/duas', title: 'Duas', ar: 'الأدعية', sub: 'Rizq, Barakah, Beauty & Noor · Sahih, 40 Rabbana & Hisn', icon: ScrollText },
     { href: '/hadith', title: 'Hadith', ar: 'الحديث', sub: '37,000+ records & 761 explained', icon: Scale },
+    { href: '/masail', title: 'Masail of Deen', ar: 'المسائل', sub: 'Verified Fiqh Q&A with 4-Madhhab comparison', icon: Scale },
+    { href: '/qiraat', title: 'Qira’at & Talaffuz', ar: 'القراءات', sub: '17 Makharij, Tajweed, 10 Qira’at & voice mirror', icon: Mic },
     { href: '/topics', title: 'Deen & Life', ar: 'الحياة', sub: '81 chapters: Marriage, Qur’an, Bioethics, Digital Ethics, Epistemology & More', icon: Layers },
     { href: '/knowledge', title: 'History & Deen', ar: 'التاريخ', sub: '54 chapters: Zero-to-Alim, 24 Fallacies, Tawhid, Seerah, Caliphates & Renewal', icon: Landmark },
     { href: '/names', title: '99 Names', ar: 'الأسماء', sub: 'Asma al-Husna & contemplation', icon: MoonStar },
@@ -164,6 +172,9 @@ export default function TodayPage() {
           <h1 className="mt-3 font-serif text-[clamp(2.9rem,12vw,3.9rem)] leading-[0.95] tracking-[-0.025em] text-ivory">
             {mounted ? (excused ? 'Rest & Dhikr' : salahState.headline) : 'أَلِيشَا'}
           </h1>
+          {mounted && settings.userName && (
+            <p className="mt-1.5 text-xs text-brass">Assalamu Alaikum, {settings.userName}</p>
+          )}
 
           <div className="mt-4">
             {mounted ? (
@@ -316,6 +327,24 @@ export default function TodayPage() {
               </Button>
             </Link>
           </div>
+        </section>
+
+        {/* Mobile Daily Hadith Learning */}
+        <section className="space-y-2.5 border-t border-hairline/40 pt-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[10.5px] uppercase tracking-[0.18em] text-sacred">
+            <span>Daily Hadith · {dailyHadith.collection}</span>
+            <span className="text-muted">{dailyHadith.grade}</span>
+          </div>
+          <p className="font-arabic-script selectable text-right text-xl leading-[2.0] text-ivory">
+            {dailyHadith.arabic}
+          </p>
+          <p className="selectable font-serif text-lg leading-snug text-ivory/95">
+            {dailyHadith.translation}
+          </p>
+          <p className="text-xs leading-relaxed text-muted">{dailyHadith.commentary}</p>
+          <Link href="/hadith" className="inline-block text-xs text-brass hover:underline">
+            Explore Hadith Library →
+          </Link>
         </section>
 
         {/* Mobile Next Steps (Untruncated hairline rows!) */}
@@ -526,6 +555,33 @@ export default function TodayPage() {
                   Open in Al-Qur’an
                 </Button>
               </Link>
+            </div>
+
+            {/* Daily Hadith Learning (Desktop) */}
+            <div className="mt-8 space-y-3 border-t border-hairline/45 pt-7">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-sacred">
+                  Daily Hadith · {dailyHadith.collection} #{dailyHadith.hadithNumber}
+                </span>
+                <span className="text-xs text-muted">{dailyHadith.grade}</span>
+              </div>
+              <p className="font-arabic-script selectable text-right text-2xl leading-[2.05] text-ivory">
+                {dailyHadith.arabic}
+              </p>
+              <p className="selectable font-serif text-xl leading-snug text-ivory/95">
+                {dailyHadith.translation}
+              </p>
+              <p className="max-w-2xl text-sm leading-relaxed text-muted">
+                {dailyHadith.commentary}
+              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link href="/hadith" className="text-xs font-medium text-brass hover:underline">
+                  Open Hadith Library →
+                </Link>
+                <span className="font-mono text-[10.5px] text-subtle">
+                  {dailyHadith.narrator}
+                </span>
+              </div>
             </div>
           </div>
 

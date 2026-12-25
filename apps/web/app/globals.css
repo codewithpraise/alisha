@@ -33,107 +33,170 @@
   }
 
   [data-sky='tahajjud'] {
-    --bg-rgb: 6 10 22;
-    --deep-rgb: 10 16 32;
-    --surface-rgb: 16 24 44;
-    --raised-rgb: 24 35 60;
-    --border-rgb: 56 76 112;
-    --text-rgb: 240 242 248;
-    --muted-rgb: 166 178 202;
-    --subtle-rgb: 124 139 168;
-    --accent-rgb: 218 180 106;
-    --accent-strong-rgb: 238 206 138;
-    --accent-contrast-rgb: 10 12 20;
-    --sky-glow-rgb: 88 122 214;
-    --sky-glow-alpha: 0.30;
-    --sky-horizon-a: #060a16;
-    --sky-horizon-b: #0e1b3c;
-    --sky-horizon-c: #20315f;
-    --grain-opacity: 0.042;
+    --bg-rgb: 8 10 28;
+    --deep-rgb: 14 16 40;
+    --surface-rgb: 21 24 54;
+    --raised-rgb: 31 36 74;
+    --border-rgb: 74 84 138;
+    --text-rgb: 242 242 252;
+    --muted-rgb: 178 184 218;
+    --subtle-rgb: 138 146 186;
+    --accent-rgb: 222 184 114;
+    --accent-strong-rgb: 242 212 148;
+    --accent-contrast-rgb: 10 10 24;
+    --sky-glow-rgb: 112 104 226;
+    --sky-glow-alpha: 0.34;
+    --sky-horizon-a: #07081c;
+    --sky-horizon-b: #161844;
+    --sky-horizon-c: #342561;
+    --grain-opacity: 0.036;
     color-scheme: dark;
   }
 
   [data-sky='fajr'] {
-    --bg-rgb: 13 18 28;
-    --deep-rgb: 18 24 38;
-    --surface-rgb: 26 33 49;
-    --raised-rgb: 36 45 64;
-    --border-rgb: 74 88 112;
-    --text-rgb: 245 241 236;
-    --muted-rgb: 186 184 186;
-    --subtle-rgb: 140 143 152;
-    --accent-rgb: 226 178 118;
-    --accent-strong-rgb: 242 202 150;
-    --accent-contrast-rgb: 18 14 10;
-    --sky-glow-rgb: 214 152 146;
-    --sky-glow-alpha: 0.26;
-    --sky-horizon-a: #0d121c;
-    --sky-horizon-b: #1e2a42;
-    --sky-horizon-c: #4c3b46;
-    --grain-opacity: 0.04;
+    --bg-rgb: 20 18 36;
+    --deep-rgb: 28 24 48;
+    --surface-rgb: 38 33 62;
+    --raised-rgb: 52 44 80;
+    --border-rgb: 108 88 128;
+    --text-rgb: 250 242 244;
+    --muted-rgb: 206 188 202;
+    --subtle-rgb: 164 146 168;
+    --accent-rgb: 244 176 146;
+    --accent-strong-rgb: 252 206 178;
+    --accent-contrast-rgb: 28 16 20;
+    --sky-glow-rgb: 238 134 156;
+    --sky-glow-alpha: 0.34;
+    --sky-horizon-a: #161634;
+    --sky-horizon-b: #4b2d58;
+    --sky-horizon-c: #c46e82;
+    --grain-opacity: 0.03;
+    color-scheme: dark;
+  }
+
+  [data-sky='sunrise'] {
+    --bg-rgb: 28 22 30;
+    --deep-rgb: 38 28 36;
+    --surface-rgb: 50 38 44;
+    --raised-rgb: 66 50 56;
+    --border-rgb: 122 92 84;
+    --text-rgb: 252 246 238;
+    --muted-rgb: 214 192 178;
+    --subtle-rgb: 174 152 140;
+    --accent-rgb: 248 184 106;
+    --accent-strong-rgb: 255 214 148;
+    --accent-contrast-rgb: 30 18 10;
+    --sky-glow-rgb: 246 154 96;
+    --sky-glow-alpha: 0.36;
+    --sky-horizon-a: #1d2642;
+    --sky-horizon-b: #74445a;
+    --sky-horizon-c: #e59364;
+    --grain-opacity: 0.03;
     color-scheme: dark;
   }
 
   [data-sky='duha'] {
-    --bg-rgb: 19 18 14;
-    --deep-rgb: 26 24 19;
-    --surface-rgb: 35 32 25;
-    --raised-rgb: 46 42 33;
-    --border-rgb: 86 78 60;
-    --text-rgb: 247 242 230;
-    --muted-rgb: 192 183 163;
-    --subtle-rgb: 148 140 124;
-    --accent-rgb: 226 184 96;
-    --accent-strong-rgb: 244 210 130;
-    --accent-contrast-rgb: 18 14 6;
-    --sky-glow-rgb: 232 194 114;
-    --sky-glow-alpha: 0.26;
-    --sky-horizon-a: #13120e;
-    --sky-horizon-b: #242016;
-    --sky-horizon-c: #3e341e;
-    --grain-opacity: 0.045;
+    --bg-rgb: 12 24 38;
+    --deep-rgb: 18 34 52;
+    --surface-rgb: 24 44 64;
+    --raised-rgb: 34 58 82;
+    --border-rgb: 70 108 136;
+    --text-rgb: 244 248 252;
+    --muted-rgb: 180 202 222;
+    --subtle-rgb: 138 164 188;
+    --accent-rgb: 242 204 108;
+    --accent-strong-rgb: 252 224 146;
+    --accent-contrast-rgb: 14 20 26;
+    --sky-glow-rgb: 112 192 238;
+    --sky-glow-alpha: 0.34;
+    --sky-horizon-a: #0c213a;
+    --sky-horizon-b: #1e5378;
+    --sky-horizon-c: #67a6c2;
+    --grain-opacity: 0.028;
     color-scheme: dark;
   }
 
   [data-sky='day'] {
-    --bg-rgb: 10 18 20;
-    --deep-rgb: 15 25 27;
-    --surface-rgb: 22 35 37;
-    --raised-rgb: 31 48 50;
-    --border-rgb: 58 88 88;
-    --text-rgb: 241 244 240;
-    --muted-rgb: 170 188 184;
-    --subtle-rgb: 126 149 146;
-    --accent-rgb: 218 180 100;
-    --accent-strong-rgb: 238 206 132;
-    --accent-contrast-rgb: 12 16 14;
-    --sky-glow-rgb: 76 154 146;
-    --sky-glow-alpha: 0.24;
-    --sky-horizon-a: #0a1214;
-    --sky-horizon-b: #102427;
-    --sky-horizon-c: #1c3d3f;
-    --grain-opacity: 0.04;
+    --bg-rgb: 11 26 36;
+    --deep-rgb: 16 36 48;
+    --surface-rgb: 22 46 60;
+    --raised-rgb: 30 60 76;
+    --border-rgb: 64 112 128;
+    --text-rgb: 243 248 250;
+    --muted-rgb: 178 206 216;
+    --subtle-rgb: 136 168 180;
+    --accent-rgb: 238 198 108;
+    --accent-strong-rgb: 250 220 144;
+    --accent-contrast-rgb: 10 22 26;
+    --sky-glow-rgb: 76 178 214;
+    --sky-glow-alpha: 0.32;
+    --sky-horizon-a: #0c2638;
+    --sky-horizon-b: #17546e;
+    --sky-horizon-c: #3a8ea0;
+    --grain-opacity: 0.026;
+    color-scheme: dark;
+  }
+
+  [data-sky='asr'] {
+    --bg-rgb: 24 19 15;
+    --deep-rgb: 34 26 20;
+    --surface-rgb: 44 35 27;
+    --raised-rgb: 58 46 35;
+    --border-rgb: 116 90 64;
+    --text-rgb: 250 243 232;
+    --muted-rgb: 210 190 164;
+    --subtle-rgb: 168 148 122;
+    --accent-rgb: 242 182 88;
+    --accent-strong-rgb: 252 212 132;
+    --accent-contrast-rgb: 26 16 6;
+    --sky-glow-rgb: 236 168 76;
+    --sky-glow-alpha: 0.34;
+    --sky-horizon-a: #1a2432;
+    --sky-horizon-b: #5c4028;
+    --sky-horizon-c: #c98f46;
+    --grain-opacity: 0.032;
     color-scheme: dark;
   }
 
   [data-sky='maghrib'] {
-    --bg-rgb: 18 11 10;
-    --deep-rgb: 26 15 14;
-    --surface-rgb: 36 22 20;
-    --raised-rgb: 49 30 26;
-    --border-rgb: 96 60 52;
-    --text-rgb: 248 240 232;
-    --muted-rgb: 199 175 162;
-    --subtle-rgb: 154 128 116;
-    --accent-rgb: 236 160 88;
-    --accent-strong-rgb: 248 190 124;
-    --accent-contrast-rgb: 20 11 6;
-    --sky-glow-rgb: 224 106 62;
-    --sky-glow-alpha: 0.28;
-    --sky-horizon-a: #120b0a;
-    --sky-horizon-b: #2b1612;
-    --sky-horizon-c: #5a2c1c;
-    --grain-opacity: 0.045;
+    --bg-rgb: 24 11 16;
+    --deep-rgb: 36 16 22;
+    --surface-rgb: 48 22 30;
+    --raised-rgb: 64 30 40;
+    --border-rgb: 128 66 72;
+    --text-rgb: 252 240 236;
+    --muted-rgb: 214 176 172;
+    --subtle-rgb: 170 132 130;
+    --accent-rgb: 248 156 88;
+    --accent-strong-rgb: 255 194 128;
+    --accent-contrast-rgb: 26 10 8;
+    --sky-glow-rgb: 238 96 74;
+    --sky-glow-alpha: 0.38;
+    --sky-horizon-a: #1a1026;
+    --sky-horizon-b: #6e2634;
+    --sky-horizon-c: #d9693d;
+    --grain-opacity: 0.034;
+    color-scheme: dark;
+  }
+
+  [data-sky='shafaq'] {
+    --bg-rgb: 16 14 34;
+    --deep-rgb: 22 18 46;
+    --surface-rgb: 30 26 60;
+    --raised-rgb: 42 36 78;
+    --border-rgb: 92 78 142;
+    --text-rgb: 246 242 252;
+    --muted-rgb: 192 184 218;
+    --subtle-rgb: 150 142 182;
+    --accent-rgb: 232 168 188;
+    --accent-strong-rgb: 248 202 216;
+    --accent-contrast-rgb: 22 12 28;
+    --sky-glow-rgb: 164 104 206;
+    --sky-glow-alpha: 0.34;
+    --sky-horizon-a: #0e0e28;
+    --sky-horizon-b: #2c2058;
+    --sky-horizon-c: #764478;
+    --grain-opacity: 0.034;
     color-scheme: dark;
   }
 
@@ -523,6 +586,42 @@ html[data-theme='blush'] {
 .pt-safe {
   padding-top: max(0.5rem, env(safe-area-inset-top));
 }
+
+/* Independent English Display & Body Font Pickers, Letter Spacing & Custom Ink Color */
+:root {
+  --font-serif: var(--font-lora), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+}
+html[data-display-font='lora'] { --font-serif: var(--font-lora), Georgia, serif; }
+html[data-display-font='playfair'] { --font-serif: var(--font-playfair), Georgia, serif; }
+html[data-display-font='instrument'] { --font-serif: var(--font-instrument), Georgia, serif; }
+html[data-display-font='jakarta'] { --font-serif: var(--font-jakarta), system-ui, sans-serif; }
+html[data-display-font='inter'] { --font-serif: var(--font-inter), system-ui, sans-serif; }
+html[data-display-font='dm_sans'] { --font-serif: var(--font-dm-sans), system-ui, sans-serif; }
+
+html[data-body-font='jakarta'] { --font-sans: var(--font-jakarta), system-ui, sans-serif; }
+html[data-body-font='inter'] { --font-sans: var(--font-inter), system-ui, sans-serif; }
+html[data-body-font='dm_sans'] { --font-sans: var(--font-dm-sans), system-ui, sans-serif; }
+html[data-body-font='nunito'] { --font-sans: var(--font-nunito), system-ui, sans-serif; }
+html[data-body-font='lora'] { --font-sans: var(--font-lora), Georgia, serif; }
+html[data-body-font='source_serif'] { --font-sans: var(--font-source-serif), Georgia, serif; }
+
+html[data-font-tracking='tight'] body { letter-spacing: -0.015em; }
+html[data-font-tracking='normal'] body { letter-spacing: 0.005em; }
+html[data-font-tracking='relaxed'] body { letter-spacing: 0.022em; }
+html[data-font-tracking='airy'] body { letter-spacing: 0.04em; }
+
+html[data-font-tracking='normal'] .font-serif,
+html[data-font-tracking='relaxed'] .font-serif,
+html[data-font-tracking='airy'] .font-serif {
+  letter-spacing: 0.008em;
+}
+
+html[data-text-color='crisp_white'] { --text-rgb: 252 252 255; }
+html[data-text-color='warm_cream'] { --text-rgb: 247 236 212; }
+html[data-text-color='soft_rose'] { --text-rgb: 252 224 236; }
+html[data-text-color='deep_ink'] { --text-rgb: 28 20 26; }
+html[data-text-color='custom'] { --text-rgb: var(--custom-text-rgb, 243 239 230); }
 
 /* Keep user selection natural on all scripture and reading text */
 .selectable {

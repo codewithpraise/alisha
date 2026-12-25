@@ -1,15 +1,24 @@
 package com.alisha.sanctuary;
 
 import android.Manifest;
+import android.app.Activity;
 import android.app.AlarmManager;
+import android.app.DownloadManager;
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
+import android.content.BroadcastReceiver;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
+import android.os.Environment;
+import android.view.WindowManager;
 import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
+import java.io.File;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.PermissionState;
 import com.getcapacitor.Plugin;
@@ -94,6 +103,108 @@ public class SalahBridgePlugin extends Plugin {
         JSObject ret = new JSObject();
         ret.put("ok", true);
         call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void setKeepScreenOn(PluginCall call) {
+        final boolean enabled = Boolean.TRUE.equals(call.getBoolean("enabled", false));
+        final Activity act = getActivity();
+        if (act != null) {
+            act.runOnUiThread(() -> {
+                if (enabled) {
+                    act.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                } else {
+                    act.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                }
+            });
+        }
+        JSObject ret = new JSObject();
+        ret.put("ok", true);
+        call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void downloadAndInstallApk(PluginCall call) {
+        final Context ctx = getContext();
+        final String url = call.getString("url", "");
+        final String fileName = call.getString("fileName", "alisha-update.apk");
+        JSObject ret = new JSObject();
+        if (url == null || !url.startsWith("https://")) {
+            ret.put("ok", false);
+            ret.put("message", "Invalid update URL");
+            call.resolve(ret);
+            return;
+        }
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !ctx.getPackageManager().canRequestPackageInstalls()) {
+                Intent permIntent = new Intent(
+                    android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    Uri.parse("package:" + ctx.getPackageName())
+                );
+                permIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                ctx.startActivity(permIntent);
+                ret.put("ok", false);
+                ret.put("message", "Allow 'Install unknown apps' for أَلِيشَا, then tap Update again — all your data stays safe!");
+                call.resolve(ret);
+                return;
+            }
+            File dlDir = ctx.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+            if (dlDir == null) dlDir = ctx.getCacheDir();
+            final File destFile = new File(dlDir, fileName);
+            if (destFile.exists()) {
+                //noinspection ResultOfMethodCallIgnored
+                destFile.delete();
+            }
+
+            DownloadManager dm = (DownloadManager) ctx.getSystemService(Context.DOWNLOAD_SERVICE);
+            if (dm == null) {
+                ret.put("ok", false);
+                ret.put("message", "DownloadManager unavailable");
+                call.resolve(ret);
+                return;
+            }
+            DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url));
+            req.setTitle("Updating أَلِيشَا");
+            req.setDescription("Downloading latest release (your data will be preserved)");
+            req.setMimeType("application/vnd.android.package-archive");
+            req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+            req.setDestinationUri(Uri.fromFile(destFile));
+            final long dlId = dm.enqueue(req);
+
+            BroadcastReceiver onComplete = new BroadcastReceiver() {
+                @Override
+                public void onReceive(Context rCtx, Intent intent) {
+                    long finishedId = intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1);
+                    if (finishedId != dlId) return;
+                    try { rCtx.getApplicationContext().unregisterReceiver(this); } catch (Exception ignored) {}
+                    try {
+                        Uri contentUri = FileProvider.getUriForFile(
+                            rCtx,
+                            rCtx.getPackageName() + ".fileprovider",
+                            destFile
+                        );
+                        Intent install = new Intent(Intent.ACTION_VIEW);
+                        install.setDataAndType(contentUri, "application/vnd.android.package-archive");
+                        install.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                        rCtx.startActivity(install);
+                    } catch (Exception ignored) {}
+                }
+            };
+            IntentFilter filter = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
+            if (Build.VERSION.SDK_INT >= 33) {
+                ctx.getApplicationContext().registerReceiver(onComplete, filter, Context.RECEIVER_EXPORTED);
+            } else {
+                ctx.getApplicationContext().registerReceiver(onComplete, filter);
+            }
+
+            ret.put("ok", true);
+            ret.put("message", "Downloading update — installer opens automatically when finished.");
+            call.resolve(ret);
+        } catch (Exception e) {
+            ret.put("ok", false);
+            ret.put("message", "Download failed — use the direct APK link below.");
+            call.resolve(ret);
+        }
     }
 
     @PluginMethod

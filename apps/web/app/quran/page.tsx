@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import {
+  fetchIndopakSurah,
   fetchSurahMeta,
   fetchSurahVerses,
   fetchSurahWords,
@@ -94,6 +95,7 @@ function QuranContent() {
   const [meta, setMeta] = useState<SurahMeta[]>([]);
   const [selectedSurah, setSelectedSurah] = useState(67);
   const [verses, setVerses] = useState<AyahItem[]>([]);
+  const [indopakVerses, setIndopakVerses] = useState<string[]>([]);
   const [tajweedMap, setTajweedMap] = useState<Record<string, string>>({});
   const [mukhtasar, setMukhtasar] = useState<Record<string, string>>({});
   const [maarif, setMaarif] = useState<Record<string, string>>({});
@@ -121,6 +123,7 @@ function QuranContent() {
   const [showTafsirInline, setShowTafsirInline] = useState(true);
   const [arabicScale, setArabicScale] = useState<'sm' | 'md' | 'lg' | 'xl'>('md');
   const [arabicFont, setArabicFont] = useState<ArabicFontId>('scheherazade');
+  const [scriptStyle, setScriptStyle] = useState<'uthmani' | 'indopak'>('uthmani');
   const [tajweedColors, setTajweedColors] = useState(true);
   const [autoScroll, setAutoScroll] = useState(true);
   const [showLegend, setShowLegend] = useState(false);
@@ -144,6 +147,7 @@ function QuranContent() {
     setShowTafsirInline(s.audio.showTafsirInline ?? true);
     setArabicScale(s.audio.arabicScale);
     setArabicFont(s.audio.arabicFont || 'scheherazade');
+    setScriptStyle(s.audio.scriptStyle || 'uthmani');
     setTajweedColors(s.audio.tajweedColors ?? true);
     setAutoScroll(s.audio.autoScroll ?? true);
     setBookmarks(loadQuranBookmarks());
@@ -167,6 +171,7 @@ function QuranContent() {
     setExpandedContext({});
     Promise.all([
       fetchSurahVerses(selectedSurah),
+      fetchIndopakSurah(selectedSurah),
       fetchTajweedSurah(selectedSurah),
       fetchTafsir('mukhtasar', selectedSurah),
       fetchTafsir('maarif', selectedSurah),
@@ -174,9 +179,10 @@ function QuranContent() {
       fetchTafsir('jalalayn', selectedSurah),
       fetchTafsir('asbab', selectedSurah),
     ])
-      .then(([v, tj, mk, mf, ik, jl, ab]) => {
+      .then(([v, ip, tj, mk, mf, ik, jl, ab]) => {
         if (cancelled) return;
         setVerses(v);
+        setIndopakVerses(ip);
         setTajweedMap(tj);
         setMukhtasar(mk);
         setMaarif(mf);
@@ -322,8 +328,10 @@ function QuranContent() {
       showTafsirInline: boolean;
       arabicScale: 'sm' | 'md' | 'lg' | 'xl';
       arabicFont: ArabicFontId;
+      scriptStyle: 'uthmani' | 'indopak';
       tajweedColors: boolean;
       autoScroll: boolean;
+      keepScreenOn: boolean;
     }>
   ) => {
     const cur = loadSettings();
@@ -601,6 +609,27 @@ function QuranContent() {
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
               <button
+                type="button"
+                onClick={() => {
+                  const next = scriptStyle === 'uthmani' ? 'indopak' : 'uthmani';
+                  setScriptStyle(next);
+                  updateAudioPrefs({ scriptStyle: next });
+                  toast.success(
+                    next === 'indopak'
+                      ? 'Indo-Pak Script (zer clearly beneath letters)'
+                      : 'Uthmani Script (King Fahd verified)'
+                  );
+                }}
+                className={cn(
+                  'rounded-full border px-3 py-1 text-[11px] font-medium transition-colors',
+                  scriptStyle === 'indopak'
+                    ? 'border-brass bg-brass text-brass-contrast font-semibold'
+                    : 'border-hairline text-muted hover:text-ivory'
+                )}
+              >
+                {scriptStyle === 'indopak' ? 'Indo-Pak' : 'Uthmani'}
+              </button>
+              <button
                 onClick={() => {
                   const next = !showTranslation;
                   setShowTranslation(next);
@@ -672,11 +701,11 @@ function QuranContent() {
             </div>
           ) : readMode === 'mushaf' ? (
             <div className="space-y-4">
-              {/* Classical Double-Framed Printed Mushaf Page */}
+              {/* Edge-to-Edge Classical Printed Mushaf Page (minimal side margin) */}
               <article
-                className="instrument-card brass-frame mx-auto max-w-4xl rounded-3xl p-2 sm:p-3"
+                className="instrument-card brass-frame -mx-3 w-[calc(100%+1.5rem)] rounded-none border-x-0 p-1.5 sm:mx-0 sm:w-full sm:rounded-2xl sm:border-x sm:p-2"
               >
-                <div className="rounded-[20px] border border-brass/35 px-4 py-6 sm:px-9 sm:py-9">
+                <div className="rounded-xl border border-brass/35 px-2.5 py-5 sm:px-5 sm:py-7">
                   {/* Mushaf Header Banner */}
                   <div className="mb-5 flex items-center justify-between gap-2 border-b border-brass/30 pb-3 font-mono text-[10.5px] uppercase tracking-[0.18em] text-brass">
                     <span>{activeMeta?.pages?.[0] ? `Page ${activeMeta.pages[0]}` : `Surah ${selectedSurah}`}</span>
@@ -712,9 +741,12 @@ function QuranContent() {
                   const key = `${selectedSurah}:${ayah.n}`;
                   const isActive = audio.isOpen && !audio.isPlayingBismillah && audio.surah === selectedSurah && audio.currentAyah === ayah.n;
                   const isSel = mushafSelectedAyah === ayah.n;
-                  const tjMarkup = tajweedMap[String(ayah.n)];
+                  const tjMarkup = scriptStyle === 'uthmani' ? tajweedMap[String(ayah.n)] : undefined;
+                  const useText = (scriptStyle === 'indopak' && indopakVerses[ayah.n - 1]) ? indopakVerses[ayah.n - 1] : ayah.ar;
                   const tjWords = tajweedColors && tjMarkup ? splitTajweedIntoWords(tjMarkup) : null;
-                  const plainWords = surahWords?.[ayah.n]?.map((w) => w.text) || ayah.ar.trim().split(/\s+/);
+                  const plainWords = (scriptStyle === 'indopak' && indopakVerses[ayah.n - 1])
+                    ? useText.trim().split(/\s+/)
+                    : surahWords?.[ayah.n]?.map((w) => w.text) || useText.trim().split(/\s+/);
 
                   return (
                     <span
@@ -751,7 +783,7 @@ function QuranContent() {
                       ) : tajweedColors && tjMarkup ? (
                         <TajweedText markup={tjMarkup} enabled={tajweedColors} />
                       ) : (
-                        ayah.ar
+                        useText
                       )}{' '}
                       <span
                         className={cn(
@@ -981,9 +1013,12 @@ function QuranContent() {
                         {isActive && audio.isPlaying ? (
                           <span className="inline">
                             {(() => {
-                              const tjMarkup = tajweedColors ? tajweedMap[String(ayah.n)] : undefined;
+                              const tjMarkup = scriptStyle === 'uthmani' && tajweedColors ? tajweedMap[String(ayah.n)] : undefined;
+                              const useText = (scriptStyle === 'indopak' && indopakVerses[ayah.n - 1]) ? indopakVerses[ayah.n - 1] : ayah.ar;
                               const tjWords = tjMarkup ? splitTajweedIntoWords(tjMarkup) : null;
-                              const plainWords = surahWords?.[ayah.n]?.map((w) => w.text) || ayah.ar.trim().split(/\s+/);
+                              const plainWords = (scriptStyle === 'indopak' && indopakVerses[ayah.n - 1])
+                                ? useText.trim().split(/\s+/)
+                                : surahWords?.[ayah.n]?.map((w) => w.text) || useText.trim().split(/\s+/);
                               const list = tjWords && tjWords.length > 0 ? tjWords : plainWords;
                               return list.map((wordOrSegs, wi) => (
                                 <span
@@ -1004,10 +1039,10 @@ function QuranContent() {
                               ));
                             })()}
                           </span>
-                        ) : tajweedColors && tajweedMap[String(ayah.n)] ? (
+                        ) : scriptStyle === 'uthmani' && tajweedColors && tajweedMap[String(ayah.n)] ? (
                           <TajweedText markup={tajweedMap[String(ayah.n)]} enabled={tajweedColors} />
                         ) : (
-                          ayah.ar
+                          (scriptStyle === 'indopak' && indopakVerses[ayah.n - 1]) ? indopakVerses[ayah.n - 1] : ayah.ar
                         )}{' '}
                         <span className="inline-block px-1 text-[0.7em] text-brass">
                           ۝{toArabicDigits(ayah.n)}

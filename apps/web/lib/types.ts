@@ -10,15 +10,18 @@ export type CalcMethodId =
   | 'ummalqura'
   | 'egyptian';
 
-export type MadhabId = 'hanafi' | 'shafi';
+export type MadhabId = 'hanafi' | 'shafi' | 'maliki' | 'hanbali';
 export type HighLatRuleId = 'auto' | 'seventh' | 'middle' | 'twilight';
 
 export type SkyPhase =
   | 'tahajjud'
   | 'fajr'
+  | 'sunrise'
   | 'duha'
   | 'day'
+  | 'asr'
   | 'maghrib'
+  | 'shafaq'
   | 'isha';
 
 export type ThemePreference =
@@ -33,6 +36,34 @@ export type ThemePreference =
 
 export type AccentPaletteId = 'brass' | 'gold' | 'emerald' | 'sapphire' | 'copper';
 export type SoundMode = 'chime' | 'takbir' | 'vibrate' | 'silent';
+
+export type DisplayFontId =
+  | 'lora'
+  | 'playfair'
+  | 'instrument'
+  | 'jakarta'
+  | 'inter'
+  | 'dm_sans';
+
+export type BodyFontId =
+  | 'jakarta'
+  | 'inter'
+  | 'dm_sans'
+  | 'nunito'
+  | 'lora'
+  | 'source_serif';
+
+export type FontTrackingId = 'tight' | 'normal' | 'relaxed' | 'airy';
+export type TextColorPresetId =
+  | 'theme'
+  | 'crisp_white'
+  | 'warm_cream'
+  | 'soft_rose'
+  | 'deep_ink'
+  | 'custom';
+
+export type UserGender = 'female' | 'male' | 'unspecified';
+export type QuranScriptStyle = 'uthmani' | 'indopak';
 
 export type ArabicFontId =
   | 'amiri'
@@ -77,6 +108,10 @@ export interface NotificationSettings {
   sleepReminderTime: string; // HH:MM local, default "22:30"
   fridayAdhkar: boolean;
   tahajjudWindow: boolean;
+  dailyAyah?: boolean;
+  dailyAyahTime?: string;
+  dailyHadith?: boolean;
+  dailyHadithTime?: string;
   taskReminders: boolean;
   prayerSound: Record<PrayerName, SoundMode>;
 }
@@ -91,8 +126,10 @@ export interface AudioSettings {
   showWordByWord: boolean;
   arabicScale: 'sm' | 'md' | 'lg' | 'xl';
   arabicFont: ArabicFontId;
+  scriptStyle?: QuranScriptStyle;
   tajweedColors: boolean;
   autoScroll: boolean;
+  keepScreenOn?: boolean;
 }
 
 export interface QuranPlannerItem {
@@ -111,9 +148,17 @@ export interface VisualCustomization {
   cardDensity: 'airy' | 'balanced' | 'compact';
   touchGlow: boolean;
   haptics?: boolean;
+  displayFont?: DisplayFontId;
+  bodyFont?: BodyFontId;
+  fontTracking?: FontTrackingId;
+  textColorPreset?: TextColorPresetId;
+  customTextColor?: string;
 }
 
 export interface AppSettings {
+  userName?: string;
+  gender?: UserGender;
+  onboardingDone?: boolean;
   location: SavedLocation;
   method: CalcMethodId;
   madhab: MadhabId;

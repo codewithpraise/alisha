@@ -23,6 +23,15 @@ import {
   STORAGE_SCHEMA_VERSION,
 } from '@/lib/storage';
 import {
+  APP_BUILD_DATE,
+  APP_VERSION,
+  APP_VERSION_CODE,
+  APK_DOWNLOAD_URL,
+  checkForAppUpdate,
+  type RemoteVersionManifest,
+} from '@/lib/app-version';
+import {
+  installNativeApkUpdate,
   isNativeAndroid,
   openNativeNotificationSettings,
   requestNativeNotificationPermissions,
@@ -35,11 +44,16 @@ import { cn, formatClock } from '@/lib/utils';
 import type {
   AccentPaletteId,
   ArabicFontId,
+  BodyFontId,
   CalcMethodId,
+  DisplayFontId,
+  FontTrackingId,
   HighLatRuleId,
   PrayerName,
   SoundMode,
+  TextColorPresetId,
   ThemePreference,
+  UserGender,
 } from '@/lib/types';
 
 const ACCENT_SWATCHES: { id: AccentPaletteId; label: string; color: string }[] = [
@@ -69,6 +83,40 @@ export default function SettingsPage() {
   const [manualLabel, setManualLabel] = useState(settings.location.label);
   const [manualLat, setManualLat] = useState(String(settings.location.lat));
   const [manualLon, setManualLon] = useState(String(settings.location.lon));
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
+  const [updateResult, setUpdateResult] = useState<{
+    available: boolean;
+    remote: RemoteVersionManifest | null;
+    error?: string;
+  } | null>(null);
+  const [installingUpdate, setInstallingUpdate] = useState(false);
+
+  const handleCheckUpdate = async () => {
+    setCheckingUpdate(true);
+    const res = await checkForAppUpdate();
+    setUpdateResult(res);
+    setCheckingUpdate(false);
+    if (res.error) toast.error(res.error);
+    else if (res.available) toast.success(`Update v${res.remote?.version} available!`);
+    else toast.success(`You are on the latest version (v${APP_VERSION})`);
+  };
+
+  const handleInstallUpdate = async () => {
+    const url = updateResult?.remote?.apkUrl || APK_DOWNLOAD_URL;
+    if (isNativeAndroid()) {
+      setInstallingUpdate(true);
+      const res = await installNativeApkUpdate(url, `alisha-v${updateResult?.remote?.version || APP_VERSION}.apk`);
+      setInstallingUpdate(false);
+      if (res.ok) toast.success(res.message || 'Downloading update…');
+      else toast.error(res.message || 'Could not start update');
+      return;
+    }
+    if ('serviceWorker' in navigator) {
+      const reg = await navigator.serviceWorker.getRegistration();
+      await reg?.update();
+      window.location.reload();
+    }
+  };
 
   const upcoming24h = useMemo(() => {
     const cutoff = now.getTime() + 24 * 3_600_000;
@@ -301,31 +349,106 @@ export default function SettingsPage() {
         </div>
       </section>
 
-      {/* Women's Fiqh / Period Mode Menu Toggle */}
-      <section className="instrument-card flex flex-wrap items-center justify-between gap-4 rounded-3xl p-5 sm:p-6">
-        <div className="min-w-0">
-          <h2 className="font-serif text-xl text-ivory">Women’s Purity & Period Section</h2>
-          <p className="mt-0.5 text-xs text-muted">
-            Shows the private Hayd/Nifas tracker, auto-skipping prayers (no Qaza owed), Ramadan fast linking, and period pain Duas in the menu.
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <Link href="/purity" className="text-xs text-brass hover:underline">
-            Open →
-          </Link>
-          <button
-            onClick={() =>
-              updateSettings({ ...settings, showWomensFiqh: settings.showWomensFiqh === false })
-            }
-            className={cn(
-              'rounded-full border px-3 py-1 font-mono text-[10px] font-semibold',
-              settings.showWomensFiqh !== false
-                ? 'border-brass bg-brass text-brass-contrast'
-                : 'border-hairline bg-raised text-subtle'
+      {/* App Version & In-Place Updater (Never Lose Data!) */}
+      <section className="instrument-card space-y-4 rounded-3xl p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-serif text-2xl text-ivory">App Version &amp; Updates</h2>
+            <p className="mt-0.5 font-mono text-xs text-muted">
+              Installed: <strong className="text-brass">v{APP_VERSION}</strong> (Build {APP_VERSION_CODE}) · {APP_BUILD_DATE}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="subtle" size="sm" onClick={handleCheckUpdate} disabled={checkingUpdate}>
+              {checkingUpdate ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+              {checkingUpdate ? 'Checking…' : 'Check for Updates'}
+            </Button>
+            {updateResult?.available && (
+              <Button variant="primary" size="sm" onClick={handleInstallUpdate} disabled={installingUpdate}>
+                <Download className="h-3.5 w-3.5" />
+                {installingUpdate ? 'Starting…' : `Update to v${updateResult.remote?.version}`}
+              </Button>
             )}
-          >
-            {settings.showWomensFiqh !== false ? 'SHOWN' : 'HIDDEN'}
-          </button>
+          </div>
+        </div>
+        <p className="text-xs leading-relaxed text-muted">
+          Because releases use a persistent signing key and incremented build numbers, Android updates <strong>in-place without uninstalling</strong> — keeping every Salah log, Qaza count, Task, Bookmark, and setting intact.
+        </p>
+        {updateResult?.available && updateResult.remote?.highlights && (
+          <ul className="space-y-1 rounded-xl border border-brass/35 bg-brass/10 p-3 text-xs text-ivory">
+            {updateResult.remote.highlights.map((h) => (
+              <li key={h}>• {h}</li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      {/* Personal Profile, Gender & Women's Purity / Period Section */}
+      <section className="instrument-card space-y-4 rounded-3xl p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-serif text-xl text-ivory">Profile, Gender &amp; Purity Section</h2>
+            <p className="mt-0.5 text-xs text-muted">
+              Choosing Male hides the Periods page automatically. You can always override visibility directly below.
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <Link href="/purity" className="text-xs text-brass hover:underline">
+              Open →
+            </Link>
+            <button
+              onClick={() =>
+                updateSettings({ ...settings, showWomensFiqh: settings.showWomensFiqh === false })
+              }
+              className={cn(
+                'rounded-full border px-3 py-1 font-mono text-[10px] font-semibold',
+                settings.showWomensFiqh !== false
+                  ? 'border-brass bg-brass text-brass-contrast'
+                  : 'border-hairline bg-raised text-subtle'
+              )}
+            >
+              {settings.showWomensFiqh !== false ? 'SHOWN' : 'HIDDEN'}
+            </button>
+          </div>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label htmlFor="settings-user-name" className="text-xs text-muted">
+            Your Name (optional)
+            <input
+              id="settings-user-name"
+              name="settings-user-name"
+              value={settings.userName || ''}
+              onChange={(e) => updateSettings({ ...settings, userName: e.target.value })}
+              placeholder="e.g., Amina or Yusuf"
+              className="mt-1 h-9 w-full rounded-xl border border-hairline bg-raised px-3 text-xs text-ivory"
+            />
+          </label>
+          <div>
+            <div className="mb-1 text-xs text-muted">Gender</div>
+            <div className="grid grid-cols-3 gap-1.5">
+              {(['female', 'male', 'unspecified'] as UserGender[]).map((g) => (
+                <button
+                  key={g}
+                  type="button"
+                  onClick={() =>
+                    updateSettings({
+                      ...settings,
+                      gender: g,
+                      showWomensFiqh: g === 'male' ? false : true,
+                    })
+                  }
+                  className={cn(
+                    'rounded-xl border py-2 text-xs font-medium capitalize',
+                    (settings.gender || 'unspecified') === g
+                      ? 'border-brass bg-brass text-brass-contrast font-semibold'
+                      : 'border-hairline bg-raised/50 text-muted hover:text-ivory'
+                  )}
+                >
+                  {g === 'unspecified' ? 'Unspecified' : g}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -391,7 +514,7 @@ export default function SettingsPage() {
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {(['hanafi', 'shafi'] as const).map((m) => (
+          {(['hanafi', 'shafi', 'maliki', 'hanbali'] as const).map((m) => (
             <button
               key={m}
               onClick={() => updateSettings({ ...settings, madhab: m })}
@@ -402,7 +525,7 @@ export default function SettingsPage() {
                   : 'border-hairline text-muted hover:text-ivory'
               )}
             >
-              {m === 'hanafi' ? 'Hanafi Asr (2× Shadow)' : 'Shafi’i Asr (1× Shadow)'}
+              {m === 'hanafi' ? 'Hanafi (2× Asr)' : m === 'shafi' ? 'Shafi’i (1× Asr)' : m === 'maliki' ? 'Maliki (1× Asr)' : 'Hanbali (1× Asr)'}
             </button>
           ))}
           <button
@@ -716,6 +839,8 @@ export default function SettingsPage() {
                 { key: 'eveningAdhkar', label: 'Evening Adhkar (after Asr before sunset)' },
                 { key: 'fridayAdhkar', label: 'Jumu’ah · Surah Al-Kahf & Hour of Acceptance' },
                 { key: 'sleepAdhkar', label: 'Before Sleep · Surah Al-Mulk, Ayat al-Kursi & 33/33/34' },
+                { key: 'dailyAyah', label: 'Daily Ayah · Morning Qur’an verse & reflection' },
+                { key: 'dailyHadith', label: 'Daily Hadith · Evening Sahih narration & commentary' },
               ] as const
             ).map((item) => {
               const on = Boolean(settings.notifications[item.key]);
@@ -745,6 +870,40 @@ export default function SettingsPage() {
                 </button>
               );
             })}
+          </div>
+          <div className="grid gap-3 pt-2 border-t border-hairline/45 sm:grid-cols-2">
+            <label htmlFor="settings-daily-ayah-time" className="flex items-center justify-between gap-2 text-xs text-muted">
+              Daily Ayah time
+              <input
+                id="settings-daily-ayah-time"
+                name="settings-daily-ayah-time"
+                type="time"
+                value={settings.notifications.dailyAyahTime || '08:30'}
+                onChange={(e) =>
+                  updateSettings({
+                    ...settings,
+                    notifications: { ...settings.notifications, dailyAyahTime: e.target.value || '08:30' },
+                  })
+                }
+                className="h-8 rounded-lg border border-hairline bg-raised px-2 font-mono text-xs text-ivory"
+              />
+            </label>
+            <label htmlFor="settings-daily-hadith-time" className="flex items-center justify-between gap-2 text-xs text-muted">
+              Daily Hadith time
+              <input
+                id="settings-daily-hadith-time"
+                name="settings-daily-hadith-time"
+                type="time"
+                value={settings.notifications.dailyHadithTime || '19:30'}
+                onChange={(e) =>
+                  updateSettings({
+                    ...settings,
+                    notifications: { ...settings.notifications, dailyHadithTime: e.target.value || '19:30' },
+                  })
+                }
+                className="h-8 rounded-lg border border-hairline bg-raised px-2 font-mono text-xs text-ivory"
+              />
+            </label>
           </div>
         </div>
 
@@ -1019,6 +1178,155 @@ export default function SettingsPage() {
               )}
             >
               {(settings.visual?.haptics ?? true) ? 'ON' : 'OFF'}
+            </span>
+          </button>
+
+          {/* Both English Font Pickers, Letter Spacing & Custom Text Color */}
+          <div className="space-y-4 border-t border-hairline/50 pt-4">
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label htmlFor="settings-display-font" className="text-xs text-muted">
+                Heading / Display Font
+                <select
+                  id="settings-display-font"
+                  name="settings-display-font"
+                  value={settings.visual?.displayFont || 'lora'}
+                  onChange={(e) =>
+                    updateSettings({
+                      ...settings,
+                      visual: { ...settings.visual, displayFont: e.target.value as DisplayFontId },
+                    })
+                  }
+                  className="mt-1.5 h-10 w-full rounded-xl border border-hairline bg-raised px-3 text-sm text-ivory"
+                >
+                  <option value="lora">Lora (Balanced Editorial Serif)</option>
+                  <option value="playfair">Playfair Display (Classic Serif)</option>
+                  <option value="jakarta">Plus Jakarta Sans (Clean Modern)</option>
+                  <option value="inter">Inter (Crisp Neutral)</option>
+                  <option value="dm_sans">DM Sans (Soft Geometric)</option>
+                  <option value="instrument">Instrument Serif (Condensed)</option>
+                </select>
+              </label>
+              <label htmlFor="settings-body-font" className="text-xs text-muted">
+                Body &amp; Interface Font
+                <select
+                  id="settings-body-font"
+                  name="settings-body-font"
+                  value={settings.visual?.bodyFont || 'jakarta'}
+                  onChange={(e) =>
+                    updateSettings({
+                      ...settings,
+                      visual: { ...settings.visual, bodyFont: e.target.value as BodyFontId },
+                    })
+                  }
+                  className="mt-1.5 h-10 w-full rounded-xl border border-hairline bg-raised px-3 text-sm text-ivory"
+                >
+                  <option value="jakarta">Plus Jakarta Sans</option>
+                  <option value="inter">Inter (Open Spacing)</option>
+                  <option value="dm_sans">DM Sans</option>
+                  <option value="nunito">Nunito (Rounded &amp; Friendly)</option>
+                  <option value="lora">Lora (Literary Serif)</option>
+                  <option value="source_serif">Source Serif 4 (Book Reading)</option>
+                </select>
+              </label>
+            </div>
+
+            <div>
+              <div className="mb-1.5 text-xs text-muted">Letter Spacing (Fix Tight Text)</div>
+              <div className="grid grid-cols-4 gap-1.5">
+                {(['tight', 'normal', 'relaxed', 'airy'] as FontTrackingId[]).map((tr) => (
+                  <button
+                    key={tr}
+                    type="button"
+                    onClick={() =>
+                      updateSettings({
+                        ...settings,
+                        visual: { ...settings.visual, fontTracking: tr },
+                      })
+                    }
+                    className={cn(
+                      'rounded-xl border py-2 text-xs font-medium capitalize',
+                      (settings.visual?.fontTracking || 'normal') === tr
+                        ? 'border-brass bg-brass text-brass-contrast font-semibold'
+                        : 'border-hairline bg-raised/40 text-muted hover:text-ivory'
+                    )}
+                  >
+                    {tr}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div className="mb-1.5 text-xs text-muted">Text Ink Color</div>
+              <div className="flex flex-wrap items-center gap-2">
+                {(
+                  [
+                    { id: 'theme', label: 'Theme Default' },
+                    { id: 'crisp_white', label: 'Crisp White' },
+                    { id: 'warm_cream', label: 'Warm Cream' },
+                    { id: 'soft_rose', label: 'Soft Rose' },
+                    { id: 'deep_ink', label: 'Deep Ink' },
+                    { id: 'custom', label: 'Custom' },
+                  ] as { id: TextColorPresetId; label: string }[]
+                ).map((tc) => (
+                  <button
+                    key={tc.id}
+                    type="button"
+                    onClick={() =>
+                      updateSettings({
+                        ...settings,
+                        visual: { ...settings.visual, textColorPreset: tc.id },
+                      })
+                    }
+                    className={cn(
+                      'rounded-full border px-3 py-1 text-xs font-medium',
+                      (settings.visual?.textColorPreset || 'theme') === tc.id
+                        ? 'border-brass bg-brass text-brass-contrast font-semibold'
+                        : 'border-hairline text-muted hover:text-ivory'
+                    )}
+                  >
+                    {tc.label}
+                  </button>
+                ))}
+                {settings.visual?.textColorPreset === 'custom' && (
+                  <input
+                    aria-label="Custom text color"
+                    type="color"
+                    value={settings.visual?.customTextColor || '#f3efe6'}
+                    onChange={(e) =>
+                      updateSettings({
+                        ...settings,
+                        visual: { ...settings.visual, customTextColor: e.target.value },
+                      })
+                    }
+                    className="h-8 w-10 cursor-pointer rounded-lg border border-hairline bg-transparent p-0.5"
+                  />
+                )}
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() =>
+              updateSettings({
+                ...settings,
+                audio: { ...settings.audio, keepScreenOn: !(settings.audio.keepScreenOn ?? true) },
+              })
+            }
+            className={cn(
+              'flex w-full items-center justify-between rounded-xl border px-3.5 py-2.5 text-left text-xs transition-colors',
+              (settings.audio.keepScreenOn ?? true) ? 'border-sacred/45 bg-sacred/10 text-ivory' : 'border-hairline/60 bg-raised/30 text-muted'
+            )}
+          >
+            <span>Keep Screen Awake While Qur’an Recitation Plays</span>
+            <span
+              className={cn(
+                'shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold',
+                (settings.audio.keepScreenOn ?? true) ? 'bg-sacred text-sacred-contrast' : 'bg-raised text-subtle'
+              )}
+            >
+              {(settings.audio.keepScreenOn ?? true) ? 'ON' : 'OFF'}
             </span>
           </button>
         </section>

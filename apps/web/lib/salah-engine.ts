@@ -143,7 +143,7 @@ function buildParams(
       params = CalculationMethod.Egyptian();
       break;
   }
-  params.madhab = madhab === 'shafi' ? Madhab.Shafi : Madhab.Hanafi;
+  params.madhab = madhab === 'hanafi' ? Madhab.Hanafi : Madhab.Shafi;
   if (highLatRule === 'seventh') {
     params.highLatitudeRule = HighLatitudeRule.SeventhOfTheNight;
   } else if (highLatRule === 'middle') {
@@ -277,12 +277,66 @@ export function getSkyPhase(now: Date, today: ComputedDaySchedule, prev: Compute
   if (t < today.fajr.getTime()) {
     return t >= prev.lastThirdStart.getTime() ? 'tahajjud' : 'isha';
   }
-  if (t < today.ishraqEnd.getTime()) return 'fajr';
-  if (t < today.zawalStart.getTime() - 60 * 60_000) return 'duha';
-  if (t < today.isfirarStart.getTime() - 15 * 60_000) return 'day';
-  if (t < today.isha.getTime()) return 'maghrib';
+  if (t < today.sunrise.getTime()) return 'fajr';
+  if (t < today.ishraqEnd.getTime() + 25 * 60_000) return 'sunrise';
+  if (t < today.zawalStart.getTime() - 45 * 60_000) return 'duha';
+  if (t < today.asr.getTime()) return 'day';
+  if (t < today.isfirarStart.getTime() - 15 * 60_000) return 'asr';
+  if (t < today.maghrib.getTime() + 20 * 60_000) return 'maghrib';
+  if (t < today.isha.getTime()) return 'shafaq';
   if (t >= today.lastThirdStart.getTime()) return 'tahajjud';
   return 'isha';
+}
+
+export function getMadhabLabel(madhab: AppSettings['madhab']): string {
+  switch (madhab) {
+    case 'hanafi':
+      return 'Hanafi';
+    case 'shafi':
+      return 'Shafi’i';
+    case 'maliki':
+      return 'Maliki';
+    case 'hanbali':
+      return 'Hanbali';
+  }
+}
+
+export function getMadhabMeta(madhab: AppSettings['madhab']): {
+  label: string;
+  asrRule: string;
+  witrStatus: string;
+  ishaPreferredNote: string;
+} {
+  switch (madhab) {
+    case 'hanafi':
+      return {
+        label: 'Hanafi',
+        asrRule: '2× shadow (Mithlayn)',
+        witrStatus: 'Wajib (3 rak’ahs)',
+        ishaPreferredNote: 'Preferred before 1/2 night (Islamic midnight); valid until Fajr.',
+      };
+    case 'shafi':
+      return {
+        label: 'Shafi’i',
+        asrRule: '1× shadow (Mithl)',
+        witrStatus: 'Sunnah Mu’akkadah',
+        ishaPreferredNote: 'Preferred before 1/3 night; valid until Fajr (Subh Sadiq).',
+      };
+    case 'maliki':
+      return {
+        label: 'Maliki',
+        asrRule: '1× shadow (Mithl)',
+        witrStatus: 'Sunnah Mu’akkadah',
+        ishaPreferredNote: 'Preferred before 1/3 night; valid until Fajr (Subh Sadiq).',
+      };
+    case 'hanbali':
+      return {
+        label: 'Hanbali',
+        asrRule: '1× shadow (Mithl)',
+        witrStatus: 'Sunnah Mu’akkadah',
+        ishaPreferredNote: 'Preferred before 1/3 night; valid until Fajr (Subh Sadiq).',
+      };
+  }
 }
 
 export function evaluateSalahState(
@@ -645,17 +699,18 @@ export function evaluateSalahState(
     );
   }
 
-  // Isha after Maghrib (today)
+  // Isha after Maghrib (today) — Valid across ALL 4 madhhabs until true dawn (Fajr)!
   if (t < today.islamicMidnight.getTime()) {
+    const mMeta = getMadhabMeta(settings.madhab);
     if (t >= today.islamicMidnight.getTime() - warnMs) {
       return mk(
         'ISHA_WITR_URGENT_10M',
         'warning',
-        'Isha · Before Midnight',
+        'Isha & Witr (Preferred Closing)',
         '10m to Midnight',
-        'Preferred Isha time closes at Islamic midnight. Pray Isha Fard (4 rak’ahs) and Wajib Witr (3 rak’ahs).',
-        new Date(today.islamicMidnight.getTime() - warnMs),
-        today.islamicMidnight,
+        `Preferred window closes at Islamic midnight — still valid until Fajr! ${mMeta.witrStatus} shares the Isha window.`,
+        today.isha,
+        today.nextFajr,
         'isha',
         'fajr',
         today.nextFajr,
@@ -666,11 +721,11 @@ export function evaluateSalahState(
     return mk(
       'ISHA_WITR_ACTIVE',
       'calm',
-      'Isha & Wajib Witr',
-      'Isha',
-      'Active window for Isha Fard (4 rak’ahs) and Wajib Witr (3 rak’ahs). Preferred before Islamic midnight.',
+      'Isha & Witr',
+      'Isha · Night',
+      `Combined night window valid until Fajr (${mMeta.label}). ${mMeta.ishaPreferredNote} Witr: ${mMeta.witrStatus}.`,
       today.isha,
-      today.islamicMidnight,
+      today.nextFajr,
       'isha',
       'fajr',
       today.nextFajr,
@@ -682,12 +737,15 @@ export function evaluateSalahState(
   // After today's Islamic Midnight before tomorrow's Fajr
   const ishaWitrDone = Boolean(todayLog.prayed.isha && todayLog.prayed.witr);
   if (!ishaWitrDone) {
+    const mMeta = getMadhabMeta(settings.madhab);
     return mk(
       'ISHA_PAST_MIDNIGHT_MAKRUH',
       'makruh',
-      'Isha & Witr (Past Midnight)',
-      'Makruh · Late',
-      'Delaying Isha or Wajib Witr past Islamic midnight without excuse is Makruh Tahrimi in Hanafi fiqh. Pray before Fajr enters.',
+      'Isha & Witr (Valid Until Fajr)',
+      'Late · Valid',
+      settings.madhab === 'hanafi'
+        ? 'Past Islamic midnight — delaying without excuse is Makruh in Hanafi fiqh, yet BOTH Isha and Wajib Witr remain completely valid until Fajr (Subh Sadiq).'
+        : `Past preferred night window — still valid ada’ until Fajr (${mMeta.label}). Complete Isha and ${mMeta.witrStatus} before dawn.`,
       today.islamicMidnight,
       today.nextFajr,
       'isha',
@@ -1005,6 +1063,36 @@ export function buildUpcomingAlerts(now: Date, settings: AppSettings): AlertSche
         'silent',
         { url: '/dhikr?id=astaghfirullah', actionLabel: 'Open Istighfar' }
       );
+    }
+
+    // 13. Daily Ayah Reflection Reminder
+    if (settings.notifications.dailyAyah ?? true) {
+      const ayahAt = buildLocalDateAtHHMM(dayDate, settings.notifications.dailyAyahTime || '08:30', tz);
+      if (ayahAt) {
+        pushIfFuture(
+          ayahAt,
+          'Daily Ayah · Read & Reflect',
+          'Open today’s curated Qur’an verse with translation and tafsir insight.',
+          'adhkar',
+          'chime',
+          { url: '/', actionLabel: 'Read Ayah' }
+        );
+      }
+    }
+
+    // 14. Daily Hadith Learning Reminder
+    if (settings.notifications.dailyHadith ?? true) {
+      const hadithAt = buildLocalDateAtHHMM(dayDate, settings.notifications.dailyHadithTime || '19:30', tz);
+      if (hadithAt) {
+        pushIfFuture(
+          hadithAt,
+          'Daily Hadith · Learn & Apply',
+          'Read today’s verified Sahih Hadith with concise scholarly commentary.',
+          'adhkar',
+          'chime',
+          { url: '/', actionLabel: 'Read Hadith' }
+        );
+      }
     }
   }
 

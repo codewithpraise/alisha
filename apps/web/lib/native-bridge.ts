@@ -17,6 +17,8 @@ interface SalahBridgeInterface {
     speed: number;
   }): Promise<{ ok: boolean }>;
   stopMedia(): Promise<{ ok: boolean }>;
+  setKeepScreenOn(payload: { enabled: boolean }): Promise<{ ok: boolean }>;
+  downloadAndInstallApk(payload: { url: string; fileName?: string }): Promise<{ ok: boolean; message?: string }>;
   openNotificationSettings(): Promise<{ ok: boolean }>;
   sendTestNotification(payload: { title: string; body: string; url: string }): Promise<{ ok: boolean }>;
   consumePendingActions(): Promise<{ actionsJson: string }>;
@@ -98,21 +100,32 @@ export async function acquireGpsLocation(): Promise<SavedLocation | null> {
       if (perm.location !== 'granted' && perm.coarseLocation !== 'granted') {
         return null;
       }
-      const pos = await Geolocation.getCurrentPosition({
-        enableHighAccuracy: false,
-        timeout: 10000,
-        maximumAge: 600_000,
-      });
+      let pos;
+      try {
+        pos = await Geolocation.getCurrentPosition({
+          enableHighAccuracy: true,
+          timeout: 12000,
+          maximumAge: 60_000,
+        });
+      } catch {
+        pos = await Geolocation.getCurrentPosition({
+          enableHighAccuracy: false,
+          timeout: 10000,
+          maximumAge: 300_000,
+        });
+      }
       lat = pos.coords.latitude;
       lon = pos.coords.longitude;
     } else if (typeof navigator !== 'undefined' && navigator.geolocation) {
-      const pos = await new Promise<GeolocationPosition>((resolve, reject) => {
-        navigator.geolocation.getCurrentPosition(resolve, reject, {
-          enableHighAccuracy: false,
-          timeout: 10000,
-          maximumAge: 600_000,
+      const getPos = (high: boolean, timeout: number) =>
+        new Promise<GeolocationPosition>((resolve, reject) => {
+          navigator.geolocation.getCurrentPosition(resolve, reject, {
+            enableHighAccuracy: high,
+            timeout,
+            maximumAge: high ? 60_000 : 300_000,
+          });
         });
-      });
+      const pos = await getPos(true, 12000).catch(() => getPos(false, 10000));
       lat = pos.coords.latitude;
       lon = pos.coords.longitude;
     } else {
@@ -250,6 +263,27 @@ export async function stopNativeMedia(): Promise<void> {
     await SalahBridge.stopMedia();
   } catch {
     // plugin unavailable
+  }
+}
+
+export async function setNativeKeepScreenOn(enabled: boolean): Promise<void> {
+  if (!isNativeAndroid()) return;
+  try {
+    await SalahBridge.setKeepScreenOn({ enabled });
+  } catch {
+    // ignore
+  }
+}
+
+export async function installNativeApkUpdate(
+  url: string,
+  fileName = 'alisha-update.apk'
+): Promise<{ ok: boolean; message?: string }> {
+  if (!isNativeAndroid()) return { ok: false, message: 'Not running inside Android APK' };
+  try {
+    return await SalahBridge.downloadAndInstallApk({ url, fileName });
+  } catch {
+    return { ok: false, message: 'In-place update failed — use direct download link below.' };
   }
 }
 

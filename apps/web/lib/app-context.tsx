@@ -241,6 +241,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     html.setAttribute('data-accent', settings.visual?.accent || 'brass');
     html.setAttribute('data-motion', settings.visual?.motion || 'full');
     html.setAttribute('data-touch-glow', (settings.visual?.touchGlow ?? true) ? 'on' : 'off');
+    html.setAttribute('data-display-font', settings.visual?.displayFont || 'lora');
+    html.setAttribute('data-body-font', settings.visual?.bodyFont || 'jakarta');
+    html.setAttribute('data-font-tracking', settings.visual?.fontTracking || 'normal');
+    html.setAttribute('data-text-color', settings.visual?.textColorPreset || 'theme');
+    if (settings.visual?.customTextColor && /^#[0-9a-fA-F]{6}$/.test(settings.visual.customTextColor)) {
+      const hex = settings.visual.customTextColor.slice(1);
+      const r = parseInt(hex.slice(0, 2), 16);
+      const g = parseInt(hex.slice(2, 4), 16);
+      const b = parseInt(hex.slice(4, 6), 16);
+      html.style.setProperty('--custom-text-rgb', `${r} ${g} ${b}`);
+    }
   }, [
     mounted,
     salahState.skyPhase,
@@ -250,6 +261,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     settings.visual?.accent,
     settings.visual?.motion,
     settings.visual?.touchGlow,
+    settings.visual?.displayFont,
+    settings.visual?.bodyFont,
+    settings.visual?.fontTracking,
+    settings.visual?.textColorPreset,
+    settings.visual?.customTextColor,
   ]);
 
   // Update home screen PWA badge when supported

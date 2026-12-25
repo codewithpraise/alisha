@@ -2,20 +2,62 @@ import type { Metadata, Viewport } from 'next';
 import {
   Amiri,
   Amiri_Quran,
+  DM_Sans,
   Instrument_Serif,
+  Inter,
   JetBrains_Mono,
   Lateef,
+  Lora,
   Noto_Naskh_Arabic,
   Noto_Nastaliq_Urdu,
+  Nunito,
+  Playfair_Display,
   Plus_Jakarta_Sans,
   Scheherazade_New,
+  Source_Serif_4,
 } from 'next/font/google';
 import './globals.css';
 import { Providers } from '@/components/providers/Providers';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  variable: '--font-sans',
+  variable: '--font-jakarta',
+  display: 'swap',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  variable: '--font-dm-sans',
+  display: 'swap',
+});
+
+const nunito = Nunito({
+  subsets: ['latin'],
+  variable: '--font-nunito',
+  display: 'swap',
+});
+
+const lora = Lora({
+  subsets: ['latin'],
+  variable: '--font-lora',
+  display: 'swap',
+});
+
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  variable: '--font-playfair',
+  display: 'swap',
+});
+
+const sourceSerif = Source_Serif_4({
+  subsets: ['latin'],
+  variable: '--font-source-serif',
   display: 'swap',
 });
 
@@ -23,7 +65,7 @@ const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
   weight: '400',
   style: ['normal', 'italic'],
-  variable: '--font-serif',
+  variable: '--font-instrument',
   display: 'swap',
 });
 
@@ -106,7 +148,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       data-sky="isha"
       data-arabic-font="scheherazade"
-      className={`${plusJakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${amiri.variable} ${amiriQuran.variable} ${scheherazade.variable} ${naskh.variable} ${lateef.variable} ${nastaliq.variable}`}
+      data-display-font="lora"
+      data-body-font="jakarta"
+      data-font-tracking="normal"
+      className={`${plusJakarta.variable} ${inter.variable} ${dmSans.variable} ${nunito.variable} ${lora.variable} ${playfair.variable} ${sourceSerif.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${amiri.variable} ${amiriQuran.variable} ${scheherazade.variable} ${naskh.variable} ${lateef.variable} ${nastaliq.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-[100dvh] antialiased">

@@ -9,6 +9,7 @@ import { CommandPalette } from '@/components/nav/CommandPalette';
 import { PersistentAudioDock } from '@/components/quran/PersistentAudioDock';
 import { ScrollProgressRail } from '@/components/ui/ScrollProgressRail';
 import { SplashScreen } from '@/components/ui/SplashScreen';
+import { OnboardingModal } from '@/components/ui/OnboardingModal';
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -16,6 +17,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <AppProvider>
         <QuranAudioProvider>
           <SplashScreen />
+          <OnboardingModal />
           <ScrollProgressRail />
           <AppShell>{children}</AppShell>
           <CommandPalette />

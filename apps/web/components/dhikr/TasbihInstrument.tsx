@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Minus, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { hapticTap, playAcousticCue, vibratePattern } from '@/lib/native-bridge';
@@ -147,7 +147,7 @@ export function TasbihInstrument({
 
       setTimeout(() => {
         setRipples((prev) => prev.filter((r) => r.id !== id));
-      }, 900);
+      }, 1950);
       setTimeout(() => {
         setPulses((prev) => prev.filter((p) => p.id !== id));
       }, 850);
@@ -192,20 +192,52 @@ export function TasbihInstrument({
         className="relative flex h-[304px] w-[304px] max-w-full items-center justify-center"
         style={{ perspective: 900 }}
       >
-        {/* Ambient breathing bloom behind the instrument */}
+        {/* Serene Breathing Aura Behind the Instrument (Slow 7s Calm Pulse) */}
         <motion.div
           animate={{
-            scale: isMilestone ? [1, 1.18, 1] : 1,
-            opacity: isMilestone ? 0.55 : 0.24,
+            scale: isMilestone ? [1, 1.24, 1] : [0.96, 1.07, 0.96],
+            opacity: isMilestone ? 0.62 : [0.18, 0.30, 0.18],
           }}
-          transition={{ duration: 0.9, ease: 'easeOut' }}
-          className="pointer-events-none absolute inset-8 rounded-full blur-2xl"
+          transition={
+            isMilestone
+              ? { duration: 1.15, ease: 'easeOut' }
+              : { duration: 7, repeat: Infinity, ease: 'easeInOut' }
+          }
+          className="pointer-events-none absolute inset-5 rounded-full blur-2xl"
           style={{
             background: isMilestone
-              ? 'radial-gradient(circle, rgb(var(--sacred-rgb) / 0.7), transparent 68%)'
-              : 'radial-gradient(circle, rgb(var(--accent-rgb) / 0.55), transparent 68%)',
+              ? 'radial-gradient(circle, rgb(var(--sacred-rgb) / 0.72), transparent 68%)'
+              : 'radial-gradient(circle, rgb(var(--accent-rgb) / 0.56), transparent 68%)',
           }}
         />
+
+        {/* Soothing Outer Concentric Water-Halo Waves (triggered gently on every tap) */}
+        <AnimatePresence>
+          {ripples.slice(-3).map((r) => (
+            <React.Fragment key={`outer-${r.id}`}>
+              <motion.span
+                initial={{ scale: 0.62, opacity: 0.52 }}
+                animate={{ scale: 1.22, opacity: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 1.45, ease: [0.22, 1, 0.36, 1] }}
+                className={cn(
+                  'pointer-events-none absolute inset-4 rounded-full border',
+                  r.milestone ? 'border-sacred/70' : 'border-brass/55'
+                )}
+              />
+              <motion.span
+                initial={{ scale: 0.66, opacity: 0.32 }}
+                animate={{ scale: 1.38, opacity: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 1.9, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+                className={cn(
+                  'pointer-events-none absolute inset-2 rounded-full border',
+                  r.milestone ? 'border-sacred/45' : 'border-brass/35'
+                )}
+              />
+            </React.Fragment>
+          ))}
+        </AnimatePresence>
 
         {/* Milestone Double Shockwave Ring */}
         <AnimatePresence>
@@ -339,21 +371,33 @@ export function TasbihInstrument({
             }}
           />
 
-          {/* Touch-origin concentric ripple waves */}
+          {/* Dual Soothing Touch-Origin Water Ripples */}
           <AnimatePresence>
             {ripples.map((r) => (
-              <motion.span
-                key={r.id}
-                initial={{ scale: 0.15, opacity: 0.75 }}
-                animate={{ scale: 3.1, opacity: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
-                className={cn(
-                  'pointer-events-none absolute h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full border-2',
-                  r.milestone ? 'border-sacred' : 'border-brass'
-                )}
-                style={{ left: r.x, top: r.y }}
-              />
+              <React.Fragment key={r.id}>
+                <motion.span
+                  initial={{ scale: 0.12, opacity: 0.72 }}
+                  animate={{ scale: 3.4, opacity: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+                  className={cn(
+                    'pointer-events-none absolute h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px]',
+                    r.milestone ? 'border-sacred' : 'border-brass'
+                  )}
+                  style={{ left: r.x, top: r.y }}
+                />
+                <motion.span
+                  initial={{ scale: 0.08, opacity: 0.42 }}
+                  animate={{ scale: 2.5, opacity: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 1.35, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+                  className={cn(
+                    'pointer-events-none absolute h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full border',
+                    r.milestone ? 'border-sacred/60' : 'border-brass/60'
+                  )}
+                  style={{ left: r.x, top: r.y }}
+                />
+              </React.Fragment>
             ))}
           </AnimatePresence>
 

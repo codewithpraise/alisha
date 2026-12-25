@@ -1,269 +1,361 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { Command } from 'cmdk';
+import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import {
-  BookOpen,
-  CalendarDays,
-  Compass,
-  Droplets,
-  HandHeart,
-  HeartHandshake,
-  Landmark,
-  Layers,
-  ListChecks,
-  MapPin,
-  MoonStar,
-  Scale,
-  ScrollText,
-  Search,
-  Settings,
-  Sun,
-  TrendingUp,
-  Wind,
-  X,
-} from 'lucide-react';
+import { Clock, Search, Trash2, X } from 'lucide-react';
 import { useApp } from '@/lib/app-context';
 import { ADHKAR_LIBRARY, CURATED_DUAS, LIFE_SITUATIONS } from '@/lib/adhkar-knowledge';
+import { EXTRA_SAHIH_DUAS, RABBANA_DUAS } from '@/lib/extra-duas';
 import { DEEN_TOPICS } from '@/lib/deen-topics';
 import { ASMA_AL_HUSNA } from '@/lib/names-99';
 import { fetchSurahMeta } from '@/lib/offline-data';
 import { PRESET_LOCATIONS } from '@/lib/salah-engine';
+import { cn } from '@/lib/utils';
 import type { SurahMeta } from '@/lib/types';
+
+interface SearchEntry {
+  id: string;
+  kind: 'Page' | 'Surah' | 'Dua' | 'Adhkar' | '99 Names' | 'Topic' | 'Situation' | 'Location';
+  title: string;
+  subtitle: string;
+  badge?: string;
+  searchText: string;
+  action: () => void;
+}
+
+const RECENT_KEY = 'alisha_recent_searches_v1';
+
+function scoreMatch(entry: SearchEntry, qRaw: string): number {
+  const q = qRaw.trim().toLowerCase();
+  if (!q) return 0;
+  const title = entry.title.toLowerCase();
+  const sub = entry.subtitle.toLowerCase();
+  const all = entry.searchText.toLowerCase();
+
+  if (title === q) return 1000;
+  if (title.startsWith(q)) return 850;
+  if (new RegExp(`\\b${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(title)) return 720;
+  if (title.includes(q)) return 620;
+  if (entry.badge && entry.badge.includes(qRaw.trim())) return 600;
+  if (sub.startsWith(q)) return 460;
+  if (sub.includes(q)) return 360;
+  if (all.includes(q)) return 220;
+
+  // Multi-word AND matching
+  const words = q.split(/\s+/).filter(Boolean);
+  if (words.length > 1 && words.every((w) => all.includes(w))) {
+    const titleHits = words.filter((w) => title.includes(w)).length;
+    return 180 + titleHits * 90;
+  }
+  return 0;
+}
 
 export function CommandPalette() {
   const { searchOpen, setSearchOpen, settings, updateSettings } = useApp();
   const router = useRouter();
+  const [query, setQuery] = useState('');
+  const [kindFilter, setKindFilter] = useState<string>('All');
   const [surahs, setSurahs] = useState<SurahMeta[]>([]);
+  const [recents, setRecents] = useState<string[]>([]);
 
   useEffect(() => {
-    if (searchOpen && surahs.length === 0) {
+    if (!searchOpen) return;
+    try {
+      setRecents(JSON.parse(window.localStorage.getItem(RECENT_KEY) || '[]'));
+    } catch {
+      setRecents([]);
+    }
+    if (surahs.length === 0) {
       fetchSurahMeta().then(setSurahs).catch(() => {});
     }
   }, [searchOpen, surahs.length]);
 
+  useEffect(() => {
+    if (!searchOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSearchOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [searchOpen, setSearchOpen]);
+
+  const recordRecent = (qStr: string) => {
+    const clean = qStr.trim();
+    if (clean.length < 2) return;
+    setRecents((prev) => {
+      const next = [clean, ...prev.filter((x) => x.toLowerCase() !== clean.toLowerCase())].slice(0, 8);
+      try {
+        window.localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
+
+  const entries = useMemo<SearchEntry[]>(() => {
+    const go = (href: string, term?: string) => {
+      if (term) recordRecent(term);
+      setSearchOpen(false);
+      router.push(href);
+    };
+
+    const pages: SearchEntry[] = [
+      { id: 'p-home', kind: 'Page', title: 'Today', subtitle: 'Daily dashboard, Daily Ayah & Hadith', searchText: 'today home dashboard daily ayah hadith', action: () => go('/', 'Today') },
+      { id: 'p-salah', kind: 'Page', title: 'Salah', subtitle: 'Prayer times, 4-Madhhab filter, Qibla & Qaza', searchText: 'salah prayer times qaza qibla hanafi shafi maliki hanbali isha witr', action: () => go('/salah', 'Salah') },
+      { id: 'p-quran', kind: 'Page', title: 'Al-Qur’an', subtitle: '114 Surahs, Uthmani & Indo-Pak, Mushaf, Tajweed & Tafsirs', searchText: 'quran surah ayah mushaf tafsir tajweed indopak uthmani', action: () => go('/quran', 'Al-Qur’an') },
+      { id: 'p-qiraat', kind: 'Page', title: 'Qira’at & Talaffuz', subtitle: '17 Makharij, Tajweed rules, 10 Qira’at & voice mirror', searchText: 'qiraat qirah talaffuz makharij tajweed sujud tilawah pronunciation', action: () => go('/qiraat', 'Qira’at') },
+      { id: 'p-masail', kind: 'Page', title: 'Masail of Deen', subtitle: 'Verified Fiqh Q&A with 4-Madhhab comparisons', searchText: 'masail fiqh rulings wudu zakat riba travel qasr janazah', action: () => go('/masail', 'Masail') },
+      { id: 'p-dhikr', kind: 'Page', title: 'Adhkar & Tasbih', subtitle: 'Soothing ripple counter, Arabic roots & perspectives', searchText: 'adhkar dhikr tasbih counter istighfar', action: () => go('/dhikr', 'Adhkar') },
+      { id: 'p-duas', kind: 'Page', title: 'Duas', subtitle: 'Rizq, Beauty, Noor, 40 Rabbana & Hisn al-Muslim', searchText: 'duas supplications rizq noor beauty height rabbana hisn', action: () => go('/duas', 'Duas') },
+      { id: 'p-hadith', kind: 'Page', title: 'Hadith Library', subtitle: '37,000+ offline narrations & explained collections', searchText: 'hadith bukhari muslim riyad salihin tirmidhi', action: () => go('/hadith', 'Hadith') },
+      { id: 'p-names', kind: 'Page', title: '99 Names of Allah', subtitle: 'Asma al-Husna with meanings & counter', searchText: '99 names asma husna allah', action: () => go('/names', '99 Names') },
+      { id: 'p-cal', kind: 'Page', title: 'Calendar & Fasts', subtitle: 'Hijri calendar, Ramadan, Sha’ban & special adhkar', searchText: 'calendar hijri fast ramadan shawwal shaban', action: () => go('/calendar', 'Calendar') },
+      { id: 'p-topics', kind: 'Page', title: 'Deen & Life', subtitle: '81 deep offline chapters across life, creed & ethics', searchText: 'topics deen life marriage jinn angels jannah afterlife bioethics', action: () => go('/topics', 'Deen & Life') },
+      { id: 'p-knowledge', kind: 'Page', title: 'History & Zero-to-Alim', subtitle: '54 chapters: Seerah, Empires, 24 Fallacies & Alim track', searchText: 'history seerah caliphates fallacies zero to alim comparative religion', action: () => go('/knowledge', 'History & Deen') },
+      ...(settings.showWomensFiqh !== false
+        ? [{ id: 'p-purity', kind: 'Page' as const, title: 'Purity & Women', subtitle: 'Hayd, Nifas, pain relief & pregnancy guide', searchText: 'purity women period hayd nifas pregnancy pain relief', action: () => go('/purity', 'Purity') }]
+        : []),
+      { id: 'p-tasks', kind: 'Page', title: 'Daily Tasks', subtitle: 'Salah-window planner & opaque Focus Studio', searchText: 'tasks focus timer planner', action: () => go('/tasks', 'Tasks') },
+      { id: 'p-muh', kind: 'Page', title: 'Muhasabah & Akhlaq', subtitle: 'Private self-reflection & character log', searchText: 'muhasabah akhlaq reflection journal', action: () => go('/muhasabah', 'Muhasabah') },
+      { id: 'p-sak', kind: 'Page', title: 'Sakinah', subtitle: 'Slow breathing & calm reflection', searchText: 'sakinah breathing calm anxiety', action: () => go('/sakinah', 'Sakinah') },
+      { id: 'p-prog', kind: 'Page', title: 'Progress & Analytics', subtitle: '365-day heatmap, streaks & yearly trends', searchText: 'progress analytics heatmap streak stats', action: () => go('/progress', 'Progress') },
+      { id: 'p-set', kind: 'Page', title: 'Settings', subtitle: 'Themes, fonts, ink colors, updates, alerts & backups', searchText: 'settings theme baby pink font color update version gender notification vibration', action: () => go('/settings', 'Settings') },
+    ];
+
+    const surahItems: SearchEntry[] = surahs.map((s) => ({
+      id: `s-${s.id}`,
+      kind: 'Surah',
+      title: `${s.id}. ${s.nameSimple}`,
+      subtitle: `${s.englishTitle} · ${s.versesCount} ayahs`,
+      badge: s.nameArabic,
+      searchText: `${s.id} surah ${s.nameSimple} ${s.englishTitle} ${s.nameArabic}`,
+      action: () => go(`/quran?surah=${s.id}`, s.nameSimple),
+    }));
+
+    const allDuas = [...CURATED_DUAS, ...RABBANA_DUAS, ...EXTRA_SAHIH_DUAS];
+    const duaItems: SearchEntry[] = allDuas.map((d) => ({
+      id: `d-${d.id}`,
+      kind: 'Dua',
+      title: d.title,
+      subtitle: `${d.categoryName} · ${d.sourceReference}`,
+      searchText: `${d.title} ${d.categoryName} ${d.transliteration} ${d.translation} ${d.sourceReference}`,
+      action: () => go(`/duas?q=${encodeURIComponent(d.title.slice(0, 26))}`, d.title),
+    }));
+
+    const dhikrItems: SearchEntry[] = ADHKAR_LIBRARY.map((d) => ({
+      id: `dh-${d.id}`,
+      kind: 'Adhkar',
+      title: d.transliteration,
+      subtitle: d.benefitsCategory,
+      badge: d.rootLetters,
+      searchText: `${d.transliteration} ${d.translation} ${d.benefitsCategory} ${d.rootLetters}`,
+      action: () => go(`/dhikr?id=${d.id}`, d.transliteration),
+    }));
+
+    const nameItems: SearchEntry[] = ASMA_AL_HUSNA.map((n) => ({
+      id: `n-${n.num}`,
+      kind: '99 Names',
+      title: `${n.num}. ${n.en} — ${n.meaning}`,
+      subtitle: n.cat,
+      badge: n.ar,
+      searchText: `${n.num} ${n.en} ${n.meaning} ${n.cat} ${n.callUpon} ${n.ar}`,
+      action: () => go(`/names?q=${encodeURIComponent(n.en)}`, n.en),
+    }));
+
+    const topicItems: SearchEntry[] = DEEN_TOPICS.map((t) => ({
+      id: `t-${t.id}`,
+      kind: 'Topic',
+      title: t.title,
+      subtitle: t.category,
+      badge: t.arabicTitle,
+      searchText: `${t.title} ${t.tagline} ${t.category} ${t.arabicTitle}`,
+      action: () => go('/topics', t.title),
+    }));
+
+    const sitItems: SearchEntry[] = LIFE_SITUATIONS.map((sit) => ({
+      id: `sit-${sit.id}`,
+      kind: 'Situation',
+      title: sit.label,
+      subtitle: sit.prompt,
+      searchText: `${sit.label} ${sit.prompt}`,
+      action: () => go(`/dhikr?situation=${sit.id}`, sit.label),
+    }));
+
+    const locItems: SearchEntry[] = PRESET_LOCATIONS.map((loc) => ({
+      id: `loc-${loc.label}`,
+      kind: 'Location',
+      title: loc.label,
+      subtitle: `${loc.lat.toFixed(2)}°, ${loc.lon.toFixed(2)}°`,
+      searchText: `location city ${loc.label}`,
+      action: () => {
+        recordRecent(loc.label);
+        updateSettings({ ...settings, location: { ...loc, updatedAt: new Date().toISOString() } });
+        setSearchOpen(false);
+      },
+    }));
+
+    return [...pages, ...surahItems, ...duaItems, ...dhikrItems, ...nameItems, ...topicItems, ...sitItems, ...locItems];
+  }, [router, setSearchOpen, settings, surahs, updateSettings]);
+
+  const ranked = useMemo(() => {
+    const pool = kindFilter === 'All' ? entries : entries.filter((e) => e.kind === kindFilter);
+    if (!query.trim()) {
+      return pool.filter((e) => e.kind === 'Page').slice(0, 12);
+    }
+    return pool
+      .map((e) => ({ entry: e, score: scoreMatch(e, query) }))
+      .filter((x) => x.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 40)
+      .map((x) => x.entry);
+  }, [entries, kindFilter, query]);
+
   if (!searchOpen) return null;
 
-  const go = (href: string) => {
-    setSearchOpen(false);
-    router.push(href);
-  };
+  const kinds = ['All', 'Page', 'Surah', 'Dua', 'Adhkar', '99 Names', 'Topic', 'Situation', 'Location'];
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-void/70 px-4 pt-[12vh] backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-start justify-center px-3 pt-[10vh] backdrop-blur-md sm:px-4"
+      style={{ backgroundColor: 'rgb(var(--bg-rgb) / 0.82)' }}
       onClick={() => setSearchOpen(false)}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Search أَلِيشَا"
         data-lenis-prevent
-        className="w-full max-w-xl overflow-hidden rounded-2xl border border-hairline/80 bg-surface shadow-dock"
+        className="w-full max-w-2xl overflow-hidden rounded-2xl border border-hairline/85 shadow-dock"
+        style={{ backgroundColor: 'rgb(var(--surface-rgb))' }}
         onClick={(e) => e.stopPropagation()}
       >
-        <Command label="Search أَلِيشَا" className="flex flex-col">
-          <div className="flex items-center gap-3 border-b border-hairline/60 px-4 py-3">
-            <Search className="h-4 w-4 text-brass" />
-            <Command.Input
-              autoFocus
-              placeholder="Search surahs, adhkar, life situations, duas, pages..."
-              className="w-full bg-transparent text-sm text-ivory placeholder:text-subtle focus:outline-none"
-            />
+        <div className="flex items-center gap-3 border-b border-hairline/60 px-4 py-3">
+          <Search className="h-4 w-4 shrink-0 text-brass" />
+          <input
+            id="cmd-search-input"
+            name="cmd-search-input"
+            autoFocus
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && ranked.length > 0) {
+                recordRecent(query);
+                ranked[0].action();
+              }
+            }}
+            placeholder="Search anything — best matches appear right on top…"
+            className="w-full bg-transparent text-sm text-ivory placeholder:text-subtle focus:outline-none"
+          />
+          {query && (
             <button
-              onClick={() => setSearchOpen(false)}
-              className="rounded-full p-1 text-muted hover:bg-raised hover:text-ivory"
-              aria-label="Close search"
+              type="button"
+              onClick={() => setQuery('')}
+              className="rounded-full px-2 py-0.5 text-[11px] text-muted hover:text-ivory"
             >
-              <X className="h-4 w-4" />
+              Clear
             </button>
-          </div>
+          )}
+          <button
+            type="button"
+            onClick={() => setSearchOpen(false)}
+            className="rounded-full p-1 text-muted hover:bg-raised hover:text-ivory"
+            aria-label="Close search"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
 
-          <Command.List data-lenis-prevent className="max-h-[60vh] overflow-y-auto overscroll-contain p-2 text-sm">
-            <Command.Empty className="py-10 text-center text-muted">
-              No matching result found.
-            </Command.Empty>
-
-            <Command.Group
-              heading="Pages"
-              className="px-2 pb-1 pt-2 text-[11px] font-medium uppercase tracking-wider text-subtle"
+        {/* Category Filter Chips */}
+        <div className="no-scrollbar flex gap-1.5 overflow-x-auto border-b border-hairline/45 px-3 py-2">
+          {kinds.map((k) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setKindFilter(k)}
+              className={cn(
+                'shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors',
+                kindFilter === k
+                  ? 'border-brass bg-brass text-brass-contrast font-semibold'
+                  : 'border-hairline/70 text-muted hover:text-ivory'
+              )}
             >
-              {[
-                { label: 'Today', href: '/', icon: Sun },
-                { label: 'Salah & Mawqit', href: '/salah', icon: Compass },
-                { label: 'Al-Qur’an (114 Surahs)', href: '/quran', icon: BookOpen },
-                { label: 'Adhkar & Tasbih', href: '/dhikr', icon: HandHeart },
-                { label: 'Duas (Supplications)', href: '/duas', icon: ScrollText },
-                { label: 'Hadith & Tafsir Library', href: '/hadith', icon: Scale },
-                { label: '99 Names of Allah (Asma al-Husna)', href: '/names', icon: MoonStar },
-                { label: 'Hijri Calendar & Fast Tracker', href: '/calendar', icon: CalendarDays },
-                { label: 'Deen & Life Topics (Marriage, Jinn, Jannah, Afterlife)', href: '/topics', icon: Layers },
-                { label: 'History & Foundations of Islam (10 Chapters)', href: '/knowledge', icon: Landmark },
-                { label: 'Women’s Purity, Hayd, Nifas & Pain Duas', href: '/purity', icon: Droplets },
-                { label: 'Daily Tasks', href: '/tasks', icon: ListChecks },
-                { label: 'Muhasabah & Akhlaq', href: '/muhasabah', icon: HeartHandshake },
-                { label: 'Sakinah (Breathing & Tadabbur)', href: '/sakinah', icon: Wind },
-                { label: 'Progress', href: '/progress', icon: TrendingUp },
-                { label: 'Settings', href: '/settings', icon: Settings },
-              ].map((p) => {
-                const Icon = p.icon;
-                return (
-                  <Command.Item
-                    key={p.href}
-                    value={`page ${p.label}`}
-                    onSelect={() => go(p.href)}
-                    className="flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-ivory data-[selected=true]:bg-raised data-[selected=true]:text-brass"
-                  >
-                    <Icon className="h-4 w-4 opacity-80" />
-                    <span>{p.label}</span>
-                  </Command.Item>
-                );
-              })}
-            </Command.Group>
+              {k}
+            </button>
+          ))}
+        </div>
 
-            <Command.Group
-              heading="Deen & Life Topics"
-              className="px-2 pb-1 pt-3 text-[11px] font-medium uppercase tracking-wider text-subtle"
-            >
-              {DEEN_TOPICS.map((tp) => (
-                <Command.Item
-                  key={tp.id}
-                  value={`topic ${tp.title} ${tp.tagline} ${tp.category}`}
-                  onSelect={() => go('/topics')}
-                  className="flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-ivory data-[selected=true]:bg-raised"
-                >
-                  <div className="min-w-0 pr-3">
-                    <div className="break-words font-medium leading-snug">{tp.title}</div>
-                    <div className="break-words text-xs text-muted">{tp.category}</div>
-                  </div>
-                  <span className="shrink-0 font-arabic text-base text-brass">{tp.arabicTitle}</span>
-                </Command.Item>
-              ))}
-            </Command.Group>
-
-            <Command.Group
-              heading="Life Situations"
-              className="px-2 pb-1 pt-3 text-[11px] font-medium uppercase tracking-wider text-subtle"
-            >
-              {LIFE_SITUATIONS.map((sit) => (
-                <Command.Item
-                  key={sit.id}
-                  value={`situation ${sit.label} ${sit.prompt}`}
-                  onSelect={() => go(`/dhikr?situation=${sit.id}`)}
-                  className="flex cursor-pointer flex-col items-start rounded-xl px-3 py-2 text-ivory data-[selected=true]:bg-raised"
-                >
-                  <span className="font-medium text-ivory">{sit.label}</span>
-                  <span className="text-xs text-muted">{sit.prompt}</span>
-                </Command.Item>
-              ))}
-            </Command.Group>
-
-            <Command.Group
-              heading="Adhkar & Root Insights"
-              className="px-2 pb-1 pt-3 text-[11px] font-medium uppercase tracking-wider text-subtle"
-            >
-              {ADHKAR_LIBRARY.map((d) => (
-                <Command.Item
-                  key={d.id}
-                  value={`dhikr ${d.transliteration} ${d.translation} ${d.rootLetters} ${d.benefitsCategory}`}
-                  onSelect={() => go(`/dhikr?id=${d.id}`)}
-                  className="flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-ivory data-[selected=true]:bg-raised"
-                >
-                  <div className="min-w-0 pr-3">
-                    <div className="break-words font-medium leading-snug">{d.transliteration}</div>
-                    <div className="break-words text-xs text-muted">{d.benefitsCategory}</div>
-                  </div>
-                  <span className="shrink-0 font-mono text-[11px] text-brass">
-                    {d.rootLetters}
-                  </span>
-                </Command.Item>
-              ))}
-            </Command.Group>
-
-            <Command.Group
-              heading="99 Names of Allah"
-              className="px-2 pb-1 pt-3 text-[11px] font-medium uppercase tracking-wider text-subtle"
-            >
-              {ASMA_AL_HUSNA.map((n) => (
-                <Command.Item
-                  key={n.num}
-                  value={`name ${n.num} ${n.en} ${n.meaning} ${n.cat} ${n.callUpon}`}
-                  onSelect={() => go(`/names?q=${encodeURIComponent(n.en)}`)}
-                  className="flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-ivory data-[selected=true]:bg-raised"
-                >
-                  <div className="min-w-0 pr-3">
-                    <div className="break-words font-medium leading-snug">
-                      {n.num}. {n.en} — {n.meaning}
-                    </div>
-                  </div>
-                  <span className="shrink-0 font-arabic text-base text-brass">{n.ar}</span>
-                </Command.Item>
-              ))}
-            </Command.Group>
-
-            <Command.Group
-              heading="Quick Locations"
-              className="px-2 pb-1 pt-3 text-[11px] font-medium uppercase tracking-wider text-subtle"
-            >
-              {PRESET_LOCATIONS.slice(0, 4).map((loc) => (
-                <Command.Item
-                  key={loc.label}
-                  value={`location ${loc.label}`}
-                  onSelect={() => {
-                    updateSettings({ ...settings, location: { ...loc, updatedAt: new Date().toISOString() } });
-                    setSearchOpen(false);
+        <div data-lenis-prevent className="max-h-[60vh] overflow-y-auto overscroll-contain p-2.5 text-sm">
+          {/* Persistent Recent Searches */}
+          {!query.trim() && recents.length > 0 && (
+            <div className="mb-3 px-1">
+              <div className="mb-1.5 flex items-center justify-between text-[10.5px] font-mono uppercase tracking-wider text-subtle">
+                <span className="inline-flex items-center gap-1">
+                  <Clock className="h-3 w-3" /> Recent Searches
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setRecents([]);
+                    try { window.localStorage.removeItem(RECENT_KEY); } catch {}
                   }}
-                  className="flex cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-ivory data-[selected=true]:bg-raised"
+                  className="inline-flex items-center gap-1 text-[10px] hover:text-danger"
                 >
-                  <MapPin className="h-3.5 w-3.5 text-brass" />
-                  <span>{loc.label}</span>
-                </Command.Item>
-              ))}
-            </Command.Group>
-
-            {surahs.length > 0 && (
-              <Command.Group
-                heading="Al-Qur’an (114 Surahs)"
-                className="px-2 pb-1 pt-3 text-[11px] font-medium uppercase tracking-wider text-subtle"
-              >
-                {surahs.map((s) => (
-                  <Command.Item
-                    key={s.id}
-                    value={`surah ${s.id} ${s.nameSimple} ${s.englishTitle} ${s.nameArabic}`}
-                    onSelect={() => go(`/quran?surah=${s.id}`)}
-                    className="flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-ivory data-[selected=true]:bg-raised"
+                  <Trash2 className="h-3 w-3" /> Clear
+                </button>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {recents.map((r) => (
+                  <button
+                    key={r}
+                    type="button"
+                    onClick={() => setQuery(r)}
+                    className="rounded-full border border-hairline bg-raised/70 px-3 py-1 text-xs text-ivory transition-colors hover:border-brass/60 hover:text-brass"
                   >
-                    <div className="flex items-center gap-3">
-                      <span className="w-7 font-mono text-xs text-muted">{s.id}</span>
-                      <div>
-                        <div className="font-medium">{s.nameSimple}</div>
-                        <div className="text-xs text-muted">
-                          {s.englishTitle} · {s.versesCount} verses
-                        </div>
-                      </div>
-                    </div>
-                    <span className="font-arabic text-base text-brass">{s.nameArabic}</span>
-                  </Command.Item>
+                    {r}
+                  </button>
                 ))}
-              </Command.Group>
-            )}
+              </div>
+            </div>
+          )}
 
-            <Command.Group
-              heading="Duas"
-              className="px-2 pb-1 pt-3 text-[11px] font-medium uppercase tracking-wider text-subtle"
-            >
-              {CURATED_DUAS.slice(0, 20).map((d) => (
-                <Command.Item
-                  key={d.id}
-                  value={`dua ${d.title} ${d.translation} ${d.categoryName}`}
-                  onSelect={() => go(`/duas?q=${encodeURIComponent(d.title.slice(0, 24))}`)}
-                  className="flex cursor-pointer flex-col items-start rounded-xl px-3 py-2 text-ivory data-[selected=true]:bg-raised"
+          {query.trim() && (
+            <div className="mb-1 px-2 text-[10.5px] font-mono uppercase tracking-wider text-brass">
+              Top Matches ({ranked.length})
+            </div>
+          )}
+
+          {ranked.length === 0 ? (
+            <div className="py-10 text-center text-muted">No matching results found.</div>
+          ) : (
+            <div className="space-y-0.5">
+              {ranked.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    if (query.trim()) recordRecent(query);
+                    item.action();
+                  }}
+                  className="flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-raised"
                 >
-                  <span className="font-medium">{d.title}</span>
-                  <span className="text-xs text-muted">{d.sourceReference}</span>
-                </Command.Item>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-medium text-ivory">{item.title}</span>
+                      <span className="rounded-full border border-hairline/70 px-2 py-0.5 font-mono text-[9.5px] uppercase text-subtle">
+                        {item.kind}
+                      </span>
+                    </div>
+                    <div className="mt-0.5 text-xs text-muted">{item.subtitle}</div>
+                  </div>
+                  {item.badge && (
+                    <span className="shrink-0 font-arabic text-base text-brass">{item.badge}</span>
+                  )}
+                </button>
               ))}
-            </Command.Group>
-          </Command.List>
-        </Command>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

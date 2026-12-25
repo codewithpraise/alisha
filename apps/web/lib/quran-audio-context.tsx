@@ -17,7 +17,7 @@ import {
   saveSettings,
 } from './storage';
 import { getDateKey } from './utils';
-import { stopNativeMedia, syncNativeMedia } from './native-bridge';
+import { setNativeKeepScreenOn, stopNativeMedia, syncNativeMedia } from './native-bridge';
 import type { AudioRangeRequest, ReciterOption } from './types';
 
 export type LoopMode = 'off' | 'ayah' | 'range' | 'surah';
@@ -315,6 +315,50 @@ export function QuranAudioProvider({ children }: { children: React.ReactNode }) 
     if (isOpen) updateRecitationMediaSession(true);
   }, [isOpen, surah, surahName, currentAyah, reciterId, isPlaying, contextLabel, speed, updateRecitationMediaSession]);
 
+  // Keep screen awake strictly while Al-Qur'an recitation is actively playing (Web WakeLock + Android FLAG_KEEP_SCREEN_ON)
+  useEffect(() => {
+    const shouldHold = isOpen && isPlaying && loadSettings().audio.keepScreenOn !== false;
+    setNativeKeepScreenOn(shouldHold);
+
+    let sentinel: { release?: () => Promise<void> } | null = null;
+    let cancelled = false;
+
+    const acquire = async () => {
+      if (!shouldHold || cancelled) return;
+      try {
+        const nav = navigator as Navigator & {
+          wakeLock?: { request: (type: 'screen') => Promise<{ release: () => Promise<void> }> };
+        };
+        if (nav.wakeLock && !document.hidden) {
+          sentinel = await nav.wakeLock.request('screen');
+        }
+      } catch {
+        // unsupported or battery saver refused
+      }
+    };
+
+    const onVis = () => {
+      if (document.hidden) {
+        sentinel?.release?.().catch(() => {});
+        sentinel = null;
+      } else if (shouldHold) {
+        acquire();
+      }
+    };
+
+    if (shouldHold) {
+      acquire();
+      document.addEventListener('visibilitychange', onVis);
+    }
+
+    return () => {
+      cancelled = true;
+      document.removeEventListener('visibilitychange', onVis);
+      sentinel?.release?.().catch(() => {});
+      setNativeKeepScreenOn(false);
+    };
+  }, [isOpen, isPlaying]);
+
   // Attach core audio element listeners
   useEffect(() => {
     const audio = new Audio();
@@ -327,24 +371,36 @@ export function QuranAudioProvider({ children }: { children: React.ReactNode }) 
       setIsLoading(false);
       updateRecitationMediaSession(true);
     };
+    const handleDurationChange = () => {
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        setDuration(audio.duration);
+        updateRecitationMediaSession(true);
+      }
+    };
     const handleTime = () => {
-      setCurrentTime(audio.currentTime || 0);
+      const ct = audio.currentTime || 0;
+      const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+      setCurrentTime(ct);
+      if (dur > 0) setDuration((prev) => (prev > 0 ? prev : dur));
       if (
         typeof navigator !== 'undefined' &&
         'mediaSession' in navigator &&
         typeof navigator.mediaSession.setPositionState === 'function' &&
-        Number.isFinite(audio.duration) &&
-        audio.duration > 0
+        dur > 0
       ) {
         try {
           navigator.mediaSession.setPositionState({
-            duration: audio.duration,
+            duration: dur,
             playbackRate: audio.playbackRate || 1,
-            position: Math.min(audio.duration, Math.max(0, audio.currentTime)),
+            position: Math.min(dur, Math.max(0, ct)),
           });
         } catch {
           // ignore
         }
+      }
+      // Keep native Android lock-screen progress bar in sync (duration + elapsed timestamp)
+      if (dur > 0 && Date.now() - lastMediaSyncRef.current > 1500) {
+        updateRecitationMediaSession(true);
       }
     };
     const handleError = () => {
@@ -480,7 +536,13 @@ export function QuranAudioProvider({ children }: { children: React.ReactNode }) 
       }
     };
 
+    const handleSeek = () => updateRecitationMediaSession(true);
+    const handlePlay = () => updateRecitationMediaSession(true);
     audio.addEventListener('loadedmetadata', handleLoaded);
+    audio.addEventListener('durationchange', handleDurationChange);
+    audio.addEventListener('canplay', handleDurationChange);
+    audio.addEventListener('play', handlePlay);
+    audio.addEventListener('seeked', handleSeek);
     audio.addEventListener('timeupdate', handleTime);
     audio.addEventListener('ended', handleEnded);
     audio.addEventListener('error', handleError);
@@ -598,7 +660,8 @@ export function QuranAudioProvider({ children }: { children: React.ReactNode }) 
     const safe = Math.max(0, Math.min(audio.duration || 0, seconds));
     audio.currentTime = safe;
     setCurrentTime(safe);
-  }, []);
+    updateRecitationMediaSession(true);
+  }, [updateRecitationMediaSession]);
 
   const setReciterById = useCallback(
     (id: string) => {

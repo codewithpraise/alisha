@@ -1,10 +1,12 @@
-const SHELL_CACHE = 'alisha-shell-v9';
-const DATA_CACHE = 'alisha-data-v9';
+const SHELL_CACHE = 'alisha-shell-v10';
+const DATA_CACHE = 'alisha-data-v10';
 
 const APP_SHELL = [
   '/',
   '/salah/',
   '/quran/',
+  '/qiraat/',
+  '/masail/',
   '/dhikr/',
   '/duas/',
   '/hadith/',

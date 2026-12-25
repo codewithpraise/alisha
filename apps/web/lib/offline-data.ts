@@ -2,6 +2,7 @@ import type { AyahItem, SurahMeta } from './types';
 
 let metaCache: SurahMeta[] | null = null;
 const surahCache = new Map<number, AyahItem[]>();
+const indopakCache = new Map<number, string[]>();
 const tajweedCache = new Map<number, Record<string, string>>();
 const tafsirCache = new Map<string, Record<string, string>>();
 const hadithCache = new Map<string, HadithCollectionData>();
@@ -57,6 +58,19 @@ export async function fetchSurahVerses(surah: number): Promise<AyahItem[]> {
   const data = (await res.json()) as AyahItem[];
   surahCache.set(surah, data);
   return data;
+}
+
+export async function fetchIndopakSurah(surah: number): Promise<string[]> {
+  if (indopakCache.has(surah)) return indopakCache.get(surah)!;
+  try {
+    const res = await fetch(`/data/quran/indopak/${surah}.json`);
+    if (!res.ok) return [];
+    const data = (await res.json()) as string[];
+    indopakCache.set(surah, data);
+    return data;
+  } catch {
+    return [];
+  }
 }
 
 export async function fetchTajweedSurah(surah: number): Promise<Record<string, string>> {

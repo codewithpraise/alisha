@@ -1,0 +1,272 @@
+[
+  {
+    "id": "m-taharah-01",
+    "cat": "Taharah & Wudu",
+    "q": "What are the obligatory (Fard) acts of Wudu?",
+    "hanafi": "Four acts: (1) washing the entire face (hairline to chin, ear to ear), (2) both arms including elbows, (3) wiping at least one-quarter of the head (masah), and (4) washing both feet including ankles.",
+    "other": "Shafi’i & Hanbali add niyyah (intention) and tartib (sequence); Hanbali adds muwalah (continuity) & washing mouth/nose; Maliki adds niyyah, dalk (rubbing), muwalah & full-head wipe.",
+    "proof": "Qur’an 5:6",
+    "grade": "Mutawatir (Qur’an)"
+  },
+  {
+    "id": "m-taharah-02",
+    "cat": "Taharah & Wudu",
+    "q": "Does bleeding or laughing aloud in Salah break Wudu?",
+    "hanafi": "Flowing blood/pus exiting a wound breaks Wudu; audible laughter (qahqahah) inside a bowing/prostrating Salah breaks both Salah and Wudu. Smiling silently breaks neither.",
+    "other": "Shafi’i, Maliki & Hanbali generally do not count bleeding or laughter as breaking Wudu (though audible laughter breaks the Salah itself).",
+    "proof": "Classical 4-Madhhab Ikhtilaf · Sunan ad-Daraqutni",
+    "grade": "Ikhtilaf (Documented)"
+  },
+  {
+    "id": "m-taharah-03",
+    "cat": "Taharah & Wudu",
+    "q": "What are the Fard acts of Ghusl (ritual bath)?",
+    "hanafi": "Three acts: (1) rinsing the entire mouth thoroughly (madmadah), (2) sniffing water cleanly into the nose (istinshaq), and (3) washing the entire outer body leaving not a single dry spot.",
+    "other": "Shafi’i & Maliki require intention (niyyah) and washing the whole body (mouth/nose are Sunnah in Shafi’i/Maliki, Fard in Hanafi/Hanbali).",
+    "proof": "Qur’an 5:6 · Sahih al-Bukhari 248",
+    "grade": "Sahih"
+  },
+  {
+    "id": "m-taharah-04",
+    "cat": "Taharah & Wudu",
+    "q": "Does nail polish or heavy waterproof gel block Wudu and Ghusl?",
+    "hanafi": "Yes — any solid barrier preventing water from touching the nail plate renders Wudu/Ghusl incomplete until removed. Henna (mehndi) stains the nail without forming a barrier, so it is completely fine.",
+    "other": "Consensus across Hanafi, Shafi’i, Maliki, and Hanbali schools regarding impermeable layers.",
+    "proof": "Qur’an 5:6 · Sahih Muslim 243",
+    "grade": "Consensus"
+  },
+  {
+    "id": "m-taharah-05",
+    "cat": "Taharah & Wudu",
+    "q": "When is Tayammum (dry purification) valid instead of water?",
+    "hanafi": "When clean water is unavailable within ~1 mile (1.6 km), or using water risks real illness, severe harm, or worsening recovery, or missing a non-recoverable prayer (Eid/Janazah).",
+    "other": "All four madhhabs permit Tayammum for genuine lack of water or medical harm using clean earth/dust/stone surfaces.",
+    "proof": "Qur’an 4:43 · 5:6 · Sahih al-Bukhari 335",
+    "grade": "Mutawatir (Qur’an)"
+  },
+  {
+    "id": "m-salah-01",
+    "cat": "Salah",
+    "q": "Until when are Isha and Witr valid? Does Isha end at midnight?",
+    "hanafi": "Preferred time ends at Islamic midnight (halfway between Maghrib and Fajr); delaying past midnight without excuse is Makruh, YET BOTH Isha and Wajib Witr remain valid ada’ until true dawn (Subh Sadiq / Fajr).",
+    "other": "Shafi’i, Maliki & Hanbali set preferred Isha end at 1/3 night (or 1/2 night), while agreeing across all 4 schools that validity extends until Fajr enters.",
+    "proof": "Sahih Muslim 681 · Sunan Abi Dawud 1418 · Jami’ at-Tirmidhi 452",
+    "grade": "Sahih"
+  },
+  {
+    "id": "m-salah-02",
+    "cat": "Salah",
+    "q": "What is the exact Hanafi ruling on Witr prayer?",
+    "hanafi": "Witr is Wajib (3 connected rak’ahs with ONE salam, Tashahhud after 2nd, and Du’a Qunut in the 3rd before ruku’). If missed, it must be made up as Qaza.",
+    "other": "Shafi’i, Maliki & Hanbali hold Witr as Sunnah Mu’akkadah (commonly 2+1 or odd counts, Qunut after ruku’ in Shafi’i/Hanbali).",
+    "proof": "Sunan Abi Dawud 1418 · 1427",
+    "grade": "Sahih / Ikhtilaf"
+  },
+  {
+    "id": "m-salah-03",
+    "cat": "Salah",
+    "q": "If a follower (muqtadi) prays behind an Imam in Hanafi fiqh, do they recite Al-Fatihah?",
+    "hanafi": "No — the muqtadi remains silent and listens to the Imam’s recitation in both loud and silent prayers (based on Qur’an 7:204 and Sahih Muslim 404).",
+    "other": "Shafi’i requires Al-Fatihah in every rak’ah even behind an Imam; Maliki & Hanbali differentiate loud vs silent prayers. Respecting one’s followed school preserves unity.",
+    "proof": "Qur’an 7:204 · Sahih Muslim 404 · Sahih al-Bukhari 756",
+    "grade": "Ikhtilaf (Documented)"
+  },
+  {
+    "id": "m-salah-04",
+    "cat": "Salah",
+    "q": "How does Sajdah as-Sahw (prostration of forgetfulness) work?",
+    "hanafi": "When omitting a Wajib act or delaying a Fard/Wajib, perform ONE salam to the right at the end of the final Tashahhud, make 2 prostrations, then repeat Tashahhud, Durood, Du’a, and finish with both salams.",
+    "other": "Shafi’i performs 2 prostrations before salam; Maliki distinguishes omission (before) vs addition (after); Hanbali mostly before salam.",
+    "proof": "Sahih al-Bukhari 1224 · Sahih Muslim 572",
+    "grade": "Sahih"
+  },
+  {
+    "id": "m-salah-05",
+    "cat": "Salah",
+    "q": "When does Asr time begin in Hanafi vs Shafi’i/Maliki/Hanbali fiqh?",
+    "hanafi": "Imam Abu Hanifa held Asr enters when an object’s shadow equals TWICE its height plus noon shadow (Mithlayn). Note: Imam Abu Yusuf & Muhammad (Sahibayn) agreed with 1× shadow.",
+    "other": "Shafi’i, Maliki & Hanbali calculate Asr when shadow equals ONCE its height plus noon shadow (Mithl).",
+    "proof": "Sahih al-Bukhari 547 · Classical 4-Madhhab Usul",
+    "grade": "Ikhtilaf (Documented)"
+  },
+  {
+    "id": "m-salah-06",
+    "cat": "Salah",
+    "q": "What are the three strictly forbidden (Makruh Tahrimi / Haram) times for Salah?",
+    "hanafi": "(1) Actual sunrise (~15–20m until Ishraq clears), (2) Solar zenith/Istiwa’ (~10m before Dhuhr), and (3) Pre-sunset yellowing/Isfirar (~20m before Maghrib). Only TODAY’s Asr Fard may be prayed during Isfirar — zero Nafl or Qaza.",
+    "other": "All four schools recognize these three core forbidden windows (with slight Maliki nuance on exact length).",
+    "proof": "Sahih Muslim 831 · Sahih al-Bukhari 581",
+    "grade": "Sahih"
+  },
+  {
+    "id": "m-salah-07",
+    "cat": "Salah",
+    "q": "When does Qaza become due, and what is the ruling on praying missed years (Qaza-e-Umri)?",
+    "hanafi": "Every deliberately or unintentionally missed Fard prayer (plus Wajib Witr in Hanafi fiqh) must be made up whenever able outside the three forbidden times. Pair steady Qaza with sincere Tawbah.",
+    "other": "Majority (Hanafi, Shafi’i, Maliki, and majority Hanbali) affirm making up missed obligatory prayers.",
+    "proof": "Sahih al-Bukhari 597 · Sahih Muslim 684",
+    "grade": "Sahih"
+  },
+  {
+    "id": "m-fast-01",
+    "cat": "Fasting & Ramadan",
+    "q": "What breaks a fast and what does NOT break a fast?",
+    "hanafi": "Eating/drinking deliberately, smoking/vaping, marital intimacy, vomiting a mouthful deliberately, and starting Hayd/Nifas break the fast. Accidental eating/drinking while genuinely forgetting, brushing with dry miswak, injections/vaccines (modern majority fatwa — non-nutritive), blood tests, and eye drops (Hanafi) do NOT break the fast.",
+    "other": "Shafi’i/Maliki/Hanbali share core rules; consult a local scholar on inhalers & specific medical treatments.",
+    "proof": "Sahih al-Bukhari 1933 · Sahih Muslim 1155",
+    "grade": "Sahih"
+  },
+  {
+    "id": "m-fast-02",
+    "cat": "Fasting & Ramadan",
+    "q": "What is the difference between Qaza, Fidyah, and Kaffarah for missed fasts?",
+    "hanafi": "Qaza = 1 makeup fast for valid excuses (illness, travel, Hayd/Nifas, pregnancy risk). Fidyah = feeding 1 poor person (~1.6–2.25 kg wheat/value) per day ONLY for permanent inability (chronic illness/frail old age). Kaffarah = 60 consecutive days fasting (or feeding 60 needy) for deliberately breaking a Ramadan fast without excuse.",
+    "other": "Shafi’i does not apply Kaffarah to eating deliberately (applies to marital intimacy), whereas Hanafi & Maliki apply Kaffarah to both.",
+    "proof": "Qur’an 2:184–185 · Sahih al-Bukhari 1936",
+    "grade": "Sahih / Ikhtilaf"
+  },
+  {
+    "id": "m-fast-03",
+    "cat": "Fasting & Ramadan",
+    "q": "Must a woman make up fasts missed during Hayd or Nifas?",
+    "hanafi": "Yes — fasts are made up as Qaza later in the year, whereas missed Salah during Hayd/Nifas is completely excused with ZERO Qaza.",
+    "other": "Unanimous consensus (Ijma’) across all four Sunni schools.",
+    "proof": "Sahih al-Bukhari 321 · Sahih Muslim 335",
+    "grade": "Muttafaqun Alayh"
+  },
+  {
+    "id": "m-zakat-01",
+    "cat": "Zakat & Finance",
+    "q": "What is the Zakat Nisab and is gold/silver jewelry zakatable?",
+    "hanafi": "2.5% annually after holding net zakatable wealth above Nisab (612.36 g silver OR 87.48 g gold — silver standard benefits the poor most and is default in Hanafi caution) for one lunar year (Hawl). YES — personal worn gold/silver jewelry IS zakatable in Hanafi fiqh.",
+    "other": "Shafi’i, Maliki & Hanbali generally exempt customary moderate worn jewelry from Zakat.",
+    "proof": "Qur’an 9:60 · Sunan Abi Dawud 1563 · 1573",
+    "grade": "Ikhtilaf (Documented)"
+  },
+  {
+    "id": "m-zakat-02",
+    "cat": "Zakat & Finance",
+    "q": "Why is interest (Riba) strictly forbidden — including bank interest & late-fee loans?",
+    "hanafi": "Guaranteed extra return on a loan regardless of real productive trade is Riba (strictly Haram). Any bank interest accrued accidentally must be donated entirely to charity WITHOUT intending reward (merely disposing of unlawful wealth).",
+    "other": "Unanimous consensus across all four Sunni schools. Consult qualified Islamic finance scholars for mortgages/stocks screening.",
+    "proof": "Qur’an 2:275–279 · Sahih Muslim 1598",
+    "grade": "Mutawatir (Qur’an)"
+  },
+  {
+    "id": "m-zakat-03",
+    "cat": "Zakat & Finance",
+    "q": "Are modern crypto, freelance income, and stocks subject to Zakat?",
+    "hanafi": "Yes — cash balances, trade inventory, liquid investment shares (underlying zakatable assets or market value if active trading), and net freelance savings held past Hawl above Nisab are zakatable at 2.5%.",
+    "other": "Contemporary fiqh councils (AAOIFI, Dar al-Ifta) publish updated calculation formulas per asset class.",
+    "proof": "Qur’an 2:267 · 9:103 · Contemporary Fiqh Councils",
+    "grade": "Study Guide"
+  },
+  {
+    "id": "m-travel-01",
+    "cat": "Travel & Illness",
+    "q": "When does Qasr (shortening 4-rak’ah prayers to 2) apply?",
+    "hanafi": "When traveling ~48 miles (~77.25 km / ~80–88 km in varied classical conversions) outside city limits intending to stay LESS than 15 days at the destination. Qasr is Wajib (mandatory) in Hanafi fiqh — do NOT pray 4 rak’ahs alone while traveling.",
+    "other": "Shafi’i, Maliki & Hanbali set threshold ~80–85 km and stay under 4 full days (excluding arrival/departure), treating Qasr as Sunnah/concession.",
+    "proof": "Qur’an 4:101 · Sahih Muslim 685 · 694",
+    "grade": "Sahih / Ikhtilaf"
+  },
+  {
+    "id": "m-travel-02",
+    "cat": "Travel & Illness",
+    "q": "Can a traveler combine Dhuhr+Asr or Maghrib+Isha?",
+    "hanafi": "In Hanafi fiqh, true combining (Jam’ haqiqi) is permitted only at ‘Arafah and Muzdalifah during Hajj. Elsewhere, travelers perform ‘Jam’ suwari’ (apparent combining): pray Dhuhr at the very end of its window and Asr right after its entry.",
+    "other": "Shafi’i, Maliki & Hanbali permit genuine combining (Jam’ taqdim / ta’khir) during valid travel, rain, or severe hardship.",
+    "proof": "Sahih al-Bukhari 1107 · 1112",
+    "grade": "Ikhtilaf (Documented)"
+  },
+  {
+    "id": "m-women-01",
+    "cat": "Women’s Masail",
+    "q": "What are the Hanafi minimum/maximum days for Hayd, Tuhr, and Nifas?",
+    "hanafi": "Hayd: min 3 full days (72 hrs), max 10 full days (240 hrs). Purity gap (Tuhr) between cycles: min 15 days. Nifas (postpartum): no min, max 40 days. Bleeding outside these limits is Istihada (non-menstrual spotting) — keep praying with fresh Wudu each Salah window.",
+    "other": "Shafi’i: Hayd 1–15 days, Nifas max 60 days; Maliki: up to 15 days; Hanbali: 1–15 days. Note: consult a female Hanafi scholar for complex irregular spotting calculations.",
+    "proof": "Classical Hanafi Fiqh · Sahih al-Bukhari 228 · 306",
+    "grade": "Ikhtilaf (Documented)"
+  },
+  {
+    "id": "m-women-02",
+    "cat": "Women’s Masail",
+    "q": "What worship can a woman perform during Hayd or Nifas?",
+    "hanafi": "Dhikr, Salawat, Istighfar, Duas, listening to Qur’an recitation, giving charity, serving family, and learning Tafsir/Hadith are all fully rewarded. Direct recitation of Qur’an verses with the tongue pauses during Hayd/Nifas in Hanafi fiqh (short ayah-phrased du’as with intention of du’a remain allowed).",
+    "other": "Maliki permits reciting Qur’an orally during Hayd for memorization/teaching; Hanafi allows touching digital phone screens when text is not directly touched skin-to-script.",
+    "proof": "Sunan at-Tirmidhi 131 · Classical 4-Madhhab Nuance",
+    "grade": "Ikhtilaf (Documented)"
+  },
+  {
+    "id": "m-family-01",
+    "cat": "Marriage & Family",
+    "q": "Is a secret nikah without witnesses valid?",
+    "hanafi": "No — every valid nikah requires TWO sane adult Muslim male witnesses (or 1 man + 2 women in Hanafi fiqh) hearing offer and acceptance together in one sitting. Secret marriages invite severe injustice and contradict the Sunnah of open announcement.",
+    "other": "Shafi’i, Maliki & Hanbali additionally require the bride’s Wali (guardian) and 2 upright male witnesses.",
+    "proof": "Sahih al-Bukhari 5167 · Jami’ at-Tirmidhi 1089",
+    "grade": "Sahih"
+  },
+  {
+    "id": "m-family-02",
+    "cat": "Marriage & Family",
+    "q": "Does a forced marriage hold validity in Islam?",
+    "hanafi": "No — free informed consent of BOTH bride and groom is strictly required. When a father forced Khansa bint Khidam (RA) into marriage, the Prophet ﷺ annulled it immediately.",
+    "other": "Unanimous consensus across all four Sunni schools.",
+    "proof": "Sahih al-Bukhari 5138 · 5136",
+    "grade": "Sahih"
+  },
+  {
+    "id": "m-modern-01",
+    "cat": "Modern & Tech",
+    "q": "Is reading Qur’an from a phone without Wudu permissible?",
+    "hanafi": "Touching a physical printed Mushaf without Wudu is impermissible (Qur’an 56:79). Touching a phone screen while Qur’an text appears is permitted by most contemporary Hanafi scholars as glass covers pixels — though keeping Wudu out of adab is superior, and touching the Arabic letters directly on screen is best avoided without Wudu.",
+    "other": "Widely shared ruling among contemporary Sunni councils.",
+    "proof": "Qur’an 56:79 · Contemporary Dar al-Ifta Rulings",
+    "grade": "Study Guide"
+  },
+  {
+    "id": "m-modern-02",
+    "cat": "Modern & Tech",
+    "q": "Does using AI tools for homework, writing, or coding violate Islamic ethics?",
+    "hanafi": "Using AI as a study aid, tutor, or productivity assistant is completely Halal. Passing off AI output falsely where personal authorship is promised (exam cheating, plagiarized degrees, forged citations) violates honesty (Sidq) and trust (Amanah).",
+    "other": "Grounded in universal Prophetic ethics: “Whoever deceives us is not of us.”",
+    "proof": "Sahih Muslim 101 · Qur’an 4:58",
+    "grade": "Sahih (Principle)"
+  },
+  {
+    "id": "m-modern-03",
+    "cat": "Modern & Tech",
+    "q": "Is music / background audio in apps halal or haram?",
+    "hanafi": "Classical Hanafi, Shafi’i, Maliki, and Hanbali consensus discourages/prohibits musical string/wind instruments linked to heedlessness (laghw), while permitting pure human voice nasheeds (without instruments), simple duff at weddings/Eid, and natural ambient sounds (rain, birds, ocean).",
+    "other": "Documented minority classical views existed (e.g., Ibn Hazm); avoid harsh takfir/mockery while guarding the heart with Qur’an and calm silence.",
+    "proof": "Sahih al-Bukhari 5590 · Classical Ikhtilaf Nuance",
+    "grade": "Ikhtilaf (Documented)"
+  },
+  {
+    "id": "m-etiquette-01",
+    "cat": "Janazah & Etiquette",
+    "q": "How is Janazah (funeral) prayer performed?",
+    "hanafi": "Fard Kifayah (communal duty). Stand facing Qiblah with NO ruku’ or sujud. 4 Takbirs: (1) Thana (Subhanaka), (2) Durood Ibrahim, (3) Du’a for the deceased, (4) Two salams turning right and left.",
+    "other": "Shafi’i/Hanbali recite Al-Fatihah after Takbir 1; Hanafi holds hands during Takbirs 2–4 raising only on Takbir 1.",
+    "proof": "Sahih al-Bukhari 1333 · Sunan Abi Dawud 3199",
+    "grade": "Sahih"
+  },
+  {
+    "id": "m-etiquette-02",
+    "cat": "Janazah & Etiquette",
+    "q": "What is the etiquette of backbiting (Ghibah) vs legitimate warning?",
+    "hanafi": "Mentioning a real flaw about someone behind their back that they would dislike is Ghibah (major sin — 49:12). Classic 6 narrow exceptions exist strictly for real protection: reporting oppression to a judge, stopping ongoing harm, seeking a sincere fatwa (unnamed when possible), warning buyers/suitors honestly about serious hidden defects, addressing public shameless harm, and harmlessly identifying someone uniquely.",
+    "other": "Summarized across Imam an-Nawawi’s Riyad as-Salihin and classical Sunni consensus.",
+    "proof": "Qur’an 49:12 · Sahih Muslim 2589",
+    "grade": "Sahih"
+  },
+  {
+    "id": "m-etiquette-03",
+    "cat": "Janazah & Etiquette",
+    "q": "What is the ruling on Sujud at-Tilawah (prostration of recitation)?",
+    "hanafi": "Wajib (obligatory) upon hearing or reciting any of the 14 prostration verses — even casually (15 in Shafi’i/Hanbali which count Hajj 22:77 as well). Performed as ONE single prostration between two takbirs with Subhana Rabbiyal-A’la (3×), no Tashahhud or salam.",
+    "other": "Shafi’i, Maliki & Hanbali classify Sujud at-Tilawah as Sunnah Mu’akkadah rather than Wajib.",
+    "proof": "Sahih al-Bukhari 1077 · Sahih Muslim 577",
+    "grade": "Sahih / Ikhtilaf"
+  }
+]

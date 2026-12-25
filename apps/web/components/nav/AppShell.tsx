@@ -14,6 +14,7 @@ import {
   Landmark,
   Layers,
   ListChecks,
+  Mic,
   MoonStar,
   PanelLeft,
   PanelLeftClose,
@@ -55,6 +56,8 @@ const DESKTOP_PRIMARY: NavEntry[] = [
 const DESKTOP_LIBRARY: NavEntry[] = [
   { href: '/duas', label: 'Duas', ar: 'الأدعية', icon: ScrollText },
   { href: '/hadith', label: 'Hadith', ar: 'الحديث', icon: Scale },
+  { href: '/masail', label: 'Masail of Deen', ar: 'المسائل', icon: Scale },
+  { href: '/qiraat', label: 'Qira’at & Talaffuz', ar: 'القراءات', icon: Mic },
   { href: '/names', label: '99 Names', ar: 'الأسماء', icon: MoonStar },
   { href: '/calendar', label: 'Calendar & Fasts', ar: 'التقويم', icon: CalendarDays },
   { href: '/topics', label: 'Deen & Life', ar: 'الحياة', icon: Layers },
