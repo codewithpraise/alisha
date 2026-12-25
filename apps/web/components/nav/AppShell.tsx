@@ -32,6 +32,7 @@ import {
 } from 'lucide-react';
 import Lenis from 'lenis';
 import { useApp } from '@/lib/app-context';
+import { useI18n, type I18nKey } from '@/lib/i18n';
 import { useQuranAudio } from '@/lib/quran-audio-context';
 import { cn, formatCountdown } from '@/lib/utils';
 import { AlishaArabicWordmark, AlishaLogo } from '@/components/ui/AlishaLogo';
@@ -40,41 +41,42 @@ import { AstrolabeAmbient } from '@/components/ui/AstrolabeAmbient';
 interface NavEntry {
   href: string;
   label: string;
+  labelKey: I18nKey;
   ar?: string;
   icon: React.ComponentType<{ className?: string }>;
 }
 
 // Desktop primary group
 const DESKTOP_PRIMARY: NavEntry[] = [
-  { href: '/', label: 'Today', ar: 'اليوم', icon: Sun },
-  { href: '/salah', label: 'Salah', ar: 'الصلاة', icon: Compass },
-  { href: '/quran', label: 'Qur’an', ar: 'القرآن', icon: BookOpen },
-  { href: '/dhikr', label: 'Adhkar', ar: 'الأذكار', icon: HandHeart },
-  { href: '/tasks', label: 'Tasks', ar: 'العمل', icon: ListChecks },
+  { href: '/', label: 'Today', labelKey: 'today', ar: 'اليوم', icon: Sun },
+  { href: '/salah', label: 'Salah', labelKey: 'salah', ar: 'الصلاة', icon: Compass },
+  { href: '/quran', label: 'Qur’an', labelKey: 'quran', ar: 'القرآن', icon: BookOpen },
+  { href: '/dhikr', label: 'Adhkar', labelKey: 'adhkar', ar: 'الأذكار', icon: HandHeart },
+  { href: '/tasks', label: 'Tasks', labelKey: 'tasks', ar: 'العمل', icon: ListChecks },
 ];
 
 const DESKTOP_LIBRARY: NavEntry[] = [
-  { href: '/duas', label: 'Duas', ar: 'الأدعية', icon: ScrollText },
-  { href: '/hadith', label: 'Hadith', ar: 'الحديث', icon: Scale },
-  { href: '/masail', label: 'Masail of Deen', ar: 'المسائل', icon: Scale },
-  { href: '/qiraat', label: 'Qira’at & Talaffuz', ar: 'القراءات', icon: Mic },
-  { href: '/names', label: '99 Names', ar: 'الأسماء', icon: MoonStar },
-  { href: '/calendar', label: 'Calendar & Fasts', ar: 'التقويم', icon: CalendarDays },
-  { href: '/topics', label: 'Deen & Life', ar: 'الحياة', icon: Layers },
-  { href: '/knowledge', label: 'History & Deen', ar: 'التاريخ', icon: Landmark },
-  { href: '/purity', label: 'Purity & Women', ar: 'الطهارة', icon: Droplets },
-  { href: '/muhasabah', label: 'Muhasabah', ar: 'المحاسبة', icon: HeartHandshake },
-  { href: '/sakinah', label: 'Sakinah', ar: 'السكينة', icon: Wind },
-  { href: '/progress', label: 'Progress', ar: 'الاستقامة', icon: TrendingUp },
+  { href: '/duas', label: 'Duas', labelKey: 'duas', ar: 'الأدعية', icon: ScrollText },
+  { href: '/hadith', label: 'Hadith', labelKey: 'hadith', ar: 'الحديث', icon: Scale },
+  { href: '/masail', label: 'Masail of Deen', labelKey: 'masail', ar: 'المسائل', icon: Scale },
+  { href: '/qiraat', label: 'Qira’at & Talaffuz', labelKey: 'qiraat', ar: 'القراءات', icon: Mic },
+  { href: '/names', label: '99 Names', labelKey: 'names', ar: 'الأسماء', icon: MoonStar },
+  { href: '/calendar', label: 'Calendar & Fasts', labelKey: 'calendar', ar: 'التقويم', icon: CalendarDays },
+  { href: '/topics', label: 'Deen & Life', labelKey: 'topics', ar: 'الحياة', icon: Layers },
+  { href: '/knowledge', label: 'History & Deen', labelKey: 'knowledge', ar: 'التاريخ', icon: Landmark },
+  { href: '/purity', label: 'Purity & Women', labelKey: 'purity', ar: 'الطهارة', icon: Droplets },
+  { href: '/muhasabah', label: 'Muhasabah', labelKey: 'muhasabah', ar: 'المحاسبة', icon: HeartHandshake },
+  { href: '/sakinah', label: 'Sakinah', labelKey: 'sakinah', ar: 'السكينة', icon: Wind },
+  { href: '/progress', label: 'Progress', labelKey: 'progress', ar: 'الاستقامة', icon: TrendingUp },
 ];
 
 // Mobile bottom floating island dock — Settings moved RIGHT HERE as requested!
 const MOBILE_BOTTOM_NAV: NavEntry[] = [
-  { href: '/', label: 'Today', icon: Sun },
-  { href: '/salah', label: 'Salah', icon: Compass },
-  { href: '/quran', label: 'Qur’an', icon: BookOpen },
-  { href: '/dhikr', label: 'Adhkar', icon: HandHeart },
-  { href: '/settings', label: 'Settings', icon: Settings },
+  { href: '/', label: 'Today', labelKey: 'today', icon: Sun },
+  { href: '/salah', label: 'Salah', labelKey: 'salah', icon: Compass },
+  { href: '/quran', label: 'Qur’an', labelKey: 'quran', icon: BookOpen },
+  { href: '/dhikr', label: 'Adhkar', labelKey: 'adhkar', icon: HandHeart },
+  { href: '/settings', label: 'Settings', labelKey: 'settings', icon: Settings },
 ];
 
 function isActivePath(pathname: string, href: string): boolean {
@@ -88,8 +90,10 @@ type SidebarMode = 'expanded' | 'collapsed';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || '/';
-  const { mounted, salahState, pendingQazaCount, activePurityCycle, settings, setSearchOpen } = useApp();
+  const { mounted, salahState, pendingQazaCount, activePurityCycle, settings, updateSettings, setSearchOpen } = useApp();
+  const { isUr, t } = useI18n();
   const audio = useQuranAudio();
+  const toggleLanguage = () => updateSettings({ ...settings, language: isUr ? 'en' : 'ur' });
   const [sidebarMode, setSidebarMode] = useState<SidebarMode>('expanded');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
@@ -155,11 +159,25 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     lenisRef.current = lenis;
     let rafId = 0;
     const raf = (time: number) => {
+      if (document.hidden) {
+        rafId = 0;
+        return;
+      }
       lenis.raf(time);
       rafId = requestAnimationFrame(raf);
     };
+    const onVis = () => {
+      if (document.hidden) {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else if (!rafId) {
+        rafId = requestAnimationFrame(raf);
+      }
+    };
+    document.addEventListener('visibilitychange', onVis);
     rafId = requestAnimationFrame(raf);
     return () => {
+      document.removeEventListener('visibilitychange', onVis);
       cancelAnimationFrame(rafId);
       lenis.destroy();
       lenisRef.current = null;
@@ -197,7 +215,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <motion.aside
         animate={{ width: collapsed ? 74 : 252 }}
         transition={{ type: 'spring', stiffness: 380, damping: 38 }}
-        className="fixed bottom-0 left-0 top-0 z-40 hidden flex-col border-r border-hairline/45 bg-deep/78 px-2.5 py-5 backdrop-blur-2xl md:flex"
+        className={cn(
+          'fixed bottom-0 top-0 z-40 hidden flex-col border-hairline/45 bg-deep/78 px-2.5 py-5 backdrop-blur-2xl md:flex',
+          isUr ? 'right-0 border-l' : 'left-0 border-r'
+        )}
       >
         <div className={cn('mb-5 flex items-center', collapsed ? 'flex-col gap-3' : 'justify-between px-1.5')}>
           <Link href="/" className="flex min-w-0 items-center gap-2.5 text-ivory hover:opacity-90" title="أَلِيشَا">
@@ -212,7 +233,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 >
                   <AlishaArabicWordmark className="text-[28px]" />
                   <div className="mt-0.5 text-[10px] uppercase tracking-[0.2em] text-muted">
-                    {mounted ? salahState.skyPhase : 'night'} sky
+                    {mounted ? salahState.skyPhase : 'night'} {t('skySuffix')}
                   </div>
                 </motion.div>
               )}
@@ -266,18 +287,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div>
             {!collapsed && (
               <div className="mb-1 px-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-subtle">
-                Daily
+                {t('daily')}
               </div>
             )}
             <div className="space-y-0.5">
               {DESKTOP_PRIMARY.map((item) => {
                 const active = isActivePath(pathname, item.href);
                 const Icon = item.icon;
+                const lbl = t(item.labelKey);
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    title={item.label}
+                    title={lbl}
                     className={cn(
                       'relative flex items-center rounded-xl py-1.5 text-[13.5px] font-medium transition-colors',
                       collapsed ? 'justify-center px-0' : 'gap-3 px-3',
@@ -292,7 +314,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       />
                     )}
                     <Icon className={cn('relative z-10 h-4 w-4 shrink-0', active && 'text-brass')} />
-                    {!collapsed && <span className="relative z-10 leading-snug">{item.label}</span>}
+                    {!collapsed && <span className="relative z-10 leading-snug">{lbl}</span>}
                   </Link>
                 );
               })}
@@ -302,18 +324,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div>
             {!collapsed && (
               <div className="mb-1 px-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-subtle">
-                Knowledge & Heart
+                {t('knowledgeAndHeart')}
               </div>
             )}
             <div className="space-y-0.5">
               {visibleLibrary.map((item) => {
                 const active = isActivePath(pathname, item.href);
                 const Icon = item.icon;
+                const lbl = t(item.labelKey);
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    title={item.label}
+                    title={lbl}
                     className={cn(
                       'relative flex items-center rounded-xl py-1.5 text-[13px] font-medium transition-colors',
                       collapsed ? 'justify-center px-0' : 'gap-3 px-3',
@@ -328,7 +351,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       />
                     )}
                     <Icon className={cn('relative z-10 h-4 w-4 shrink-0', active && 'text-brass')} />
-                    {!collapsed && <span className="relative z-10 leading-snug">{item.label}</span>}
+                    {!collapsed && <span className="relative z-10 leading-snug">{lbl}</span>}
                   </Link>
                 );
               })}
@@ -337,6 +360,27 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </nav>
 
         <div className="mt-3 space-y-1 border-t border-hairline/45 pt-2.5">
+          <button
+            type="button"
+            onClick={toggleLanguage}
+            title={isUr ? 'Switch to English' : 'اردو میں تبدیل کریں'}
+            className={cn(
+              'flex w-full items-center rounded-xl border border-hairline/60 bg-surface/65 py-1.5 text-xs font-medium text-ivory transition-colors hover:border-brass/60',
+              collapsed ? 'justify-center px-0' : 'justify-between px-3'
+            )}
+          >
+            {collapsed ? (
+              <span className="text-[11px] font-semibold text-brass">{isUr ? 'EN' : 'اردو'}</span>
+            ) : (
+              <>
+                <span className="text-muted">{isUr ? 'زبان' : 'Language'}</span>
+                <span className="rounded-full bg-brass/18 px-2 py-0.5 text-[11px] font-semibold text-brass">
+                  {isUr ? 'English ←' : 'اردو'}
+                </span>
+              </>
+            )}
+          </button>
+
           <button
             onClick={() => setSearchOpen(true)}
             title="Search (⌘K)"
@@ -347,7 +391,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           >
             <span className="flex items-center gap-2.5">
               <Search className="h-3.5 w-3.5 shrink-0" />
-              {!collapsed && <span>Search</span>}
+              {!collapsed && <span>{t('search')}</span>}
             </span>
             {!collapsed && (
               <kbd className="rounded border border-hairline/80 bg-surface px-1.5 py-0.5 font-mono text-[10px] text-subtle">
@@ -358,7 +402,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         <Link
           href="/settings"
-          title="Settings"
+          title={t('settings')}
           className={cn(
             'flex items-center rounded-xl py-2 text-[13.5px] font-medium transition-colors',
             collapsed ? 'justify-center px-0' : 'gap-3 px-3',
@@ -368,7 +412,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           )}
         >
           <Settings className="h-4 w-4 shrink-0" />
-          {!collapsed && <span className="leading-snug">Settings</span>}
+          {!collapsed && <span className="leading-snug">{t('settings')}</span>}
         </Link>
         </div>
       </motion.aside>
@@ -376,7 +420,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* ================================================================
           MAIN COLUMN
          ================================================================ */}
-      <div className="relative z-10 flex min-h-[100dvh] w-full min-w-0 max-w-full flex-col transition-[padding-left] duration-300 md:pl-[var(--sidebar-w,252px)]">
+      <div
+        className={cn(
+          'relative z-10 flex min-h-[100dvh] w-full min-w-0 max-w-full flex-col transition-[padding] duration-300',
+          isUr ? 'md:pr-[var(--sidebar-w,252px)]' : 'md:pl-[var(--sidebar-w,252px)]'
+        )}
+      >
         {/* ALWAYS-TRANSPARENT FLOATING MOBILE HEADER: Zero background bar, zero logo/wordmark — crisp floating key controls! */}
         <header className="pointer-events-none sticky top-0 z-30 w-full bg-transparent md:hidden">
           <div className="pt-safe flex items-center justify-between gap-2 px-3 pb-2">
@@ -508,7 +557,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
                 <div>
                   <div className="mb-2 px-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-subtle">
-                    Daily
+                    {t('daily')}
                   </div>
                   <div className="space-y-0.5">
                     {DESKTOP_PRIMARY.map((item) => {
@@ -526,9 +575,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         >
                           <span className="flex items-center gap-3">
                             <Icon className={cn('h-4 w-4', active && 'text-brass')} />
-                            <span>{item.label}</span>
+                            <span>{t(item.labelKey)}</span>
                           </span>
-                          {item.ar && <span className="font-arabic text-base text-brass/65">{item.ar}</span>}
+                          {!isUr && item.ar && <span className="font-arabic text-base text-brass/65">{item.ar}</span>}
                         </Link>
                       );
                     })}
@@ -537,7 +586,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
                 <div>
                   <div className="mb-2 px-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-subtle">
-                    Knowledge, Fasts & Heart
+                    {t('knowledgeAndHeart')}
                   </div>
                   <div className="space-y-0.5">
                     {visibleLibrary.map((item) => {
@@ -555,9 +604,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         >
                           <span className="flex items-center gap-3">
                             <Icon className={cn('h-4 w-4', active && 'text-brass')} />
-                            <span>{item.label}</span>
+                            <span>{t(item.labelKey)}</span>
                           </span>
-                          {item.ar && <span className="font-arabic text-base text-brass/65">{item.ar}</span>}
+                          {!isUr && item.ar && <span className="font-arabic text-base text-brass/65">{item.ar}</span>}
                         </Link>
                       );
                     })}
@@ -565,7 +614,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </div>
               </div>
 
-              <div className="pb-safe border-t border-hairline/45 px-3.5 pt-3">
+              <div className="pb-safe space-y-2 border-t border-hairline/45 px-3.5 pt-3">
+                <button
+                  type="button"
+                  onClick={toggleLanguage}
+                  className="flex w-full items-center justify-between rounded-xl border border-hairline/70 bg-surface/80 px-3 py-2 text-xs font-medium text-ivory"
+                >
+                  <span>{isUr ? 'زبان تبدیل کریں' : 'Language / زبان'}</span>
+                  <span className="rounded-full bg-brass/18 px-2.5 py-0.5 font-semibold text-brass">
+                    {isUr ? 'English' : 'اردو'}
+                  </span>
+                </button>
                 <Link
                   href="/settings"
                   onClick={() => setMobileMenuOpen(false)}
@@ -577,7 +636,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   )}
                 >
                   <Settings className="h-4 w-4 text-brass" />
-                  <span>Settings & Install App</span>
+                  <span>{t('settings')}</span>
                 </Link>
               </div>
             </motion.aside>
@@ -613,7 +672,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   />
                 )}
                 <Icon className="relative z-10 h-[18px] w-[18px] shrink-0" />
-                <span className="relative z-10 leading-none">{item.label}</span>
+                <span className="relative z-10 leading-none">{t(item.labelKey)}</span>
               </Link>
             );
           })}

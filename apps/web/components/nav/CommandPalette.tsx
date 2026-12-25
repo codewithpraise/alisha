@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Clock, Search, Trash2, X } from 'lucide-react';
 import { useApp } from '@/lib/app-context';
+import { useI18n } from '@/lib/i18n';
 import { ADHKAR_LIBRARY, CURATED_DUAS, LIFE_SITUATIONS } from '@/lib/adhkar-knowledge';
 import { EXTRA_SAHIH_DUAS, RABBANA_DUAS } from '@/lib/extra-duas';
 import { DEEN_TOPICS } from '@/lib/deen-topics';
@@ -62,6 +63,7 @@ function scoreMatch(entry: SearchEntry, qRaw: string): number {
 
 export function CommandPalette() {
   const { searchOpen, setSearchOpen, settings, updateSettings } = useApp();
+  const { t } = useI18n();
   const router = useRouter();
   const [query, setQuery] = useState('');
   const [kindFilter, setKindFilter] = useState<string>('All');
@@ -334,7 +336,7 @@ export function CommandPalette() {
                 ranked[0].action();
               }
             }}
-            placeholder="Search anything — best matches appear right on top…"
+            placeholder={t('searchPlaceholder')}
             className="w-full bg-transparent text-sm text-ivory placeholder:text-subtle focus:outline-none"
           />
           {query && (
@@ -381,7 +383,7 @@ export function CommandPalette() {
             <div className="mb-3 px-1">
               <div className="mb-1.5 flex items-center justify-between text-[10.5px] font-mono uppercase tracking-wider text-subtle">
                 <span className="inline-flex items-center gap-1">
-                  <Clock className="h-3 w-3" /> Recent Searches
+                  <Clock className="h-3 w-3" /> {t('recentSearches')}
                 </span>
                 <button
                   type="button"
@@ -391,7 +393,7 @@ export function CommandPalette() {
                   }}
                   className="inline-flex items-center gap-1 text-[10px] hover:text-danger"
                 >
-                  <Trash2 className="h-3 w-3" /> Clear
+                  <Trash2 className="h-3 w-3" /> {t('clear')}
                 </button>
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -411,12 +413,12 @@ export function CommandPalette() {
 
           {query.trim() && (
             <div className="mb-1 px-2 text-[10.5px] font-mono uppercase tracking-wider text-brass">
-              Top Matches ({ranked.length})
+              {t('topMatches')} ({ranked.length})
             </div>
           )}
 
           {ranked.length === 0 ? (
-            <div className="py-10 text-center text-muted">No matching results found.</div>
+            <div className="py-10 text-center text-muted">{t('noResults')}</div>
           ) : (
             <div className="space-y-0.5">
               {ranked.map((item) => (

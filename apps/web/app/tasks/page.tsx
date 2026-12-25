@@ -29,6 +29,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useApp } from '@/lib/app-context';
+import { useI18n } from '@/lib/i18n';
 import { useQuranAudio } from '@/lib/quran-audio-context';
 import { getPrayerLabel } from '@/lib/salah-engine';
 import { addFocusMinutes, loadFocusMinutes, loadTasks, saveTasks } from '@/lib/storage';
@@ -164,6 +165,7 @@ function formatTotalDuration(mins: number): string {
 
 export default function TasksPage() {
   const { mounted, dateKey, settings, updateSettings } = useApp();
+  const { isUr, t } = useI18n();
   const audio = useQuranAudio();
 
   const [tasks, setTasks] = useState<TaskItem[]>([]);
@@ -805,8 +807,11 @@ export default function TasksPage() {
           </div>
         ) : (
           <div className="space-y-3">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <button onClick={() => toggleDone(t.id)} className="flex min-w-0 flex-1 items-start gap-3 text-left">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <button
+                onClick={() => toggleDone(t.id)}
+                className="flex w-full min-w-0 items-start gap-3 text-left sm:flex-1"
+              >
                 <span
                   className={cn(
                     'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors',
@@ -817,7 +822,7 @@ export default function TasksPage() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className={cn('break-words text-sm font-semibold', t.completed ? 'line-through text-muted' : 'text-ivory')}>
+                    <span className={cn('text-sm font-semibold leading-snug', t.completed ? 'line-through text-muted' : 'text-ivory')}>
                       {t.title}
                     </span>
                     {t.pinned && !t.completed && (
@@ -826,8 +831,8 @@ export default function TasksPage() {
                       </span>
                     )}
                   </div>
-                  {t.note && <div className="mt-0.5 break-words text-xs text-muted">{t.note}</div>}
-                  <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[10.5px]">
+                  {t.note && <div className="mt-1 text-xs leading-relaxed text-muted">{t.note}</div>}
+                  <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[10.5px]">
                     <span className={cn('rounded-full border px-2 py-0.5 font-medium', prioMeta.tone)}>
                       {prioMeta.label}
                     </span>
@@ -857,13 +862,29 @@ export default function TasksPage() {
                 </div>
               </button>
 
-              <div className="flex shrink-0 flex-wrap items-center gap-1">
-                {!t.completed && (
-                  <>
+              <div className="flex w-full items-center justify-between gap-1 border-t border-hairline/35 pt-2.5 sm:w-auto sm:shrink-0 sm:justify-end sm:border-t-0 sm:pt-0">
+                <div className="flex items-center gap-1.5">
+                  {!t.completed && (
+                    <>
+                      <Button variant="subtle" size="xs" onClick={() => startFocus(t)}>
+                        <Focus className="h-3.5 w-3.5 text-brass" /> {isUr ? 'فوکس' : 'Focus'}
+                      </Button>
+                      <button
+                        onClick={() => deferTomorrow(t)}
+                        className="rounded-full border border-hairline/70 px-2.5 py-1 font-mono text-[10.5px] text-muted transition-colors hover:border-brass/50 hover:text-brass"
+                        title="Defer to tomorrow"
+                      >
+                        +1d
+                      </button>
+                    </>
+                  )}
+                </div>
+                <div className="flex items-center gap-0.5">
+                  {!t.completed && (
                     <button
                       onClick={() => togglePin(t)}
                       className={cn(
-                        'flex h-7 w-7 items-center justify-center rounded-full transition-colors',
+                        'flex h-8 w-8 items-center justify-center rounded-full transition-colors',
                         t.pinned ? 'bg-brass/20 text-brass' : 'text-muted hover:bg-raised hover:text-brass'
                       )}
                       title={t.pinned ? 'Unpin from Top 3' : 'Pin to Top 3 Focus'}
@@ -871,58 +892,48 @@ export default function TasksPage() {
                     >
                       <Pin className={cn('h-3.5 w-3.5', t.pinned && 'fill-current')} />
                     </button>
-                    <button
-                      onClick={() => deferTomorrow(t)}
-                      className="rounded-full border border-hairline/70 px-2 py-1 font-mono text-[10px] text-muted transition-colors hover:border-brass/50 hover:text-brass"
-                      title="Defer to tomorrow"
-                    >
-                      +1d
-                    </button>
-                    <Button variant="subtle" size="xs" onClick={() => startFocus(t)}>
-                      <Focus className="h-3.5 w-3.5 text-brass" /> Focus
-                    </Button>
-                  </>
-                )}
-                {sortMode === 'manual' && (
-                  <>
-                    <button
-                      onClick={() => moveOrder(t.id, -1)}
-                      className="flex h-7 w-7 items-center justify-center rounded-full text-muted hover:bg-raised hover:text-ivory"
-                      aria-label="Move up"
-                    >
-                      <ArrowUp className="h-3.5 w-3.5" />
-                    </button>
-                    <button
-                      onClick={() => moveOrder(t.id, 1)}
-                      className="flex h-7 w-7 items-center justify-center rounded-full text-muted hover:bg-raised hover:text-ivory"
-                      aria-label="Move down"
-                    >
-                      <ArrowDown className="h-3.5 w-3.5" />
-                    </button>
-                  </>
-                )}
-                <button
-                  onClick={() => duplicateTask(t)}
-                  className="flex h-7 w-7 items-center justify-center rounded-full text-muted hover:bg-raised hover:text-ivory"
-                  title="Duplicate"
-                  aria-label="Duplicate task"
-                >
-                  <Copy className="h-3.5 w-3.5" />
-                </button>
-                <button
-                  onClick={() => startEdit(t)}
-                  className="flex h-7 w-7 items-center justify-center rounded-full text-muted hover:bg-raised hover:text-ivory"
-                  aria-label="Edit task"
-                >
-                  <Pencil className="h-3.5 w-3.5" />
-                </button>
-                <button
-                  onClick={() => removeTask(t)}
-                  className="flex h-7 w-7 items-center justify-center rounded-full text-muted hover:bg-raised hover:text-danger"
-                  aria-label="Delete task"
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                </button>
+                  )}
+                  {sortMode === 'manual' && (
+                    <>
+                      <button
+                        onClick={() => moveOrder(t.id, -1)}
+                        className="flex h-8 w-8 items-center justify-center rounded-full text-muted hover:bg-raised hover:text-ivory"
+                        aria-label="Move up"
+                      >
+                        <ArrowUp className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        onClick={() => moveOrder(t.id, 1)}
+                        className="flex h-8 w-8 items-center justify-center rounded-full text-muted hover:bg-raised hover:text-ivory"
+                        aria-label="Move down"
+                      >
+                        <ArrowDown className="h-3.5 w-3.5" />
+                      </button>
+                    </>
+                  )}
+                  <button
+                    onClick={() => duplicateTask(t)}
+                    className="flex h-8 w-8 items-center justify-center rounded-full text-muted hover:bg-raised hover:text-ivory"
+                    title="Duplicate"
+                    aria-label="Duplicate task"
+                  >
+                    <Copy className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    onClick={() => startEdit(t)}
+                    className="flex h-8 w-8 items-center justify-center rounded-full text-muted hover:bg-raised hover:text-ivory"
+                    aria-label="Edit task"
+                  >
+                    <Pencil className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    onClick={() => removeTask(t)}
+                    className="flex h-8 w-8 items-center justify-center rounded-full text-muted hover:bg-raised hover:text-danger"
+                    aria-label="Delete task"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -1000,7 +1011,7 @@ export default function TasksPage() {
       className="space-y-5"
     >
       <EditorialHeader
-        title="Tasks"
+        title={t('tasks')}
         arabicWatermark="العمل"
         rightSlot={
           <div className="flex flex-wrap items-center gap-1.5">
@@ -1012,7 +1023,7 @@ export default function TasksPage() {
                 showTemplates ? 'border-brass bg-brass text-brass-contrast font-semibold' : 'border-hairline bg-surface text-muted hover:text-ivory'
               )}
             >
-              <LayoutTemplate className="h-3.5 w-3.5" /> Routines
+              <LayoutTemplate className="h-3.5 w-3.5" /> {t('routines')}
             </button>
             <button
               type="button"
@@ -1022,7 +1033,7 @@ export default function TasksPage() {
                 showScratchpad ? 'border-brass bg-brass text-brass-contrast font-semibold' : 'border-hairline bg-surface text-muted hover:text-ivory'
               )}
             >
-              <NotebookPen className="h-3.5 w-3.5" /> Notes
+              <NotebookPen className="h-3.5 w-3.5" /> {t('notes')}
             </button>
             <div className="flex items-center gap-1 rounded-full border border-hairline bg-surface p-0.5">
               <button
@@ -1032,7 +1043,7 @@ export default function TasksPage() {
                   view === 'list' ? 'bg-brass text-brass-contrast font-semibold' : 'text-muted hover:text-ivory'
                 )}
               >
-                <List className="h-3.5 w-3.5" /> List
+                <List className="h-3.5 w-3.5" /> {t('list')}
               </button>
               <button
                 onClick={() => setView('timeline')}
@@ -1041,7 +1052,7 @@ export default function TasksPage() {
                   view === 'timeline' ? 'bg-brass text-brass-contrast font-semibold' : 'text-muted hover:text-ivory'
                 )}
               >
-                <SlidersHorizontal className="h-3.5 w-3.5" /> Salah
+                <SlidersHorizontal className="h-3.5 w-3.5" /> {t('salahTimeline')}
               </button>
             </div>
           </div>
@@ -1056,7 +1067,7 @@ export default function TasksPage() {
             name="task-quick-add"
             value={quickTitle}
             onChange={(e) => setQuickTitle(e.target.value)}
-            placeholder="What needs doing? (e.g. Call clinic, buy dates, finish draft…)"
+            placeholder={t('taskPlaceholder')}
             className="h-11 min-w-0 flex-1 rounded-2xl border border-hairline bg-raised px-4 text-sm text-ivory placeholder:text-subtle focus:border-brass focus:outline-none"
           />
           <Button
@@ -1070,7 +1081,7 @@ export default function TasksPage() {
             <SlidersHorizontal className={cn('h-4 w-4', showAddDetails && 'text-brass')} />
           </Button>
           <Button type="submit" variant="primary" className="h-11 shrink-0 rounded-2xl px-4">
-            <Plus className="h-4 w-4" /> Add
+            <Plus className="h-4 w-4" /> {t('add')}
           </Button>
         </div>
 
@@ -1337,8 +1348,8 @@ export default function TasksPage() {
 
       {/* Search + Sort + Smart Views + Categories */}
       <div className="space-y-2.5">
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative min-w-[200px] flex-1">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+          <div className="relative min-w-0 flex-1">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted" />
             <input
               id="tasks-search"
@@ -1346,45 +1357,47 @@ export default function TasksPage() {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search tasks, notes, or checklist steps…"
-              className="h-9 w-full rounded-xl border border-hairline bg-surface pl-9 pr-3 text-xs text-ivory placeholder:text-subtle focus:border-brass focus:outline-none"
+              placeholder={t('tasksSearchPlaceholder')}
+              className="h-10 w-full rounded-xl border border-hairline bg-surface pl-9 pr-3 text-xs text-ivory placeholder:text-subtle focus:border-brass focus:outline-none"
             />
           </div>
-          <select
-            aria-label="Sort tasks"
-            value={sortMode}
-            onChange={(e) => setSortMode(e.target.value as SortMode)}
-            className="h-9 rounded-xl border border-hairline bg-surface px-3 text-xs text-ivory"
-          >
-            <option value="smart">Sort: Smart Priority</option>
-            <option value="window">Sort: Salah Window</option>
-            <option value="due">Sort: Due Date</option>
-            <option value="quickest">Sort: Quickest First</option>
-            <option value="manual">Sort: Manual Order</option>
-          </select>
-          {clearableDoneCount > 0 && (
-            <Button variant="ghost" size="xs" onClick={clearCompleted} className="text-muted hover:text-danger">
-              Clear Done ({clearableDoneCount})
-            </Button>
-          )}
+          <div className="flex items-center gap-2">
+            <select
+              aria-label="Sort tasks"
+              value={sortMode}
+              onChange={(e) => setSortMode(e.target.value as SortMode)}
+              className="h-10 flex-1 rounded-xl border border-hairline bg-surface px-3 text-xs text-ivory sm:flex-none"
+            >
+              <option value="smart">Sort: Smart Priority</option>
+              <option value="window">Sort: Salah Window</option>
+              <option value="due">Sort: Due Date</option>
+              <option value="quickest">Sort: Quickest First</option>
+              <option value="manual">Sort: Manual Order</option>
+            </select>
+            {clearableDoneCount > 0 && (
+              <Button variant="ghost" size="xs" onClick={clearCompleted} className="shrink-0 text-muted hover:text-danger">
+                Clear Done ({clearableDoneCount})
+              </Button>
+            )}
+          </div>
         </div>
 
-        <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-0.5">
+        <div className="flex flex-wrap gap-1.5">
           {(
             [
-              { id: 'today', label: 'Today' },
-              { id: 'overdue', label: `Overdue (${overdueTasks.length})` },
-              { id: 'upcoming', label: `Upcoming (${upcomingTasks.length})` },
-              { id: 'recurring', label: `Recurring (${recurringTasks.length})` },
-              { id: 'done', label: `Completed (${doneCount})` },
-              { id: 'all', label: `All (${tasks.length})` },
+              { id: 'today', label: t('today') },
+              { id: 'overdue', label: `${t('overdue')} (${overdueTasks.length})` },
+              { id: 'upcoming', label: `${t('upcoming')} (${upcomingTasks.length})` },
+              { id: 'recurring', label: `${t('recurring')} (${recurringTasks.length})` },
+              { id: 'done', label: `${t('completed')} (${doneCount})` },
+              { id: 'all', label: `${t('all')} (${tasks.length})` },
             ] as const
           ).map((f) => (
             <button
               key={f.id}
               onClick={() => setSmartView(f.id)}
               className={cn(
-                'shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium',
+                'rounded-full border px-3 py-1.5 text-[11.5px] font-medium transition-colors',
                 smartView === f.id
                   ? 'border-brass bg-brass text-brass-contrast font-semibold'
                   : 'border-hairline bg-surface text-muted hover:text-ivory'
@@ -1393,13 +1406,15 @@ export default function TasksPage() {
               {f.label}
             </button>
           ))}
-          <span className="mx-1 self-center text-hairline">|</span>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5">
           {(['All', ...CATEGORIES] as const).map((c) => (
             <button
               key={c}
               onClick={() => setCatFilter(c)}
               className={cn(
-                'shrink-0 rounded-full border px-3 py-1 text-xs',
+                'rounded-full border px-2.5 py-1 text-[11px] transition-colors',
                 catFilter === c
                   ? 'border-brass/60 bg-brass/18 text-brass font-medium'
                   : 'border-hairline/70 text-muted hover:text-ivory'

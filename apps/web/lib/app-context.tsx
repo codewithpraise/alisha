@@ -243,8 +243,26 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     html.setAttribute('data-touch-glow', (settings.visual?.touchGlow ?? true) ? 'on' : 'off');
     html.setAttribute('data-display-font', settings.visual?.displayFont || 'lora');
     html.setAttribute('data-body-font', settings.visual?.bodyFont || 'jakarta');
+    html.setAttribute('data-urdu-display-font', settings.visual?.urduDisplayFont || 'gulzar');
+    html.setAttribute('data-urdu-body-font', settings.visual?.urduBodyFont || 'nastaliq');
     html.setAttribute('data-font-tracking', settings.visual?.fontTracking || 'normal');
+    html.setAttribute('data-card-style', settings.visual?.cardStyle || 'rounded');
     html.setAttribute('data-text-color', settings.visual?.textColorPreset || 'theme');
+    if (settings.visual?.customAccentHex && /^#[0-9a-fA-F]{6}$/.test(settings.visual.customAccentHex)) {
+      const h = settings.visual.customAccentHex.slice(1);
+      const r = parseInt(h.slice(0, 2), 16);
+      const g = parseInt(h.slice(2, 4), 16);
+      const b = parseInt(h.slice(4, 6), 16);
+      html.style.setProperty('--accent-rgb', `${r} ${g} ${b}`);
+      html.style.setProperty('--accent-strong-rgb', `${Math.min(255, r + 18)} ${Math.min(255, g + 18)} ${Math.min(255, b + 18)}`);
+    } else {
+      html.style.removeProperty('--accent-rgb');
+      html.style.removeProperty('--accent-strong-rgb');
+    }
+    const lang = settings.language === 'ur' ? 'ur' : 'en';
+    html.setAttribute('data-lang', lang);
+    html.setAttribute('lang', lang);
+    html.setAttribute('dir', lang === 'ur' ? 'rtl' : 'ltr');
     if (settings.visual?.customTextColor && /^#[0-9a-fA-F]{6}$/.test(settings.visual.customTextColor)) {
       const hex = settings.visual.customTextColor.slice(1);
       const r = parseInt(hex.slice(0, 2), 16);
@@ -263,9 +281,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     settings.visual?.touchGlow,
     settings.visual?.displayFont,
     settings.visual?.bodyFont,
+    settings.visual?.urduDisplayFont,
+    settings.visual?.urduBodyFont,
     settings.visual?.fontTracking,
+    settings.visual?.cardStyle,
+    settings.visual?.customAccentHex,
     settings.visual?.textColorPreset,
     settings.visual?.customTextColor,
+    settings.language,
   ]);
 
   // Update home screen PWA badge when supported

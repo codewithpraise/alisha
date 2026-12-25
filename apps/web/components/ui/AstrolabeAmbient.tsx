@@ -20,6 +20,13 @@ export function AstrolabeAmbient() {
     if (!ctx) return;
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isTouchOrSmall = () =>
+      window.innerWidth < 768 || window.matchMedia('(pointer: coarse)').matches;
+    const isMotionSubtle = () =>
+      reduced ||
+      document.documentElement.getAttribute('data-motion') === 'subtle' ||
+      isTouchOrSmall();
+    let staticMode = isMotionSubtle();
 
     let width = window.innerWidth;
     let height = window.innerHeight;
@@ -91,15 +98,15 @@ export function AstrolabeAmbient() {
         rafId = 0;
         return;
       }
-      if (!reduced && now - lastDraw < 50) {
+      if (!staticMode && now - lastDraw < 85) {
         rafId = requestAnimationFrame(draw);
         return;
       }
       lastDraw = now;
 
-      if (colorTick++ % 30 === 0) readPalette();
+      if (staticMode || colorTick++ % 30 === 0) readPalette();
 
-      const t = reduced ? 0 : (now - startTime) * 0.001;
+      const t = staticMode ? 0 : (now - startTime) * 0.001;
       smoothX += (pointerX - smoothX) * 0.04;
       smoothY += (pointerY - smoothY) * 0.04;
 
@@ -189,28 +196,42 @@ export function AstrolabeAmbient() {
         }
       }
 
-      // Zero idle battery waste when tab is static or hidden
-      if (!reduced && !document.hidden) {
+      // Zero idle battery waste on mobile/touch, reduced motion, or hidden tabs
+      if (!staticMode && !document.hidden) {
         rafId = requestAnimationFrame(draw);
       } else {
         rafId = 0;
       }
     };
 
+    const redrawOnce = () => {
+      staticMode = isMotionSubtle();
+      readPalette();
+      draw(performance.now());
+    };
+
     const onVisibility = () => {
       if (document.hidden) {
         if (rafId) cancelAnimationFrame(rafId);
         rafId = 0;
-      } else if (!reduced && !rafId) {
+      } else if (!staticMode && !rafId) {
         lastDraw = 0;
         rafId = requestAnimationFrame(draw);
       }
     };
+    const mo = new MutationObserver(() => {
+      if (isMotionSubtle() || !rafId) redrawOnce();
+    });
+    mo.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme', 'data-sky', 'data-accent', 'data-motion'],
+    });
     document.addEventListener('visibilitychange', onVisibility);
     rafId = requestAnimationFrame(draw);
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
+      mo.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onMove);

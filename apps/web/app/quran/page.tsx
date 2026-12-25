@@ -28,6 +28,7 @@ import {
   fetchTafsir,
   fetchTajweedSurah,
   fetchTransliteration,
+  fetchUrduSurah,
   fetchWordTiming,
   getPassageRangeForAyah,
   type SurahWordToken,
@@ -41,6 +42,8 @@ import {
   TajweedText,
 } from '@/components/quran/TajweedText';
 import { useQuranAudio } from '@/lib/quran-audio-context';
+import { useApp } from '@/lib/app-context';
+import { useI18n } from '@/lib/i18n';
 import { SPECIAL_VIRTUES } from '@/lib/adhkar-knowledge';
 import {
   DEFAULT_QURAN_PLANNER,
@@ -88,6 +91,8 @@ const ARABIC_SIZES = {
 function QuranContent() {
   const params = useSearchParams();
   const audio = useQuranAudio();
+  const { settings } = useApp();
+  const { isUr, t } = useI18n();
 
   const [tab, setTab] = useState<'reader' | 'surahs' | 'virtues' | 'firdaus' | 'planner'>('reader');
   const [readMode, setReadMode] = useState<'ayah' | 'mushaf'>('ayah');
@@ -96,6 +101,7 @@ function QuranContent() {
   const [selectedSurah, setSelectedSurah] = useState(67);
   const [verses, setVerses] = useState<AyahItem[]>([]);
   const [indopakVerses, setIndopakVerses] = useState<string[]>([]);
+  const [urduVerses, setUrduVerses] = useState<string[]>([]);
   const [tajweedMap, setTajweedMap] = useState<Record<string, string>>({});
   const [mukhtasar, setMukhtasar] = useState<Record<string, string>>({});
   const [maarif, setMaarif] = useState<Record<string, string>>({});
@@ -172,6 +178,7 @@ function QuranContent() {
     Promise.all([
       fetchSurahVerses(selectedSurah),
       fetchIndopakSurah(selectedSurah),
+      fetchUrduSurah(selectedSurah),
       fetchTajweedSurah(selectedSurah),
       fetchTafsir('mukhtasar', selectedSurah),
       fetchTafsir('maarif', selectedSurah),
@@ -179,10 +186,11 @@ function QuranContent() {
       fetchTafsir('jalalayn', selectedSurah),
       fetchTafsir('asbab', selectedSurah),
     ])
-      .then(([v, ip, tj, mk, mf, ik, jl, ab]) => {
+      .then(([v, ip, ur, tj, mk, mf, ik, jl, ab]) => {
         if (cancelled) return;
         setVerses(v);
         setIndopakVerses(ip);
+        setUrduVerses(ur);
         setTajweedMap(tj);
         setMukhtasar(mk);
         setMaarif(mf);
@@ -266,7 +274,7 @@ function QuranContent() {
       }
     };
     tick();
-    const id = window.setInterval(tick, 65);
+    const id = window.setInterval(tick, 110);
     return () => window.clearInterval(id);
   }, [audio, selectedSurah, surahWords, verses, wordTimings]);
 
@@ -311,8 +319,23 @@ function QuranContent() {
     }
   };
 
+  const getTranslationText = (ayah: AyahItem) => {
+    const mode = settings.audio.translationMode || 'auto';
+    if (mode === 'ur' && urduVerses[ayah.n - 1]) return urduVerses[ayah.n - 1];
+    if (mode === 'en') return ayah.en;
+    return isUr && urduVerses[ayah.n - 1] ? urduVerses[ayah.n - 1] : ayah.en;
+  };
+  const showBothLangs = (settings.audio.translationMode || 'auto') === 'both';
+  const primaryIsUr =
+    (settings.audio.translationMode || 'auto') === 'ur' ||
+    ((settings.audio.translationMode || 'auto') === 'auto' && isUr);
+
   const handleCopy = async (ayah: AyahItem) => {
-    const text = `${ayah.ar}\n\n${ayah.en}\n— Qur’an ${activeMeta?.nameSimple || selectedSurah} (${selectedSurah}:${ayah.n}), translation by Mufti Taqi Usmani`;
+    const tr = showBothLangs && urduVerses[ayah.n - 1]
+      ? `${urduVerses[ayah.n - 1]}\n\n${ayah.en}`
+      : getTranslationText(ayah);
+    const credit = primaryIsUr && urduVerses[ayah.n - 1] ? 'Bayan-ul-Quran (Dr. Israr Ahmad)' : 'Mufti Taqi Usmani';
+    const text = `${ayah.ar}\n\n${tr}\n— Qur’an ${activeMeta?.nameSimple || selectedSurah} (${selectedSurah}:${ayah.n}), translation by ${credit}`;
     try {
       await navigator.clipboard.writeText(text);
       toast.success(`Copied ${selectedSurah}:${ayah.n}`);
@@ -352,7 +375,7 @@ function QuranContent() {
     >
       <EditorialHeader
         eyebrow="Offline · 5 Classical Tafsirs · Mufti Taqi Usmani · Tajweed"
-        title="Al-Qur’an"
+        title={t('alQuran')}
         arabicWatermark="القرآن"
         rightSlot={
           <>
@@ -365,7 +388,7 @@ function QuranContent() {
                 updateAudioPrefs({ showTranslation: next });
               }}
             >
-              {showTranslation ? 'Hide English' : 'Show English'}
+              {showTranslation ? t('hideTranslation') : t('showTranslation')}
             </Button>
             <Button
               variant={showTafsirInline ? 'subtle' : 'primary'}
@@ -376,7 +399,7 @@ function QuranContent() {
                 updateAudioPrefs({ showTafsirInline: next });
               }}
             >
-              {showTafsirInline ? 'Hide Tafsir' : 'Show Tafsir'}
+              {showTafsirInline ? t('hideTafsir') : t('showTafsir')}
             </Button>
             <Button
               variant={tajweedColors ? 'primary' : 'subtle'}
@@ -386,14 +409,14 @@ function QuranContent() {
                 const next = !tajweedColors;
                 setTajweedColors(next);
                 updateAudioPrefs({ tajweedColors: next });
-                toast.success(next ? 'Tajweed colors On' : 'Tajweed colors Off');
+                toast.success(next ? t('tajweedOn') : t('tajweedOff'));
               }}
             >
-              Tajweed {tajweedColors ? 'On' : 'Off'}
+              {tajweedColors ? t('tajweedOn') : t('tajweedOff')}
             </Button>
             <Button variant="subtle" size="sm" onClick={() => setSettingsOpen(true)}>
               <SlidersHorizontal className="h-3.5 w-3.5 text-brass" />
-              Script & Font
+              {t('scriptAndFont')}
             </Button>
             {lastRead && tab !== 'reader' && (
               <Button variant="primary" size="sm" onClick={() => openSurah(lastRead.surah, lastRead.ayah)}>
@@ -408,12 +431,12 @@ function QuranContent() {
       <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
         {(
           [
-            { id: 'mushaf', label: 'Mushaf' },
-            { id: 'reader', label: 'Ayah by Ayah' },
-            { id: 'surahs', label: 'All 114 Surahs' },
-            { id: 'virtues', label: 'Virtues' },
-            { id: 'firdaus', label: 'Firdaus (23:1–11)' },
-            { id: 'planner', label: 'Daily Planner' },
+            { id: 'mushaf', label: t('mushaf') },
+            { id: 'reader', label: t('ayahByAyah') },
+            { id: 'surahs', label: t('all114Surahs') },
+            { id: 'virtues', label: t('virtues') },
+            { id: 'firdaus', label: isUr ? 'جنت الفردوس (23:1–11)' : 'Firdaus (23:1–11)' },
+            { id: 'planner', label: t('dailyPlanner') },
           ] as const
         ).map((t) => {
           const active =
@@ -912,24 +935,51 @@ function QuranContent() {
                       </div>
                     </div>
                     {showTranslation && (
-                      <p className="selectable text-sm leading-relaxed text-ivory/90">{ayah.en}</p>
+                      <div className="space-y-2">
+                        {showBothLangs && urduVerses[ayah.n - 1] ? (
+                          <>
+                            <p className="font-urdu selectable text-right text-base text-ivory/92">{urduVerses[ayah.n - 1]}</p>
+                            <p className="selectable text-sm leading-relaxed text-muted">{ayah.en}</p>
+                          </>
+                        ) : (
+                          <p className={cn('selectable text-sm leading-relaxed text-ivory/90', primaryIsUr && 'font-urdu text-right text-base')}>
+                            {getTranslationText(ayah)}
+                          </p>
+                        )}
+                      </div>
                     )}
                   </div>
                 );
               })()}
 
-              {/* Continuous English translation companion below Mushaf when enabled */}
+              {/* Continuous translation companion below Mushaf when enabled */}
               {showTranslation && (
                 <section className="mx-auto max-w-4xl space-y-2 border-t border-hairline/45 pt-5">
                   <div className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-brass">
-                    English Translation (Mufti Taqi Usmani)
+                    {showBothLangs
+                      ? `${t('urduTranslationLabel')} · ${t('translationLabel')}`
+                      : primaryIsUr
+                      ? t('urduTranslationLabel')
+                      : t('translationLabel')}
                   </div>
-                  <div className="space-y-2.5 text-sm leading-relaxed text-ivory/85">
+                  <div className={cn('space-y-3 text-sm leading-relaxed text-ivory/85', primaryIsUr && !showBothLangs && 'font-urdu text-right text-[15.5px]')}>
                     {verses.map((ayah) => (
-                      <p key={ayah.n} className="selectable">
-                        <span className="mr-2 font-mono text-[11px] text-brass">{ayah.n}.</span>
-                        {ayah.en}
-                      </p>
+                      <div key={ayah.n} className="selectable">
+                        {showBothLangs && urduVerses[ayah.n - 1] ? (
+                          <>
+                            <p className="font-urdu text-right text-[15.5px] text-ivory/92">
+                              <span className="ml-2 font-mono text-[11px] text-brass">{ayah.n}.</span>
+                              {urduVerses[ayah.n - 1]}
+                            </p>
+                            <p className="mt-0.5 text-xs text-muted">{ayah.en}</p>
+                          </>
+                        ) : (
+                          <p>
+                            <span className={cn('font-mono text-[11px] text-brass', primaryIsUr ? 'ml-2' : 'mr-2')}>{ayah.n}.</span>
+                            {getTranslationText(ayah)}
+                          </p>
+                        )}
+                      </div>
                     ))}
                   </div>
                 </section>
@@ -1083,9 +1133,16 @@ function QuranContent() {
                       )}
 
                       {showTranslation && (
-                        <p className="selectable mt-4 text-[15px] leading-relaxed text-ivory/92">
-                          {ayah.en}
-                        </p>
+                        showBothLangs && urduVerses[ayah.n - 1] ? (
+                          <div className="mt-4 space-y-2">
+                            <p className="font-urdu selectable text-right text-[16.5px] text-ivory/92">{urduVerses[ayah.n - 1]}</p>
+                            <p className="selectable text-sm leading-relaxed text-muted">{ayah.en}</p>
+                          </div>
+                        ) : (
+                          <p className={cn('selectable mt-4 text-[15px] leading-relaxed text-ivory/92', primaryIsUr && 'font-urdu text-right text-[16.5px]')}>
+                            {getTranslationText(ayah)}
+                          </p>
+                        )
                       )}
 
                       {showTafsirInline && shortTafsir && (
@@ -1379,13 +1436,13 @@ function QuranContent() {
                 <CraftSurface
                   key={r.id}
                   className={cn(
-                    'flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5',
+                    'flex flex-col gap-3 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between',
                     done && 'border-sacred/45 bg-sacred/10'
                   )}
                 >
                   <button
                     onClick={() => setRoutineChecks(toggleRoutineCheck(r.id))}
-                    className="flex min-w-0 flex-1 items-start gap-3 text-left"
+                    className="flex w-full min-w-0 items-start gap-3 text-left sm:flex-1"
                   >
                     <span
                       className={cn(
@@ -1454,6 +1511,17 @@ function QuranContent() {
                 </button>
               </div>
               <div className="mt-5 space-y-5">
+                <div className="rounded-2xl border border-brass/30 bg-brass/[0.06] p-3.5 text-[11.5px] leading-relaxed text-ivory/85">
+                  <div className="font-semibold text-brass">
+                    Why Uthmani shows a zabar next to khari zabar
+                  </div>
+                  <p className="mt-1">
+                    Verified official orthography — <strong>not</strong> an error:
+                    King Fahd <strong>Uthmani</strong> writes <span className="font-arabic text-base text-ivory" dir="rtl">مَـٰلِكِ</span> (fatha + dagger alif).
+                    If you grew up reading South Asian print, switch to <strong>Indo-Pak</strong> for pure <span className="font-arabic text-base text-ivory" dir="rtl">مٰلِكِ</span> (khari zabar only).
+                  </p>
+                </div>
+
                 <div>
                   <div className="mb-2 text-xs uppercase tracking-wider text-muted">Arabic Font</div>
                   <div className="grid gap-2 sm:grid-cols-2">

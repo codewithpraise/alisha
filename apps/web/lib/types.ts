@@ -54,6 +54,8 @@ export type BodyFontId =
   | 'source_serif';
 
 export type FontTrackingId = 'tight' | 'normal' | 'relaxed' | 'airy';
+export type CardStyleId = 'rounded' | 'editorial' | 'sharp';
+export type TranslationModeId = 'auto' | 'en' | 'ur' | 'both';
 export type TextColorPresetId =
   | 'theme'
   | 'crisp_white'
@@ -64,6 +66,8 @@ export type TextColorPresetId =
 
 export type UserGender = 'female' | 'male' | 'unspecified';
 export type QuranScriptStyle = 'uthmani' | 'indopak';
+export type AppLanguage = 'en' | 'ur';
+export type UrduFontId = 'nastaliq' | 'gulzar' | 'naskh' | 'lateef' | 'vazirmatn' | 'amiri';
 
 export type ArabicFontId =
   | 'amiri'
@@ -122,6 +126,7 @@ export interface AudioSettings {
   hifzPauseMode: '0' | '2' | '5' | 'auto';
   showTransliteration: boolean;
   showTranslation: boolean;
+  translationMode?: TranslationModeId;
   showTafsirInline: boolean;
   showWordByWord: boolean;
   arabicScale: 'sm' | 'md' | 'lg' | 'xl';
@@ -150,7 +155,11 @@ export interface VisualCustomization {
   haptics?: boolean;
   displayFont?: DisplayFontId;
   bodyFont?: BodyFontId;
+  urduDisplayFont?: UrduFontId;
+  urduBodyFont?: UrduFontId;
   fontTracking?: FontTrackingId;
+  cardStyle?: CardStyleId;
+  customAccentHex?: string;
   textColorPreset?: TextColorPresetId;
   customTextColor?: string;
 }
@@ -158,6 +167,7 @@ export interface VisualCustomization {
 export interface AppSettings {
   userName?: string;
   gender?: UserGender;
+  language?: AppLanguage;
   onboardingDone?: boolean;
   location: SavedLocation;
   method: CalcMethodId;
@@ -171,7 +181,7 @@ export interface AppSettings {
   warningLeadMinutes: number;
   hour12: boolean;
   theme: ThemePreference;
-  uiScale: 'compact' | 'normal' | 'large';
+  uiScale: 'compact' | 'normal' | 'large' | 'xlarge';
   visual: VisualCustomization;
   notifications: NotificationSettings;
   audio: AudioSettings;

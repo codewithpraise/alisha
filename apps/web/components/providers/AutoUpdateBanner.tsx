@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowDownToLine, Loader2, RefreshCw, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { useApp } from '@/lib/app-context';
+import { useI18n } from '@/lib/i18n';
 import { useQuranAudio } from '@/lib/quran-audio-context';
 import {
   APP_VERSION,
@@ -28,6 +29,7 @@ const CHECK_INTERVAL_MS = 4 * 3_600_000; // 4 hours (battery-friendly)
  */
 export function AutoUpdateBanner() {
   const { mounted, settings } = useApp();
+  const { isUr, t } = useI18n();
   const audio = useQuranAudio();
 
   const [remoteUpdate, setRemoteUpdate] = useState<RemoteVersionManifest | null>(null);
@@ -204,15 +206,15 @@ export function AutoUpdateBanner() {
           role="status"
           aria-live="polite"
           style={{ backgroundColor: 'rgb(var(--surface-rgb))' }}
-          className="fixed bottom-24 left-3 right-3 z-[80] mx-auto max-w-md rounded-2xl border border-brass/55 p-4 shadow-instrument md:bottom-6 md:left-auto md:right-6"
+          className={`fixed bottom-24 left-3 right-3 z-[80] mx-auto max-w-md rounded-2xl border border-brass/55 p-4 shadow-instrument md:bottom-6 ${isUr ? 'md:left-6 md:right-auto' : 'md:left-auto md:right-6'}`}
         >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-brass">
-                Update Available · v{APP_VERSION} → v{remoteUpdate.version}
+                {t('updateAvailable')} · v{APP_VERSION} → v{remoteUpdate.version}
               </div>
               <p className="mt-1 text-sm font-semibold text-ivory">
-                A newer release is ready (all your data stays safe)
+                {t('updateReadyDesc')}
               </p>
               {remoteUpdate.highlights?.length > 0 && (
                 <ul className="mt-2 space-y-0.5 text-xs text-muted">
@@ -232,7 +234,7 @@ export function AutoUpdateBanner() {
           </div>
           <div className="mt-3.5 flex items-center justify-end gap-2">
             <Button variant="ghost" size="xs" onClick={handleDismissNative}>
-              Later
+              {t('later')}
             </Button>
             <Button variant="primary" size="xs" onClick={handleInstallNative} disabled={installing}>
               {installing ? (
@@ -240,7 +242,7 @@ export function AutoUpdateBanner() {
               ) : (
                 <ArrowDownToLine className="h-3.5 w-3.5" />
               )}
-              {installing ? 'Starting…' : 'Update Now'}
+              {installing ? t('loading') : t('updateNow')}
             </Button>
           </div>
         </motion.aside>
@@ -258,15 +260,15 @@ export function AutoUpdateBanner() {
           className="fixed bottom-24 left-3 right-3 z-[80] mx-auto flex max-w-sm items-center justify-between gap-3 rounded-2xl border border-brass/55 px-4 py-3 shadow-instrument md:bottom-6 md:left-auto md:right-6"
         >
           <div className="min-w-0">
-            <div className="text-xs font-semibold text-ivory">New update ready</div>
-            <div className="text-[11px] text-muted">Tap to apply instantly</div>
+            <div className="text-xs font-semibold text-ivory">{t('pwaUpdateReady')}</div>
+            <div className="text-[11px] text-muted">{t('pwaUpdateSub')}</div>
           </div>
           <Button
             variant="primary"
             size="xs"
             onClick={() => window.location.reload()}
           >
-            <RefreshCw className="h-3 w-3" /> Reload
+            <RefreshCw className="h-3 w-3" /> {t('reload')}
           </Button>
         </motion.aside>
       )}

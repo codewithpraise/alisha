@@ -16,6 +16,7 @@ import {
 import { toast } from 'sonner';
 import { EditorialHeader } from '@/components/ui/EditorialHeader';
 import { Button } from '@/components/ui/button';
+import { useI18n } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
 type TabId = 'masail' | 'misconceptions' | 'zakat' | 'guides';
@@ -43,6 +44,7 @@ interface MisconceptionItem {
 const BOOKMARK_KEY = 'alisha_masail_saved_v1';
 
 export default function MasailPage() {
+  const { isUr, t } = useI18n();
   const [tab, setTab] = useState<TabId>('masail');
   const [items, setItems] = useState<MaslahItem[]>([]);
   const [myths, setMyths] = useState<MisconceptionItem[]>([]);
@@ -184,7 +186,7 @@ export default function MasailPage() {
       className="space-y-6"
     >
       <EditorialHeader
-        title="Masail of Deen"
+        title={t('masailTitle')}
         arabicWatermark="المسائل"
         rightSlot={
           tab === 'masail' && (
@@ -194,7 +196,7 @@ export default function MasailPage() {
                 onClick={() => setViewMode(viewMode === 'compare' ? 'hanafi' : 'compare')}
                 className="rounded-full border border-hairline bg-surface px-3 py-1.5 text-xs font-medium text-ivory hover:border-brass/60"
               >
-                {viewMode === 'compare' ? '4-Madhhab View' : 'Hanafi Summary'}
+                {viewMode === 'compare' ? t('madhhab4View') : t('hanafiSummary')}
               </button>
               <button
                 type="button"
@@ -207,7 +209,7 @@ export default function MasailPage() {
                 )}
               >
                 <Bookmark className={cn('h-3.5 w-3.5', savedOnly && 'fill-current')} />
-                Saved ({savedIds.length})
+                {t('saved')} ({savedIds.length})
               </button>
             </div>
           )
@@ -218,8 +220,8 @@ export default function MasailPage() {
       <div className="flex items-start gap-3 rounded-2xl border border-warn/40 bg-warn/10 px-4 py-3 text-xs leading-relaxed text-ivory/90">
         <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-warn" />
         <span>
-          <strong>Educational Study Guide — Not a Personal Fatwa.</strong>{' '}
-          Verified Hanafi &amp; 4-Madhhab summaries with primary citations. Consult a qualified local mufti for personal divorce, inheritance, medical, or complex financial cases.
+          {t('fatwaDisclaimer')}
+          {isUr ? <span className="mt-1 block text-muted">{t('englishRefNote')}</span> : null}
         </span>
       </div>
 
@@ -227,24 +229,24 @@ export default function MasailPage() {
       <div className="no-scrollbar flex flex-wrap gap-1.5">
         {(
           [
-            { id: 'masail', label: `All Masail (${items.length || 61})` },
-            { id: 'misconceptions', label: `Misconceptions (${myths.length || 30})` },
-            { id: 'zakat', label: 'Zakat Calculator' },
-            { id: 'guides', label: 'Sujud as-Sahw & Qasr' },
+            { id: 'masail', label: `${t('allMasail')} (${items.length || 61})` },
+            { id: 'misconceptions', label: `${t('misconceptions')} (${myths.length || 30})` },
+            { id: 'zakat', label: t('zakatCalculator') },
+            { id: 'guides', label: t('sujudQasrGuides') },
           ] as const
-        ).map((t) => (
+        ).map((tb) => (
           <button
-            key={t.id}
+            key={tb.id}
             type="button"
-            onClick={() => setTab(t.id)}
+            onClick={() => setTab(tb.id)}
             className={cn(
               'rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors',
-              tab === t.id
+              tab === tb.id
                 ? 'border-brass bg-brass text-brass-contrast font-semibold'
                 : 'border-hairline bg-surface text-muted hover:text-ivory'
             )}
           >
-            {t.label}
+            {tb.label}
           </button>
         ))}
       </div>

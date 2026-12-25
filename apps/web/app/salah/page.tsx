@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useApp } from '@/lib/app-context';
+import { getMadhabLabelLocalized, getPrayerNameLocalized, useI18n } from '@/lib/i18n';
 import {
   isNativeAndroid,
   openNativeNotificationSettings,
@@ -66,6 +67,7 @@ export default function SalahPage() {
     refreshLocationFromGps,
     refreshAll,
   } = useApp();
+  const { isUr, lang, t } = useI18n();
   const [locating, setLocating] = useState(false);
   const [qazaTab, setQazaTab] = useState<'pending' | 'archive'>('pending');
   const [umri, setUmri] = useState<QazaUmriCounts>(EMPTY_UMRI);
@@ -163,7 +165,7 @@ export default function SalahPage() {
             ? `${sch.methodLabel} · ${getMadhabMeta(settings.madhab).label}${hijriToday ? ` · ${hijriToday.formatted}` : ''}`
             : 'Salah prayer windows'
         }
-        title="Salah"
+        title={t('salah')}
         arabicWatermark="الصلاة"
         rightSlot={
           <>
@@ -225,7 +227,7 @@ export default function SalahPage() {
                   : 'border-hairline text-muted hover:text-ivory'
               )}
             >
-              {getMadhabMeta(m).label}
+              {getMadhabLabelLocalized(m, lang)}
             </button>
           ))}
         </div>
@@ -441,7 +443,7 @@ export default function SalahPage() {
                       : 'border-hairline/60 bg-raised/35'
                   )}
                 >
-                  <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-base font-semibold text-ivory">Isha &amp; Witr</span>

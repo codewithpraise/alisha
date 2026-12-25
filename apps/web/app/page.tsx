@@ -23,6 +23,7 @@ import {
   Wind,
 } from 'lucide-react';
 import { useApp } from '@/lib/app-context';
+import { getMadhabLabelLocalized, getPrayerNameLocalized, useI18n } from '@/lib/i18n';
 import { useQuranAudio } from '@/lib/quran-audio-context';
 import { CURATED_DAILY_AYAT, CURATED_DAILY_HADITHS } from '@/lib/adhkar-knowledge';
 import { getHijriParts } from '@/lib/hijri-calendar';
@@ -48,6 +49,7 @@ export default function TodayPage() {
     markPrayer,
   } = useApp();
   const audio = useQuranAudio();
+  const { isUr, lang, t } = useI18n();
   const [tasks, setTasks] = useState<TaskItem[]>([]);
   const [dhikrTotal, setDhikrTotal] = useState(0);
 
@@ -129,21 +131,21 @@ export default function TodayPage() {
   };
 
   const exploreItems = [
-    { href: '/duas', title: 'Duas', ar: 'الأدعية', sub: 'Rizq, Barakah, Beauty & Noor · Sahih, 40 Rabbana & Hisn', icon: ScrollText },
-    { href: '/hadith', title: 'Hadith', ar: 'الحديث', sub: '37,000+ records & 761 explained', icon: Scale },
-    { href: '/masail', title: 'Masail of Deen', ar: 'المسائل', sub: '61 verified rulings, 30 misconceptions & Zakat calculator', icon: Scale },
-    { href: '/qiraat', title: 'Qira’at & Talaffuz', ar: 'القراءات', sub: '17 Makharij, Tajweed, 10 Qira’at & voice mirror', icon: Mic },
-    { href: '/topics', title: 'Deen & Life', ar: 'الحياة', sub: '81 chapters: Marriage, Qur’an, Bioethics, Digital Ethics, Epistemology & More', icon: Layers },
-    { href: '/knowledge', title: 'History & Deen', ar: 'التاريخ', sub: '58 chapters: Zero-to-Alim, Glossary, 24 Fallacies, Seerah & Renewal', icon: Landmark },
-    { href: '/names', title: '99 Names', ar: 'الأسماء', sub: 'Asma al-Husna & contemplation', icon: MoonStar },
-    { href: '/calendar', title: 'Calendar & Fasts', ar: 'التقويم', sub: 'Ramadan, Shawwal, Sha’ban & Special Adhkar', icon: CalendarDays },
+    { href: '/duas', title: t('duas'), ar: 'الأدعية', sub: isUr ? 'رزق، برکت، خوبصورتی اور نور · مسنون اور 40 ربنا دعائیں' : 'Rizq, Barakah, Beauty & Noor · Sahih, 40 Rabbana & Hisn', icon: ScrollText },
+    { href: '/hadith', title: t('hadith'), ar: 'الحديث', sub: isUr ? '37,000 سے زائد مستند احادیث اور تشریحات' : '37,000+ records & 761 explained', icon: Scale },
+    { href: '/masail', title: t('masail'), ar: 'المسائل', sub: isUr ? '61 مستند مسائل، 30 غلط فہمیاں اور زکوٰۃ کیلکولیٹر' : '61 verified rulings, 30 misconceptions & Zakat calculator', icon: Scale },
+    { href: '/qiraat', title: t('qiraat'), ar: 'القراءات', sub: isUr ? '17 مخارج، تجوید، قراءات عشرہ اور تلفظ مشق' : '17 Makharij, Tajweed, 10 Qira’at & voice mirror', icon: Mic },
+    { href: '/topics', title: t('topics'), ar: 'الحياة', sub: isUr ? '81 تفصیلی ابواب: نکاح، عقیدہ، اخلاقیات اور جدید مسائل' : '81 chapters: Marriage, Qur’an, Bioethics, Digital Ethics, Epistemology & More', icon: Layers },
+    { href: '/knowledge', title: t('knowledge'), ar: 'التاريخ', sub: isUr ? '58 ابواب: سیرت، تاریخِ اسلام، مغالطے اور عالمیہ نصاب' : '58 chapters: Zero-to-Alim, Glossary, 24 Fallacies, Seerah & Renewal', icon: Landmark },
+    { href: '/names', title: t('names'), ar: 'الأسماء', sub: isUr ? 'اللہ کے 99 خوبصورت نام اور معانی' : 'Asma al-Husna & contemplation', icon: MoonStar },
+    { href: '/calendar', title: t('calendar'), ar: 'التقويم', sub: isUr ? 'رمضان، شوال، شعبان اور خاص ایام کے اذکار' : 'Ramadan, Shawwal, Sha’ban & Special Adhkar', icon: CalendarDays },
     ...(settings.showWomensFiqh !== false
-      ? [{ href: '/purity', title: 'Purity & Women', ar: 'الطهارة', sub: 'Hayd/Nifas auto-skip, Ghusl & pain duas', icon: Droplets }]
+      ? [{ href: '/purity', title: t('purity'), ar: 'الطهارة', sub: isUr ? 'حیض و نفاس، غسل اور درد میں آسانی کی دعائیں' : 'Hayd/Nifas auto-skip, Ghusl & pain duas', icon: Droplets }]
       : []),
-    { href: '/tasks', title: 'Tasks', ar: 'العمل', sub: 'Daily focus anchored around Salah', icon: ListChecks },
-    { href: '/muhasabah', title: 'Muhasabah', ar: 'المحاسبة', sub: 'Private tawbah & 8 Akhlaq traits', icon: HeartHandshake },
-    { href: '/sakinah', title: 'Sakinah', ar: 'السكينة', sub: 'Breathing rhythm & tadabbur flow', icon: Wind },
-    { href: '/progress', title: 'Progress', ar: 'الاستقامة', sub: 'Real logged consistency on device', icon: TrendingUp },
+    { href: '/tasks', title: t('tasks'), ar: 'العمل', sub: isUr ? 'نماز کے اوقات کے مطابق روزمرہ منصوبہ بندی' : 'Daily focus anchored around Salah', icon: ListChecks },
+    { href: '/muhasabah', title: t('muhasabah'), ar: 'المحاسبة', sub: isUr ? 'ذاتی محاسبہ، توبہ اور اخلاقی جائزہ' : 'Private tawbah & 8 Akhlaq traits', icon: HeartHandshake },
+    { href: '/sakinah', title: t('sakinah'), ar: 'السكينة', sub: isUr ? 'پرسکون سانس اور تدبر کا وقفہ' : 'Breathing rhythm & tadabbur flow', icon: Wind },
+    { href: '/progress', title: t('progress'), ar: 'الاستقامة', sub: isUr ? 'سالانہ جائزہ اور استقامت کا ریکارڈ' : 'Real logged consistency on device', icon: TrendingUp },
   ];
 
   return (
@@ -270,7 +272,7 @@ export default function TodayPage() {
                     {done && <Check className="h-2.5 w-2.5" />}
                   </span>
                   <span className={cn('text-sm font-medium', done ? 'text-muted' : 'text-ivory')}>
-                    {p.key === 'witr' ? 'Witr (Wajib)' : getPrayerLabel(p.key)}
+                    {p.key === 'witr' ? (isUr ? 'وتر (واجب)' : 'Witr (Wajib)') : getPrayerNameLocalized(p.key, lang)}
                   </span>
                   {excused && <span className="text-[10px] text-sacred">excused</span>}
                   {missed && !done && <span className="font-mono text-[10px] text-danger">qaza</span>}
@@ -286,18 +288,18 @@ export default function TodayPage() {
         {/* Open Hairline Daily Pulse */}
         <section className="grid grid-cols-2 divide-x divide-hairline/45 border-b border-hairline/45 pb-6">
           <Link href="/dhikr" className="pr-4">
-            <div className="text-[10px] uppercase tracking-[0.18em] text-brass">Adhkar</div>
+            <div className="text-[10px] uppercase tracking-[0.18em] text-brass">{t('adhkar')}</div>
             <div className="mt-1 font-serif text-4xl leading-none tabular-nums text-ivory">
               {mounted ? dhikrTotal : 0}
             </div>
-            <div className="mt-1 text-[11px] text-muted">counted today →</div>
+            <div className="mt-1 text-[11px] text-muted">{t('countedToday')}</div>
           </Link>
-          <Link href="/tasks" className="pl-5">
-            <div className="text-[10px] uppercase tracking-[0.18em] text-brass">Tasks</div>
+          <Link href="/tasks" className={isUr ? 'pr-5' : 'pl-5'}>
+            <div className="text-[10px] uppercase tracking-[0.18em] text-brass">{t('tasks')}</div>
             <div className="mt-1 font-serif text-4xl leading-none tabular-nums text-ivory">
               {completedTasks}/{tasks.length}
             </div>
-            <div className="mt-1 text-[11px] text-muted">completed →</div>
+            <div className="mt-1 text-[11px] text-muted">{t('completed')}</div>
           </Link>
         </section>
 
@@ -409,7 +411,7 @@ export default function TodayPage() {
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="mt-4 font-serif text-[clamp(4rem,7vw,6.2rem)] leading-[0.92] tracking-[-0.03em] text-ivory"
             >
-              {mounted ? (excused ? 'Rest & Dhikr' : salahState.headline) : 'أَلِيشَا'}
+              {mounted ? (excused ? t('restAndDhikr') : salahState.headline) : 'أَلِيشَا'}
             </motion.h1>
 
             <div className="mt-6">
@@ -430,7 +432,7 @@ export default function TodayPage() {
               )}
               {mounted && !excused && (
                 <div className="mt-2.5 text-xs text-muted">
-                  Next: <span className="text-ivory/90">{getPrayerLabel(salahState.nextPrayer)} · {formatClock(salahState.nextPrayerTime, tz, settings.hour12)}</span>
+                  {t('next')}: <span className="text-ivory/90">{getPrayerNameLocalized(salahState.nextPrayer, lang)} · {formatClock(salahState.nextPrayerTime, tz, settings.hour12)}</span>
                 </div>
               )}
             </div>
@@ -438,7 +440,7 @@ export default function TodayPage() {
             <p className="mt-6 max-w-xl border-l border-brass/55 pl-4 text-sm leading-relaxed text-muted">
               {mounted
                 ? excused
-                  ? 'Skipping Salah during Hayd or Nifas is obedience to Allah. Dhikr, Duas, Istighfar, Salawat, and listening to Qur’an remain deeply rewarded.'
+                  ? t('excusedNote')
                   : salahState.fiqhNote
                 : ''}
             </p>
@@ -448,7 +450,7 @@ export default function TodayPage() {
                 <Link href="/purity">
                   <Button variant="sacred" size="lg">
                     <Droplets className="h-4 w-4" />
-                    Period Care & Pain Duas
+                    {t('periodCareDuas')}
                   </Button>
                 </Link>
               ) : (
@@ -460,15 +462,15 @@ export default function TodayPage() {
                   >
                     <Check className="h-4 w-4" />
                     {todayLog.prayed[salahState.currentPrayer]
-                      ? `${getPrayerLabel(salahState.currentPrayer)} Logged`
-                      : `Mark ${getPrayerLabel(salahState.currentPrayer)} Prayed`}
+                      ? t('prayerLogged', { p: getPrayerNameLocalized(salahState.currentPrayer, lang) })
+                      : t('markPrayed', { p: getPrayerNameLocalized(salahState.currentPrayer, lang) })}
                   </Button>
                 )
               )}
               <Link href="/salah">
                 <Button variant="outline" size="lg">
                   <Compass className="h-4 w-4 text-brass" />
-                  Times, Qibla & Qaza
+                  {t('timesQiblaQaza')}
                 </Button>
               </Link>
             </div>
@@ -484,9 +486,9 @@ export default function TodayPage() {
         {/* Live 24-Hour Day Timeline Ribbon */}
         <section className="border-y border-hairline/45 py-6">
           <div className="mb-3 flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-subtle">
-            <span>Solar Day Cycle · {settings.madhab.charAt(0).toUpperCase() + settings.madhab.slice(1)} Boundaries</span>
+            <span>{t('solarDayCycle')} · {getMadhabLabelLocalized(settings.madhab, lang)} {t('boundaries')}</span>
             <span className="font-mono text-ivory">
-              {excused ? 'Excused' : `${completedPrayers}/6 logged`}
+              {excused ? t('excused') : `${completedPrayers}/6 ${t('logged')}`}
             </span>
           </div>
           {mounted && (
@@ -525,7 +527,7 @@ export default function TodayPage() {
           <div className="min-w-0 space-y-6 border-t border-brass/50 pt-7">
             <div className="flex items-center justify-between gap-3">
               <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-brass">
-                Verse of the Day · {dailyAyah.surahName} {dailyAyah.surahNumber}:{dailyAyah.ayahRange}
+                {t('verseOfTheDay')} · {dailyAyah.surahName} {dailyAyah.surahNumber}:{dailyAyah.ayahRange}
               </span>
               <span className="text-xs text-muted">{dailyAyah.theme}</span>
             </div>
@@ -561,7 +563,7 @@ export default function TodayPage() {
             <div className="mt-8 space-y-3 border-t border-hairline/45 pt-7">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-sacred">
-                  Daily Hadith · {dailyHadith.collection} #{dailyHadith.hadithNumber}
+                  {t('dailyHadith')} · {dailyHadith.collection} #{dailyHadith.hadithNumber}
                 </span>
                 <span className="text-xs text-muted">{dailyHadith.grade}</span>
               </div>
@@ -589,27 +591,27 @@ export default function TodayPage() {
             <div className="border-b border-hairline/45 pb-7">
               <div className="flex items-baseline justify-between">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brass">
-                  Today’s Adhkar
+                  {t('todaysAdhkar')}
                 </span>
                 <Link href="/dhikr" className="text-xs text-muted hover:text-brass">
-                  Open Tasbih →
+                  {t('openTasbih')}
                 </Link>
               </div>
               <div className="mt-2 flex items-baseline gap-3">
                 <span className="font-serif text-6xl leading-none tabular-nums text-ivory">
                   {mounted ? dhikrTotal : 0}
                 </span>
-                <span className="text-xs text-muted">counted today</span>
+                <span className="text-xs text-muted">{t('countedToday')}</span>
               </div>
             </div>
 
             <div>
               <div className="mb-3 flex items-baseline justify-between">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brass">
-                  Focus Tasks · {completedTasks}/{tasks.length}
+                  {t('focusTasks')} · {completedTasks}/{tasks.length}
                 </span>
                 <Link href="/tasks" className="text-xs text-muted hover:text-brass">
-                  Manage →
+                  {t('manage')}
                 </Link>
               </div>
               <div className="divide-y divide-hairline/40">
@@ -642,7 +644,7 @@ export default function TodayPage() {
           <div className="mb-3 flex items-center gap-3">
             <span className="h-[1px] w-8 bg-brass/75" />
             <h2 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-brass">
-              Directory
+              {t('directory')}
             </h2>
           </div>
           <div className="divide-y divide-hairline/40 border-y border-hairline/55">

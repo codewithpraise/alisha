@@ -643,8 +643,90 @@ html[data-text-color='custom'] { --text-rgb: var(--custom-text-rgb, 243 239 230)
   font-variant-numeric: tabular-nums;
 }
 
+/* Native Urdu (اردو) RTL + Switchable Authentic Urdu Fonts (Nastaliq, Gulzar, Naskh, Lateef, Vazirmatn, Amiri) */
+:root {
+  --font-urdu-body: var(--font-nastaliq), 'Noto Nastaliq Urdu', system-ui, sans-serif;
+  --font-urdu-display: var(--font-gulzar), var(--font-nastaliq), serif;
+}
+html[data-urdu-body-font='nastaliq'] { --font-urdu-body: var(--font-nastaliq), 'Noto Nastaliq Urdu', system-ui, sans-serif; }
+html[data-urdu-body-font='gulzar'] { --font-urdu-body: var(--font-gulzar), 'Gulzar', system-ui, sans-serif; }
+html[data-urdu-body-font='naskh'] { --font-urdu-body: var(--font-naskh), 'Noto Naskh Arabic', system-ui, sans-serif; }
+html[data-urdu-body-font='lateef'] { --font-urdu-body: var(--font-lateef), 'Lateef', system-ui, sans-serif; }
+html[data-urdu-body-font='vazirmatn'] { --font-urdu-body: var(--font-vazirmatn), 'Vazirmatn', system-ui, sans-serif; }
+html[data-urdu-body-font='amiri'] { --font-urdu-body: var(--font-amiri), 'Amiri', serif; }
+
+html[data-urdu-display-font='gulzar'] { --font-urdu-display: var(--font-gulzar), 'Gulzar', serif; }
+html[data-urdu-display-font='nastaliq'] { --font-urdu-display: var(--font-nastaliq), 'Noto Nastaliq Urdu', serif; }
+html[data-urdu-display-font='naskh'] { --font-urdu-display: var(--font-naskh), 'Noto Naskh Arabic', serif; }
+html[data-urdu-display-font='lateef'] { --font-urdu-display: var(--font-lateef), 'Lateef', serif; }
+html[data-urdu-display-font='vazirmatn'] { --font-urdu-display: var(--font-vazirmatn), 'Vazirmatn', sans-serif; }
+html[data-urdu-display-font='amiri'] { --font-urdu-display: var(--font-amiri), 'Amiri', serif; }
+
+.font-urdu {
+  font-family: var(--font-urdu-body);
+  line-height: 2.25;
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+html[data-urdu-body-font='naskh'] .font-urdu,
+html[data-urdu-body-font='vazirmatn'] .font-urdu,
+html[data-urdu-body-font='amiri'] .font-urdu {
+  line-height: 1.9;
+}
+
+html[data-lang='ur'] body {
+  font-family: var(--font-urdu-body);
+  line-height: 2.05;
+  letter-spacing: 0 !important;
+}
+html[data-lang='ur'][data-urdu-body-font='naskh'] body,
+html[data-lang='ur'][data-urdu-body-font='vazirmatn'] body,
+html[data-lang='ur'][data-urdu-body-font='amiri'] body {
+  line-height: 1.75;
+}
+
+html[data-lang='ur'] .font-serif {
+  font-family: var(--font-urdu-display);
+  line-height: 1.85;
+  letter-spacing: 0 !important;
+}
+
+html[data-lang='ur'] .font-mono {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+html[data-lang='ur'] h1,
+html[data-lang='ur'] h2,
+html[data-lang='ur'] h3 {
+  line-height: 1.7;
+}
+
+html[data-lang='ur'] .tracking-\[0\.2em\],
+html[data-lang='ur'] .tracking-\[0\.22em\],
+html[data-lang='ur'] .tracking-\[0\.18em\],
+html[data-lang='ur'] .tracking-\[0\.16em\],
+html[data-lang='ur'] .tracking-wider {
+  letter-spacing: 0 !important;
+}
+
 [id] {
   scroll-margin-top: 88px;
+}
+
+/* Custom UI Scale (incl. Extra Large for comfortable reading) */
+html[data-ui-scale='xlarge'] {
+  font-size: 18px;
+}
+
+/* Card Corner Silhouette Customization */
+html[data-card-style='sharp'] .instrument-card,
+html[data-card-style='sharp'] .craft-glow-layer {
+  border-radius: 0.375rem !important;
+}
+html[data-card-style='editorial'] .instrument-card,
+html[data-card-style='editorial'] .craft-glow-layer {
+  border-radius: 0.875rem !important;
 }
 
 html[data-touch-glow='off'] .craft-glow-layer {

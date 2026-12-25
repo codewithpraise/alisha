@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useApp } from '@/lib/app-context';
+import { useI18n } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
 import { AlishaArabicWordmark } from '@/components/ui/AlishaLogo';
 import { cn } from '@/lib/utils';
@@ -10,6 +11,7 @@ import type { UserGender } from '@/lib/types';
 
 export function OnboardingModal() {
   const { mounted, settings, updateSettings } = useApp();
+  const { isUr, t } = useI18n();
   const [name, setName] = useState('');
   const [gender, setGender] = useState<UserGender>('unspecified');
 
@@ -64,34 +66,50 @@ export function OnboardingModal() {
         >
           <div className="flex flex-col items-center text-center">
             <AlishaArabicWordmark className="text-4xl text-brass" />
-            <h2 className="mt-2 font-serif text-3xl text-ivory">Assalamu Alaikum</h2>
+            <h2 className="mt-2 font-serif text-3xl text-ivory">{t('assalamuAlaikum')}</h2>
             <p className="mt-1 text-xs leading-relaxed text-muted">
-              Private to this device only. This lets us greet you gently and tailor sections like Women’s Purity automatically.
+              {t('onboardingDesc')}
             </p>
+            <div className="mt-3 inline-flex rounded-full border border-hairline bg-raised p-0.5 text-xs">
+              <button
+                type="button"
+                onClick={() => updateSettings({ ...settings, language: 'en' })}
+                className={cn('rounded-full px-3.5 py-1 font-medium transition-colors', !isUr ? 'bg-brass text-brass-contrast font-semibold' : 'text-muted hover:text-ivory')}
+              >
+                English
+              </button>
+              <button
+                type="button"
+                onClick={() => updateSettings({ ...settings, language: 'ur' })}
+                className={cn('rounded-full px-3.5 py-1 font-medium transition-colors', isUr ? 'bg-brass text-brass-contrast font-semibold' : 'text-muted hover:text-ivory')}
+              >
+                اردو
+              </button>
+            </div>
           </div>
 
           <div className="space-y-4">
             <label htmlFor="onboard-name" className="block text-xs font-medium text-muted">
-              Your Name (optional)
+              {t('yourNameOptional')}
               <input
                 id="onboard-name"
                 name="onboard-name"
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="e.g., Amina or Yusuf"
+                placeholder={isUr ? 'مثلاً: آمنہ یا یوسف' : 'e.g., Amina or Yusuf'}
                 className="mt-1.5 h-11 w-full rounded-xl border border-hairline bg-raised px-3.5 text-sm text-ivory placeholder:text-subtle focus:border-brass focus:outline-none"
               />
             </label>
 
             <div>
-              <div className="mb-2 text-xs font-medium text-muted">Gender</div>
+              <div className="mb-2 text-xs font-medium text-muted">{t('gender')}</div>
               <div className="grid grid-cols-3 gap-2">
                 {(
                   [
-                    { id: 'female', label: 'Female', hint: 'Shows Purity' },
-                    { id: 'male', label: 'Male', hint: 'Hides Purity' },
-                    { id: 'unspecified', label: 'Skip', hint: 'Keep all' },
+                    { id: 'female', label: t('female'), hint: isUr ? 'طہارت شامل' : 'Shows Purity' },
+                    { id: 'male', label: t('male'), hint: isUr ? 'طہارت پوشیدہ' : 'Hides Purity' },
+                    { id: 'unspecified', label: t('skip'), hint: isUr ? 'سب دکھائیں' : 'Keep all' },
                   ] as const
                 ).map((g) => (
                   <button

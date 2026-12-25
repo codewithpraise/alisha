@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Bell, Calendar, Check, Download, Globe, Loader2, MapPin, ShieldCheck, Smartphone, Trash2, Upload } from 'lucide-react';
 import { toast } from 'sonner';
 import { useApp } from '@/lib/app-context';
+import { useI18n } from '@/lib/i18n';
 import { useQuranAudio } from '@/lib/quran-audio-context';
 import {
   buildUpcomingAlerts,
@@ -46,6 +47,7 @@ import type {
   ArabicFontId,
   BodyFontId,
   CalcMethodId,
+  CardStyleId,
   DisplayFontId,
   FontTrackingId,
   HighLatRuleId,
@@ -53,8 +55,19 @@ import type {
   SoundMode,
   TextColorPresetId,
   ThemePreference,
+  TranslationModeId,
+  UrduFontId,
   UserGender,
 } from '@/lib/types';
+
+const URDU_FONTS: { id: UrduFontId; label: string; styleHint: string; cssVar: string }[] = [
+  { id: 'nastaliq', label: 'Noto Nastaliq Urdu', styleHint: 'Classic Pakistani Nastaliq', cssVar: 'var(--font-nastaliq)' },
+  { id: 'gulzar', label: 'Gulzar', styleHint: 'Modern Legible Nastaliq', cssVar: 'var(--font-gulzar)' },
+  { id: 'naskh', label: 'Noto Naskh Arabic', styleHint: 'Crisp Horizontal UI', cssVar: 'var(--font-naskh)' },
+  { id: 'lateef', label: 'Lateef', styleHint: 'Flowing Indo-Pak Script', cssVar: 'var(--font-lateef)' },
+  { id: 'vazirmatn', label: 'Vazirmatn', styleHint: 'Clean Modern Sans', cssVar: 'var(--font-vazirmatn)' },
+  { id: 'amiri', label: 'Amiri', styleHint: 'Dignified Literary Naskh', cssVar: 'var(--font-amiri)' },
+];
 
 const ACCENT_SWATCHES: { id: AccentPaletteId; label: string; color: string }[] = [
   { id: 'brass', label: 'Brass', color: '#d6ac5c' },
@@ -75,6 +88,7 @@ export default function SettingsPage() {
     isStandalone,
     triggerPwaInstall,
   } = useApp();
+  const { isUr, t } = useI18n();
   const audio = useQuranAudio();
   const [locating, setLocating] = useState(false);
   const [showSchedule, setShowSchedule] = useState(false);
@@ -204,9 +218,54 @@ export default function SettingsPage() {
     >
       <EditorialHeader
         eyebrow="Preferences, installation, alerts, prayer calculation & local backup"
-        title="Settings"
+        title={t('settingsTitle')}
         arabicWatermark="الإعدادات"
       />
+
+      {/* Language Switcher (English ↔ اردو RTL) */}
+      <section className="instrument-card space-y-4 rounded-3xl p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-serif text-2xl text-ivory">{t('languageLabel')}</h2>
+            <p className="mt-0.5 text-xs text-muted">
+              {isUr
+                ? 'پوری ایپ، نیویگیشن اور قرآن مجید کا ترجمہ اردو (دائیں سے بائیں) میں تبدیل ہو گیا ہے'
+                : 'Switch the entire app interface, RTL layout, and Qur’an translation between English & Urdu (اردو).'}
+            </p>
+          </div>
+          <span className="rounded-full border border-brass/40 bg-brass/12 px-3 py-1 font-mono text-[11px] font-semibold text-brass">
+            {isUr ? 'RTL · اردو' : 'LTR · EN'}
+          </span>
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onClick={() => updateSettings({ ...settings, language: 'en' })}
+            className={cn(
+              'flex flex-col items-start rounded-2xl border p-4 text-left transition-colors',
+              !isUr ? 'border-brass bg-brass/16' : 'border-hairline bg-surface hover:border-brass/45'
+            )}
+          >
+            <span className="text-base font-semibold text-ivory">English</span>
+            <span className="mt-0.5 text-xs text-muted">Left-to-right · Mufti Taqi Usmani</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => updateSettings({ ...settings, language: 'ur' })}
+            className={cn(
+              'flex flex-col items-end rounded-2xl border p-4 text-right transition-colors',
+              isUr ? 'border-brass bg-brass/16' : 'border-hairline bg-surface hover:border-brass/45'
+            )}
+          >
+            <span className="text-lg font-semibold text-ivory" style={{ fontFamily: 'var(--font-nastaliq), serif' }}>
+              اردو
+            </span>
+            <span className="mt-0.5 text-xs text-muted" style={{ fontFamily: 'var(--font-vazirmatn), sans-serif' }}>
+              دائیں سے بائیں · بیان القرآن (آف لائن)
+            </span>
+          </button>
+        </div>
+      </section>
 
       {/* Dual Install Options: PWA (Browser App) vs Standalone Offline Android APK */}
       <section className="space-y-3">
@@ -353,7 +412,7 @@ export default function SettingsPage() {
       <section className="instrument-card space-y-4 rounded-3xl p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-serif text-2xl text-ivory">App Version &amp; Updates</h2>
+            <h2 className="font-serif text-2xl text-ivory">{t('appVersionTitle')}</h2>
             <p className="mt-0.5 font-mono text-xs text-muted">
               Installed: <strong className="text-brass">v{APP_VERSION}</strong> (Build {APP_VERSION_CODE}) · {APP_BUILD_DATE}
             </p>
@@ -361,7 +420,7 @@ export default function SettingsPage() {
           <div className="flex flex-wrap gap-2">
             <Button variant="subtle" size="sm" onClick={handleCheckUpdate} disabled={checkingUpdate}>
               {checkingUpdate ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
-              {checkingUpdate ? 'Checking…' : 'Check for Updates'}
+              {checkingUpdate ? t('loading') : t('checkForUpdates')}
             </Button>
             {updateResult?.available && (
               <Button variant="primary" size="sm" onClick={handleInstallUpdate} disabled={installingUpdate}>
@@ -1262,6 +1321,85 @@ export default function SettingsPage() {
               </label>
             </div>
 
+            {/* Dedicated Offline Urdu Font Pickers (Display + Body with Live Preview) */}
+            <div className="space-y-3 border-t border-hairline/45 pt-4">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <label htmlFor="settings-urdu-display-font" className="text-xs text-muted">
+                  {isUr ? 'اردو سرخیوں کا فونٹ (Display)' : 'Urdu Heading / Display Font'}
+                  <select
+                    id="settings-urdu-display-font"
+                    name="settings-urdu-display-font"
+                    value={settings.visual?.urduDisplayFont || 'gulzar'}
+                    onChange={(e) =>
+                      updateSettings({
+                        ...settings,
+                        visual: { ...settings.visual, urduDisplayFont: e.target.value as UrduFontId },
+                      })
+                    }
+                    className="mt-1.5 h-10 w-full rounded-xl border border-hairline bg-raised px-3 text-sm text-ivory"
+                  >
+                    {URDU_FONTS.map((f) => (
+                      <option key={f.id} value={f.id}>
+                        {f.label} — {f.styleHint}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label htmlFor="settings-urdu-body-font" className="text-xs text-muted">
+                  {isUr ? 'اردو متن اور ترجمے کا فونٹ (Body)' : 'Urdu Body & Translation Font'}
+                  <select
+                    id="settings-urdu-body-font"
+                    name="settings-urdu-body-font"
+                    value={settings.visual?.urduBodyFont || 'nastaliq'}
+                    onChange={(e) =>
+                      updateSettings({
+                        ...settings,
+                        visual: { ...settings.visual, urduBodyFont: e.target.value as UrduFontId },
+                      })
+                    }
+                    className="mt-1.5 h-10 w-full rounded-xl border border-hairline bg-raised px-3 text-sm text-ivory"
+                  >
+                    {URDU_FONTS.map((f) => (
+                      <option key={f.id} value={f.id}>
+                        {f.label} — {f.styleHint}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                {URDU_FONTS.map((f) => {
+                  const selected = (settings.visual?.urduBodyFont || 'nastaliq') === f.id;
+                  return (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() =>
+                        updateSettings({
+                          ...settings,
+                          visual: { ...settings.visual, urduBodyFont: f.id, urduDisplayFont: f.id },
+                        })
+                      }
+                      className={cn(
+                        'flex flex-col items-stretch rounded-2xl border p-3 text-right transition-colors',
+                        selected ? 'border-brass bg-brass/14' : 'border-hairline bg-raised/35 hover:border-brass/45'
+                      )}
+                    >
+                      <span className="text-left text-[11px] font-semibold text-ivory">{f.label}</span>
+                      <span className="text-left text-[10px] text-subtle">{f.styleHint}</span>
+                      <span
+                        dir="rtl"
+                        className="mt-2 text-base leading-[2.1] text-brass"
+                        style={{ fontFamily: `${f.cssVar}, sans-serif` }}
+                      >
+                        سکون اور استقامت کا سفر
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             <div>
               <div className="mb-1.5 text-xs text-muted">Letter Spacing (Fix Tight Text)</div>
               <div className="grid grid-cols-4 gap-1.5">
@@ -1285,6 +1423,158 @@ export default function SettingsPage() {
                     {tr}
                   </button>
                 ))}
+              </div>
+            </div>
+
+            {/* Extra Customization: UI Size (4 levels), Card Corner Silhouette, Qur'an Translation Language & Custom Accent */}
+            <div className="space-y-4 border-t border-hairline/45 pt-4">
+              <div>
+                <div className="mb-1.5 text-xs text-muted">
+                  {isUr ? 'الفاظ اور انٹرفیس کا سائز' : 'Reading & Interface Text Size'}
+                </div>
+                <div className="grid grid-cols-4 gap-1.5">
+                  {(
+                    [
+                      { id: 'compact', label: isUr ? 'چھوٹا' : 'Compact' },
+                      { id: 'normal', label: isUr ? 'مناسب' : 'Normal' },
+                      { id: 'large', label: isUr ? 'بڑا' : 'Large' },
+                      { id: 'xlarge', label: isUr ? 'بہت بڑا' : 'XL' },
+                    ] as const
+                  ).map((sz) => (
+                    <button
+                      key={sz.id}
+                      type="button"
+                      onClick={() => updateSettings({ ...settings, uiScale: sz.id })}
+                      className={cn(
+                        'rounded-xl border py-2 text-xs font-medium',
+                        settings.uiScale === sz.id
+                          ? 'border-brass bg-brass text-brass-contrast font-semibold'
+                          : 'border-hairline bg-raised/40 text-muted hover:text-ivory'
+                      )}
+                    >
+                      {sz.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <div className="mb-1.5 text-xs text-muted">
+                    {isUr ? 'کارڈ کونوں کا انداز' : 'Card Corner Style'}
+                  </div>
+                  <div className="grid grid-cols-3 gap-1.5">
+                    {(
+                      [
+                        { id: 'rounded', label: isUr ? 'گول' : 'Soft' },
+                        { id: 'editorial', label: isUr ? 'کتابی' : 'Editorial' },
+                        { id: 'sharp', label: isUr ? 'نوکیلا' : 'Sharp' },
+                      ] as { id: CardStyleId; label: string }[]
+                    ).map((cs) => (
+                      <button
+                        key={cs.id}
+                        type="button"
+                        onClick={() =>
+                          updateSettings({
+                            ...settings,
+                            visual: { ...settings.visual, cardStyle: cs.id },
+                          })
+                        }
+                        className={cn(
+                          'rounded-xl border py-2 text-xs font-medium',
+                          (settings.visual?.cardStyle || 'rounded') === cs.id
+                            ? 'border-brass bg-brass text-brass-contrast font-semibold'
+                            : 'border-hairline bg-raised/40 text-muted hover:text-ivory'
+                        )}
+                      >
+                        {cs.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <div className="mb-1.5 text-xs text-muted">
+                    {isUr ? 'قرآن ترجمہ کی زبان' : 'Qur’an Translation Mode'}
+                  </div>
+                  <select
+                    aria-label="Qur'an Translation Mode"
+                    value={settings.audio.translationMode || 'auto'}
+                    onChange={(e) =>
+                      updateSettings({
+                        ...settings,
+                        audio: { ...settings.audio, translationMode: e.target.value as TranslationModeId },
+                      })
+                    }
+                    className="h-[38px] w-full rounded-xl border border-hairline bg-raised px-3 text-xs text-ivory"
+                  >
+                    <option value="auto">{isUr ? 'خودکار (ایپ کی زبان)' : 'Auto (follow app language)'}</option>
+                    <option value="ur">{isUr ? 'صرف اردو (بیان القرآن)' : 'Urdu only (Bayan-ul-Quran)'}</option>
+                    <option value="en">{isUr ? 'صرف انگریزی' : 'English only (Mufti Taqi Usmani)'}</option>
+                    <option value="both">{isUr ? 'دونوں ساتھ (اردو + انگریزی)' : 'Bilingual (Urdu + English)'}</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <label className="flex items-center gap-2.5 text-xs text-muted">
+                  <span>{isUr ? 'اپنا پسندیدہ ایکسینٹ رنگ' : 'Custom Accent Color'}</span>
+                  <input
+                    type="color"
+                    aria-label="Custom accent color picker"
+                    value={settings.visual?.customAccentHex || '#d6ac5c'}
+                    onChange={(e) =>
+                      updateSettings({
+                        ...settings,
+                        visual: { ...settings.visual, customAccentHex: e.target.value },
+                      })
+                    }
+                    className="h-8 w-10 cursor-pointer rounded-lg border border-hairline bg-transparent"
+                  />
+                  {settings.visual?.customAccentHex && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        updateSettings({
+                          ...settings,
+                          visual: { ...settings.visual, customAccentHex: '' },
+                        })
+                      }
+                      className="text-[11px] text-brass hover:underline"
+                    >
+                      {t('reset')}
+                    </button>
+                  )}
+                </label>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateSettings({
+                      ...settings,
+                      theme: 'auto',
+                      uiScale: 'normal',
+                      visual: {
+                        ...settings.visual,
+                        accent: 'brass',
+                        motion: 'full',
+                        cardDensity: 'balanced',
+                        touchGlow: true,
+                        displayFont: 'lora',
+                        bodyFont: 'jakarta',
+                        urduDisplayFont: 'gulzar',
+                        urduBodyFont: 'nastaliq',
+                        fontTracking: 'normal',
+                        cardStyle: 'rounded',
+                        customAccentHex: '',
+                        textColorPreset: 'theme',
+                      },
+                    })
+                  }
+                  className="rounded-full border border-hairline px-3 py-1.5 text-[11px] text-muted hover:border-brass/50 hover:text-ivory"
+                >
+                  {isUr ? 'ڈیزائن ڈیفالٹ پر واپس لائیں' : 'Reset Appearance Defaults'}
+                </button>
               </div>
             </div>
 

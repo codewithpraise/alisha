@@ -55,6 +55,7 @@ const KEYS = {
 export const OBLIGATORY_KEYS: ObligatoryKey[] = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'witr'];
 
 export const DEFAULT_SETTINGS: AppSettings = {
+  language: 'en',
   location: PRESET_LOCATIONS[0],
   method: 'auto',
   madhab: 'hanafi',
@@ -80,7 +81,11 @@ export const DEFAULT_SETTINGS: AppSettings = {
     haptics: true,
     displayFont: 'lora',
     bodyFont: 'jakarta',
+    urduDisplayFont: 'gulzar',
+    urduBodyFont: 'nastaliq',
     fontTracking: 'normal',
+    cardStyle: 'rounded',
+    customAccentHex: '',
     textColorPreset: 'theme',
     customTextColor: '#f3efe6',
   },
@@ -119,6 +124,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
     hifzPauseMode: '0',
     showTransliteration: false,
     showTranslation: true,
+    translationMode: 'auto',
     showTafsirInline: true,
     showWordByWord: true,
     arabicScale: 'md',

@@ -101,7 +101,7 @@ export function PersistentAudioDock() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 30, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-          className="fixed inset-x-3 bottom-[88px] z-40 transition-[left] duration-300 md:left-[calc(var(--sidebar-w,252px)+20px)] md:right-6 md:bottom-5"
+          className="fixed inset-x-3 bottom-[88px] z-40 transition-[left,right] duration-300 md:left-[calc(var(--sidebar-w,252px)+20px)] md:right-6 md:bottom-5 rtl:md:left-6 rtl:md:right-[calc(var(--sidebar-w,252px)+20px)]"
         >
           <div className="instrument-card brass-frame mx-auto max-w-4xl overflow-hidden rounded-2xl">
             {/* Top slim scrub progress line cleanly clipped inside rounded top border */}

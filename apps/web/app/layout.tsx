@@ -3,6 +3,7 @@ import {
   Amiri,
   Amiri_Quran,
   DM_Sans,
+  Gulzar,
   Instrument_Serif,
   Inter,
   JetBrains_Mono,
@@ -15,6 +16,7 @@ import {
   Plus_Jakarta_Sans,
   Scheherazade_New,
   Source_Serif_4,
+  Vazirmatn,
 } from 'next/font/google';
 import './globals.css';
 import { Providers } from '@/components/providers/Providers';
@@ -117,6 +119,19 @@ const nastaliq = Noto_Nastaliq_Urdu({
   display: 'swap',
 });
 
+const gulzar = Gulzar({
+  subsets: ['arabic', 'latin'],
+  weight: ['400'],
+  variable: '--font-gulzar',
+  display: 'swap',
+});
+
+const vazirmatn = Vazirmatn({
+  subsets: ['arabic', 'latin'],
+  variable: '--font-vazirmatn',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
   title: 'أَلِيشَا',
   description: 'Offline-first Islamic worship, Qur’an, Hadith, Adhkar, and daily discipline.',
@@ -150,8 +165,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       data-arabic-font="scheherazade"
       data-display-font="lora"
       data-body-font="jakarta"
+      data-urdu-display-font="gulzar"
+      data-urdu-body-font="nastaliq"
       data-font-tracking="normal"
-      className={`${plusJakarta.variable} ${inter.variable} ${dmSans.variable} ${nunito.variable} ${lora.variable} ${playfair.variable} ${sourceSerif.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${amiri.variable} ${amiriQuran.variable} ${scheherazade.variable} ${naskh.variable} ${lateef.variable} ${nastaliq.variable}`}
+      className={`${plusJakarta.variable} ${inter.variable} ${dmSans.variable} ${nunito.variable} ${lora.variable} ${playfair.variable} ${sourceSerif.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${amiri.variable} ${amiriQuran.variable} ${scheherazade.variable} ${naskh.variable} ${lateef.variable} ${nastaliq.variable} ${gulzar.variable} ${vazirmatn.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-[100dvh] antialiased">

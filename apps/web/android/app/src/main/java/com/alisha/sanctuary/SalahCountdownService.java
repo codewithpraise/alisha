@@ -108,6 +108,15 @@ public class SalahCountdownService extends Service {
     private void updateNotification() {
         NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         if (nm != null) nm.notify(NOTIF_ID, buildNotification());
+        // Stop periodic wakeups once current window expires or user is excused (syncState restarts it!)
+        JSONObject state = SalahPrefs.loadState(this);
+        if (state != null) {
+            boolean excused = state.optBoolean("excused", false);
+            long targetEnd = state.optLong("targetEndMs", 0L);
+            if (excused || targetEnd <= System.currentTimeMillis()) {
+                handler.removeCallbacks(ticker);
+            }
+        }
     }
 
     private Notification buildNotification() {

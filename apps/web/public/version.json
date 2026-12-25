@@ -1,13 +1,13 @@
 {
-  "version": "2.1.0",
-  "versionCode": 11,
+  "version": "2.2.0",
+  "versionCode": 12,
   "buildDate": "2026-12-25",
   "apkUrl": "https://alisha-deen.vercel.app/downloads/alisha-android.apk",
   "highlights": [
-    "Automatic PWA & Android in-place update checker (zero data loss, zero uninstall)",
-    "Upgraded everyday Tasks: Top 3 MITs, +1d defer, routines, search, sort, streaks & scratchpad",
-    "61 verified Masail + 30 Common Misconceptions + offline Hanafi Zakat Calculator & guides",
-    "58 History & Zero-to-Alim chapters + combined Isha & Witr card (valid until Fajr)",
-    "Normalized 7,286 Arabic shaddah/harakah sequences across all datasets"
+    "Full Urdu Mode (اردو RTL) with 1-tap switcher + Bayan-ul-Quran (114 surahs / 6,236 ayahs offline)",
+    "6 offline Urdu fonts (Noto Nastaliq Urdu, Gulzar, Noto Naskh, Lateef, Vazirmatn, Amiri) with previews",
+    "Fixed mobile Tasks layout (100% full-width cards, hairline action footer, wrapped filter rows)",
+    "Battery & background optimization: static 0% GPU astrolabe on mobile, idle timer cutoffs, paused hidden rAF",
+    "Bilingual Urdu + English Qur'an mode, XL size, Card Corner Style, Custom Accent & Uthmani/Indo-Pak script guide"
   ]
 }
