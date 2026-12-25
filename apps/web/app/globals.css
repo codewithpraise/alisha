@@ -629,6 +629,24 @@ html[data-text-color='custom'] { --text-rgb: var(--custom-text-rgb, 243 239 230)
   -webkit-user-select: text;
 }
 
+::selection {
+  background: rgb(var(--accent-rgb) / 0.28);
+  color: rgb(var(--text-rgb));
+}
+
+:focus-visible {
+  outline: 1.5px solid rgb(var(--accent-rgb) / 0.85);
+  outline-offset: 2px;
+}
+
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+[id] {
+  scroll-margin-top: 88px;
+}
+
 html[data-touch-glow='off'] .craft-glow-layer {
   display: none !important;
 }

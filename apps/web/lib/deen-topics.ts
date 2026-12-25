@@ -35,7 +35,7 @@ export const DEEN_TOPICS: DeenTopic[] = [
     summary:
       'In Islam, marriage is a sacred covenant (mithaqan ghaliza — Qur’an 4:21) built for mutual comfort, protection, spiritual growth, and compassion — never control or harshness.',
     keyVerseOrHadith: {
-      arabic: 'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً',
+      arabic: 'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً',
       translation: 'And of His signs is that He created for you from yourselves mates that you may find tranquility in them; and He placed between you affection and mercy.',
       source: 'Qur’an 30:21',
     },
@@ -78,7 +78,7 @@ export const DEEN_TOPICS: DeenTopic[] = [
     summary:
       'Children are an amanah (trust) from Allah — not trophies or extensions of parental ego. The Prophet ﷺ prayed while carrying his granddaughter Umamah, kissed Hasan and Husayn openly, and shortened congregational prayer whenever a baby cried.',
     keyVerseOrHadith: {
-      arabic: 'رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا',
+      arabic: 'رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا',
       translation: 'Our Lord, grant us from our spouses and offspring comfort to our eyes and make us leaders for the righteous.',
       source: 'Qur’an 25:74',
     },
@@ -110,7 +110,7 @@ export const DEEN_TOPICS: DeenTopic[] = [
     summary:
       'Belief in the unseen world of jinn is part of the Qur’an (Surah Al-Jinn, Ch. 72). Created from smokeless fire before humanity, jinn have free will, accountability, righteous believers among them, and disobedient ones (shayatin). Yet their power over a believer is strictly limited.',
     keyVerseOrHadith: {
-      arabic: 'إِنَّ كَيْدَ الشَّيْطَانِ كَانَ ضَعِيفًا',
+      arabic: 'إِنَّ كَيْدَ الشَّيْطَانِ كَانَ ضَعِيفًا',
       translation: 'Indeed, the plot of Shaytan has ever been weak.',
       source: 'Qur’an 4:76',
     },
@@ -148,7 +148,7 @@ export const DEEN_TOPICS: DeenTopic[] = [
     summary:
       'Belief in Angels is the second article of Iman. Created from light (Sahih Muslim 2996), angels neither eat, sleep, nor rebel against Allah — they fill the heavens in worship, deliver revelation, protect believers, and even say “Ameen” behind sincere prayers.',
     keyVerseOrHadith: {
-      arabic: 'لَا يَعْصُونَ اللَّهَ مَا أَمَرَهُمْ وَيَفْعَلُونَ مَا يُؤْمَرُونَ',
+      arabic: 'لَا يَعْصُونَ اللَّهَ مَا أَمَرَهُمْ وَيَفْعَلُونَ مَا يُؤْمَرُونَ',
       translation: 'They do not disobey Allah in what He commands them but do what they are commanded.',
       source: 'Qur’an 66:6',
     },
@@ -182,7 +182,7 @@ export const DEEN_TOPICS: DeenTopic[] = [
     summary:
       'Death is not extinction — it is moving from a temporary waiting room into the intermediate realm (Barzakh) until Resurrection. Remembering death (“destroyer of pleasures,” Tirmidhi 2307) cures envy, trims petty drama, and restores gratitude.',
     keyVerseOrHadith: {
-      arabic: 'كُلُّ نَفْسٍ ذَائِقَةُ الْمَوْتِ',
+      arabic: 'كُلُّ نَفْسٍ ذَائِقَةُ الْمَوْتِ',
       translation: 'Every soul will taste death.',
       source: 'Qur’an 3:185',
     },
@@ -220,7 +220,7 @@ export const DEEN_TOPICS: DeenTopic[] = [
     summary:
       'Every human being will stand before Allah on Yawm al-Qiyamah — a day when truth stands bare, scales (Mizan) weigh sincerity, every atom of good is seen (99:7–8), and the oppressed receive full justice.',
     keyVerseOrHadith: {
-      arabic: 'فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ',
+      arabic: 'فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ',
       translation: 'So whoever does an atom’s weight of good will see it.',
       source: 'Qur’an 99:7',
     },
@@ -251,7 +251,7 @@ export const DEEN_TOPICS: DeenTopic[] = [
     summary:
       'Jannah is vast as the heavens and the earth (3:133), free of fatigue, aging, heartbreak, envy, or fear of ending. Every quiet tear fought for Allah, every forgiven hurt, and every guarded Salah awaits permanence there.',
     keyVerseOrHadith: {
-      arabic: 'فَلَا تَعْلَمُ نَفْسٌ مَا أُخْفِيَ لَهُمْ مِنْ قُرَّةِ أَعْيُنٍ جَزَاءً بِمَا كَانُوا يَعْمَلُونَ',
+      arabic: 'فَلَا تَعْلَمُ نَفْسٌ مَا أُخْفِيَ لَهُمْ مِنْ قُرَّةِ أَعْيُنٍ جَزَاءً بِمَا كَانُوا يَعْمَلُونَ',
       translation: 'No soul knows what has been hidden for them of comfort for eyes as reward for what they used to do.',
       source: 'Qur’an 32:17',
     },
@@ -289,7 +289,7 @@ export const DEEN_TOPICS: DeenTopic[] = [
     summary:
       'Islam keeps two wings in balance: fear (khawf) that stops arrogance and cruelty, and hope (raja’) that never lets despair convince anyone they are unforgivable.',
     keyVerseOrHadith: {
-      arabic: 'قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنْفُسِهِمْ لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا',
+      arabic: 'قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنْفُسِهِمْ لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا',
       translation: 'Say: O My servants who have transgressed against themselves, do not despair of the mercy of Allah. Indeed, Allah forgives all sins.',
       source: 'Qur’an 39:53',
     },
@@ -319,7 +319,7 @@ export const DEEN_TOPICS: DeenTopic[] = [
     summary:
       'No human being dies until every single drop of their written rizq reaches them (Ibn Majah 2144). Sustenance includes far more than money: peace of mind, health, loyal friendships, beneficial knowledge, loving family, and barakah in time.',
     keyVerseOrHadith: {
-      arabic: 'وَمَنْ يَتَّقِ اللَّهَ يَجْعَلْ لَهُ مَخْرَجًا ۝ وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ',
+      arabic: 'وَمَنْ يَتَّقِ اللَّهَ يَجْعَلْ لَهُ مَخْرَجًا ۝ وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ',
       translation: 'And whoever fears Allah — He will make for him a way out, and provide for him from where he does not expect.',
       source: 'Qur’an 65:2–3',
     },
@@ -354,7 +354,7 @@ export const DEEN_TOPICS: DeenTopic[] = [
     summary:
       'Faith does NOT forbid sadness, tears, therapy, or medical care. When his infant son Ibrahim passed away, the Prophet ﷺ wept and said: “The eyes shed tears and the heart grieves, yet we say nothing except what pleases our Lord” (Bukhari 1303).',
     keyVerseOrHadith: {
-      arabic: 'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا',
+      arabic: 'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا',
       translation: 'For indeed, with hardship comes ease. Indeed, with hardship comes ease.',
       source: 'Qur’an 94:5–6',
     },
@@ -382,7 +382,7 @@ export const DEEN_TOPICS: DeenTopic[] = [
     summary:
       'Haya’ is far deeper than clothing — it is noble inner self-respect that avoids ugliness in thought, eyes, online scroll, tone, and conduct. “Haya’ brings nothing except good” (Bukhari 6117).',
     keyVerseOrHadith: {
-      arabic: 'مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ',
+      arabic: 'مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ',
       translation: 'Whoever believes in Allah and the Last Day, let him speak good or remain silent.',
       source: 'Sahih al-Bukhari 6018',
     },
@@ -408,7 +408,7 @@ export const DEEN_TOPICS: DeenTopic[] = [
     summary:
       'No worship shines brightly if the people living right beside you feel hurt by your voice or broken promises. Allah ties honoring parents directly to worshipping Him alone (Qur’an 17:23).',
     keyVerseOrHadith: {
-      arabic: 'وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا',
+      arabic: 'وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا',
       translation: 'And your Lord has decreed that you not worship except Him, and to parents, good treatment.',
       source: 'Qur’an 17:23',
     },

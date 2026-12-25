@@ -77,6 +77,8 @@ export default function DeenTopicsPage() {
         if (!cancelled && merged.length > 0) {
           merged.sort((a, b) => Number(a.num) - Number(b.num));
           setTopics(merged);
+          const qTopic = new URLSearchParams(window.location.search).get('topic');
+          if (qTopic && merged.some((t) => t.id === qTopic)) setSelectedId(qTopic);
         }
         if (!cancelled) setLoading(false);
       })

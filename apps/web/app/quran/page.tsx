@@ -578,7 +578,7 @@ function QuranContent() {
                   : 'border-transparent bg-transparent text-brass/90'
               )}
             >
-              بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
+              بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
             </div>
           )}
 
@@ -668,12 +668,39 @@ function QuranContent() {
                 className="flex w-full items-center justify-between gap-2 text-left text-xs font-medium text-ivory"
               >
                 <span className="flex flex-wrap items-center gap-2">
-                  <span>Color-Coded Tajweed Active</span>
-                  <span className="flex items-center gap-1">
-                    {['var(--tj-ghunnah)', 'var(--tj-ikhfa)', 'var(--tj-qalqalah)', 'var(--tj-idgham)', 'var(--tj-madd-long)', 'var(--tj-madd-normal)'].map((sw) => (
-                      <span key={sw} className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: sw }} />
-                    ))}
+                  <span>
+                    {scriptStyle === 'indopak'
+                      ? 'Tajweed colors apply to Uthmani script'
+                      : 'Color-Coded Tajweed Active'}
                   </span>
+                  {scriptStyle === 'indopak' ? (
+                    <span
+                      role="button"
+                      tabIndex={0}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setScriptStyle('uthmani');
+                        updateAudioPrefs({ scriptStyle: 'uthmani' });
+                        toast.success('Switched to Uthmani for Tajweed colors');
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.stopPropagation();
+                          setScriptStyle('uthmani');
+                          updateAudioPrefs({ scriptStyle: 'uthmani' });
+                        }
+                      }}
+                      className="rounded-full border border-brass/50 bg-brass/15 px-2.5 py-0.5 text-[10.5px] font-semibold text-brass hover:bg-brass/25"
+                    >
+                      Switch to Uthmani
+                    </span>
+                  ) : (
+                    <span className="flex items-center gap-1">
+                      {['var(--tj-ghunnah)', 'var(--tj-ikhfa)', 'var(--tj-qalqalah)', 'var(--tj-idgham)', 'var(--tj-madd-long)', 'var(--tj-madd-normal)'].map((sw) => (
+                        <span key={sw} className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: sw }} />
+                      ))}
+                    </span>
+                  )}
                 </span>
                 <span className="shrink-0 text-brass">{showLegend ? 'Hide Guide' : 'Rule Guide'}</span>
               </button>
@@ -724,7 +751,7 @@ function QuranContent() {
                           : 'border-transparent text-brass'
                       )}
                     >
-                      بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
+                      بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
                     </div>
                   )}
 
@@ -1412,7 +1439,9 @@ function QuranContent() {
             data-lenis-prevent
             className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[86dvh] max-w-lg flex-col overflow-hidden rounded-t-3xl border-t border-hairline bg-deep text-ivory focus:outline-none"
           >
-            <div className="mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full bg-hairline" />
+            <div className="flex shrink-0 items-center justify-center border-b border-hairline/40 bg-deep py-3">
+              <div className="h-1.5 w-12 rounded-full bg-hairline" />
+            </div>
             <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-10 pt-4">
               <div className="flex items-center justify-between">
                 <Drawer.Title className="font-serif text-2xl">Arabic Script & Display</Drawer.Title>
@@ -1578,7 +1607,9 @@ function QuranContent() {
             data-lenis-prevent
             className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[86dvh] max-w-2xl flex-col overflow-hidden rounded-t-3xl border-t border-hairline bg-deep text-ivory focus:outline-none"
           >
-            <div className="mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full bg-hairline" />
+            <div className="flex shrink-0 items-center justify-center border-b border-hairline/40 bg-deep py-3">
+              <div className="h-1.5 w-12 rounded-full bg-hairline" />
+            </div>
             {tafsirAyah && (() => {
               const maps: Record<TafsirEdition, Record<string, string>> = {
                 mukhtasar,

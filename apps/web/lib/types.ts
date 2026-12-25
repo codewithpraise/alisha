@@ -178,6 +178,7 @@ export interface AppSettings {
   energyMode: 'light' | 'normal' | 'focused';
   qazaDailyTarget: number;
   showWomensFiqh: boolean;
+  autoCheckUpdates?: boolean;
 }
 
 export type FastKind =
@@ -249,6 +250,11 @@ export interface TaskItem {
   title: string;
   note?: string;
   anchorPrayer?: PrayerName | 'any';
+  dueDate?: string; // YYYY-MM-DD local date
+  pinned?: boolean; // Top 3 Most Important Tasks
+  streak?: number;
+  lastCompletedDate?: string | null; // YYYY-MM-DD
+  sortOrder?: number;
   durationMinutes: number;
   priority: TaskPriority;
   category: TaskCategory;

@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "totalMasail": 61,
+  "totalMisconceptions": 30,
+  "packs": [
+    "worship-masail.json",
+    "family-women-masail.json",
+    "finance-modern-etiquette.json"
+  ],
+  "misconceptionsPack": "common-misconceptions.json"
+}

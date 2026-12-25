@@ -1,0 +1,197 @@
+[
+  {
+    "id": "hist-55-glossary-100-islamic-terms",
+    "num": "55",
+    "era": "Aqeedah & Alim Track",
+    "title": "0–100 Master Glossary of Essential Islamic Terms",
+    "arabicTitle": "قاموس المصطلحات الإسلامية",
+    "subtitle": "Plain-English definitions of core Arabic terms across Creed, Fiqh, Qur’an, Hadith & Spirituality",
+    "summary": "A clean, beginner-to-Alim reference dictionary defining the core Arabic vocabulary every Muslim encounters in lectures, tafsirs, and classical books — removing confusion caused by mistranslations.",
+    "sections": [
+      {
+        "heading": "Creed & Theology Terms (1–15)",
+        "bullets": [
+          "Tawhid — Pure oneness of Allah in Lordship, Worship, and Names/Attributes.",
+          "Shirk — Associating any partner, equal, or rival with Allah (opposite of Tawhid).",
+          "Iman — Heartfelt conviction, tongue affirmation, and action in the 6 articles of faith.",
+          "Islam — Peace-filled outward submission to Allah’s commands across the 5 pillars.",
+          "Ihsan — Excellence: worshipping Allah as though you see Him, knowing He sees you (Muslim 8).",
+          "Fitrah — Innate moral and spiritual disposition leaning naturally toward Tawhid (30:30).",
+          "Qada & Qadar — Divine eternal decree and exact unfolding measure of everything created.",
+          "Ghayb — The unseen realm known strictly to Allah (angels, afterlife, future).",
+          "Kufr — Rejecting or covering clear revealed truth after it reaches one.",
+          "Nifaq — Hypocrisy: claiming faith outwardly while concealing hostility or disbelief.",
+          "Bid’ah — Unfounded religious innovation invented in worship claiming divine sanction.",
+          "Aqeedah — Settled creed of the heart grounded in Qur’an and authentic Sunnah.",
+          "Kalam — Classical reasoned theology defending Creed against logical objections.",
+          "Wajib al-Wujud — The Necessary Being whose existence is uncaused and eternal (Allah).",
+          "Barzakh — Intermediate realm between death and Resurrection where souls await Qiyamah."
+        ]
+      },
+      {
+        "heading": "Fiqh & Worship Terms (16–35)",
+        "bullets": [
+          "Fard ‘Ayn — Individual obligation binding on every accountable Muslim (Salah, Zakat if eligible).",
+          "Fard Kifayah — Communal duty satisfied once sufficient qualified people fulfill it (Janazah).",
+          "Wajib — Necessary act in Hanafi fiqh (between Fard and Sunnah — e.g., Witr, Eid, Qurbani).",
+          "Sunnah Mu’akkadah — Emphasized prophetic habit rarely skipped (e.g., Fajr 2 Sunnah).",
+          "Mustahabb / Mandub — Recommended act earning reward without sin if skipped.",
+          "Mubah — Completely neutral permissible action.",
+          "Makruh Tahrimi — Severely disliked / practically forbidden (Hanafi term; e.g., delaying Asr to Isfirar).",
+          "Makruh Tanzihi — Mildly disliked (better avoided, zero major sin).",
+          "Haram — Strictly prohibited by clear decisive proof.",
+          "Ada’ — Performing worship inside its prescribed time window.",
+          "Qaza (Qada’) — Making up an obligatory prayer or fast after its window expired.",
+          "Taharah — Ritual and physical purity (Wudu, Ghusl, Tayammum, clean garments).",
+          "Najasah — Legal impurity requiring washing (urine, blood, alcohol, dog saliva).",
+          "Hayd / Nifas / Istihada — Menstruation (3–10d), postpartum bleeding (≤40d), and non-menstrual spotting.",
+          "Nisab / Hawl — Minimum Zakat wealth threshold held across one lunar year.",
+          "Tamlik — Direct transfer of ownership required to discharge Zakat validly in Hanafi fiqh.",
+          "Riba — Forbidden guaranteed interest/usury on loans regardless of real trade.",
+          "Gharar — Excessive hidden ambiguity/gambling inside commercial contracts.",
+          "Maqasid ash-Shari’ah — 5 higher goals of Islamic law: Faith, Life, Intellect, Lineage, Wealth.",
+          "Ikhtilaf — Respectful scholarly disagreement rooted in valid textual evidence."
+        ]
+      },
+      {
+        "heading": "Qur’an, Hadith & Character Terms (36–55)",
+        "bullets": [
+          "Wahy — Divine revelation delivered by Jibril (AS) to the Prophets.",
+          "Tawatur — Mass-transmitted unbroken reporting making fabrication impossible (the Qur’an!).",
+          "Asbab al-Nuzul — Specific historical occasion/context in which an ayah was revealed.",
+          "Qira’ah / Harf — Canonical transmitted recitation mode preserved with oral ijazah.",
+          "Makharij / Sifat — Exact mouth/throat articulation point and vocal qualities of each Arabic letter.",
+          "Isnad / Sanad — Unbroken chain of named narrators authenticating a Hadith.",
+          "Matn — The actual wording/text of a Hadith.",
+          "Sahih / Hasan / Da’if / Mawdu’ — Sound, Good, Weak, and Fabricated Hadith grades.",
+          "Muttafaqun Alayh — Agreed upon in both Sahih al-Bukhari AND Sahih Muslim (highest tier).",
+          "Tazkiyah — Active purification of heart from pride, envy, anger, and showing off.",
+          "Ikhlas — Pure unmixed sincerity seeking Allah’s pleasure alone (opposite of Riya’).",
+          "Riya’ — Performing worship to win human applause or status.",
+          "Muhasabah — Daily honest self-accounting before sleep.",
+          "Tawakkul — Putting full effort in while resting the outcome calmly on Allah.",
+          "Sabr / Shukr — Active perseverance through trials / grateful use of blessings.",
+          "Hilm — Composed forbearance: holding back anger even when able to retaliate.",
+          "Hayah — Dignified modesty protecting heart, gaze, speech, and body.",
+          "Tabayyun — Verifying news/sources before believing or forwarding (Qur’an 49:6).",
+          "Sadaqah Jariyah — Ongoing charity continuing reward after death (water, knowledge, trees).",
+          "Birr — Comprehensive kindness and excellence, especially toward parents."
+        ],
+        "source": "Compiled from Classical Sunni Primers & Primary Lexicons"
+      }
+    ],
+    "quiz": [
+      { "q": "What is the difference between Fard ‘Ayn and Fard Kifayah?", "a": "Fard ‘Ayn obligates every accountable individual personally (like Salah); Fard Kifayah obligates the community until enough members fulfill it (like Janazah prayer)." },
+      { "q": "What does Muttafaqun Alayh mean next to a Hadith?", "a": "Recorded in BOTH Sahih al-Bukhari and Sahih Muslim — the highest tier of Hadith authenticity." }
+    ]
+  },
+  {
+    "id": "hist-56-pillars-iman-islam-manual",
+    "num": "56",
+    "era": "Aqeedah & Alim Track",
+    "title": "The 5 Pillars of Islam & 6 Articles of Iman (Verified Manual)",
+    "arabicTitle": "أركان الإسلام والإيمان",
+    "subtitle": "Complete primary-source breakdown grounded directly in Hadith Jibril (Sahih Muslim 8)",
+    "summary": "Every genuine study path returns to Hadith Jibril (Sahih Muslim 8), where the archangel asked Prophet Muhammad ﷺ directly to define Islam, Iman, and Ihsan — uniting outer worship, inner conviction, and lived beauty.",
+    "sections": [
+      {
+        "heading": "The 5 Pillars of Islam (Action)",
+        "bullets": [
+          "1. Shahadah — Testifying sincerely: La ilaha illallah Muhammadur-Rasulullah (zero partners, final messenger).",
+          "2. Salah — Five daily prayers anchoring time, posture, humility, and gratitude from dawn to night.",
+          "3. Zakat — Annual 2.5% purification of surplus wealth above Nisab handed directly to the eligible needy (9:60).",
+          "4. Sawm — Ramadan dawn-to-sunset fasting cultivating taqwa, empathy for the hungry, and self-command (2:183).",
+          "5. Hajj — Once-in-a-lifetime pilgrimage to Makkah for those physically and financially able (3:97)."
+        ],
+        "source": "Sahih al-Bukhari 8 · Sahih Muslim 16"
+      },
+      {
+        "heading": "The 6 Articles of Iman (Conviction)",
+        "bullets": [
+          "1. Belief in Allah — Sole Creator, Sustainer, and worthy of exclusive worship.",
+          "2. Belief in Angels — Luminous obedient servants carrying revelation, recording deeds, guarding creation.",
+          "3. Belief in Revealed Books — Original Tawrat, Zabur, Injil, Scrolls of Ibrahim, and the final preserved Qur’an.",
+          "4. Belief in Messengers — All Prophets sent with Tawhid across nations, sealed forever by Muhammad ﷺ.",
+          "5. Belief in the Last Day — Death, grave, Resurrection, Scales (Mizan), Sirat, Jannah, and Jahannam.",
+          "6. Belief in Divine Decree (Qadar) — Good and testing measure encompassed by Allah’s knowledge, wisdom, and justice — alongside real human moral choice."
+        ],
+        "source": "Sahih Muslim 8 (Hadith Jibril)"
+      },
+      {
+        "heading": "Ihsan — The Soul of Both Islam & Iman",
+        "body": "Without Ihsan, rituals turn robotic and beliefs turn argumentative. Ihsan breathes quiet awareness into every prayer, business contract, smile, apology, and secret charity: “Worship Allah as though you see Him; and though you do not see Him, know surely that He sees you.”",
+        "source": "Sahih Muslim 8"
+      }
+    ],
+    "quiz": [
+      { "q": "Which famous authentic narration systematically lists Islam, Iman, and Ihsan together?", "a": "Hadith Jibril — recorded in Sahih Muslim 8 (and related reports in Bukhari 50)." }
+    ]
+  },
+  {
+    "id": "hist-57-verify-weak-viral-quotes",
+    "num": "57",
+    "era": "Aqeedah & Alim Track",
+    "title": "Fact-Checking Viral Quotes & Weak Hadiths to Avoid",
+    "arabicTitle": "تحقيق الأحاديث المشهورة",
+    "subtitle": "How to protect Prophetic attribution and share authentic alternatives instead",
+    "summary": "The Prophet ﷺ warned gravely: “Whoever deliberately attributes a lie to me, let him prepare his seat in the Fire” (Sahih al-Bukhari 110). Before forwarding any viral WhatsApp graphic, verify the exact collection, number, and grading.",
+    "sections": [
+      {
+        "heading": "Famous Phrases vs Verified Truth",
+        "bullets": [
+          "“Seek knowledge even unto China” → Weak/fabricated chains (Ibn Hibban, Ibn al-Jawzi). Replace with Sahih Sunan Ibn Majah 224: “Seeking knowledge is an obligation upon every Muslim.”",
+          "“Difference of opinion in my ummah is a mercy” → No authentic prophetic chain (al-Bayhaqi, Ibn Hazm). Attributed to early scholarly wisdom rather than Hadith.",
+          "“Paradise lies under the feet of mothers” → Standalone proverb wording is weaker, yet the EXACT meaning is Sahih in Sunan an-Nasa’i 3104 (“Stay with her, for Paradise is beneath her feet”).",
+          "“Work for this world as if living forever, and for the Hereafter as if dying tomorrow” → Often quoted as a saying of ‘Ali (RA) / early sages, NOT verified as a Sahih marfu’ Hadith.",
+          "“The ink of a scholar is holier than the blood of a martyr” → Unauthentic/fabricated attribution to the Prophet ﷺ (Ibn al-Jawzi). Honor scholarship with authentic Qur’an 58:11 & Muslim 2699 instead!",
+          "“Cleanliness is half of faith” → 100% AUTHENTIC in Sahih Muslim 223 (“At-tuhuru shatrul-iman”) — meaning ritual purity (Wudu/Ghusl) + pure heart + neat hygiene."
+        ],
+        "source": "Sahih al-Bukhari 110 · Muslim 223 · 2699 · Ibn Majah 224 · Nasa’i 3104"
+      },
+      {
+        "heading": "3-Second Verification Checklist Before Forwarding",
+        "bullets": [
+          "1. Does the post name the exact collection AND hadith number (e.g., Sahih Muslim 2699)?",
+          "2. Does it list the grading (Muttafaqun Alayh / Sahih / Hasan / Da’if)?",
+          "3. Did I check Sunnah.com or a trusted scholar — not just a reposted reel?"
+        ]
+      }
+    ],
+    "quiz": [
+      { "q": "Why should we avoid forwarding unverified WhatsApp ‘hadith’ images?", "a": "Because Sahih al-Bukhari 110 warns strictly against falsely attributing words to the Prophet ﷺ — verify collection, number, and grading first." }
+    ]
+  },
+  {
+    "id": "hist-58-daily-prophetic-sunnah-checklist",
+    "num": "58",
+    "era": "Aqeedah & Alim Track",
+    "title": "A Full Day in the Sunnah (Dawn to Sleep Verified Checklist)",
+    "arabicTitle": "سنن اليوم والليلة",
+    "subtitle": "Practical micro-habits turning 24 ordinary hours into unbroken reward",
+    "summary": "Following the Prophet ﷺ is not restricted to grand speeches — every sip of water, doorway, greeting, pause of gratitude, and breath before sleep becomes worship when done with presence and love.",
+    "sections": [
+      {
+        "heading": "Dawn, Morning & Workday Sunnahs",
+        "bullets": [
+          "Wake smiling with gratitude: Alhamdulillahilladhi ahyana ba’da ma amatana wa ilayhin-nushur (Bukhari 6312).",
+          "Use miswak / clean teeth & make calm Wudu without wasting water (Bukhari 201).",
+          "Pray Fajr 2 Sunnah + 2 Fard — stay seated remembering Allah until sunrise/Ishraq if able (Tirmidhi 586).",
+          "Recite Morning Adhkar: Sayyidul Istighfar, 3 Quls (3×), Ayat al-Kursi, Bismillahilladhi la yadurru (3×).",
+          "Step out saying Bismillah, tawakkaltu ‘alallah (Abu Dawud 5095). Greet first with Salam warmly.",
+          "Eat with right hand, say Bismillah before & Alhamdulillah after, stop slightly before over-full (Tirmidhi 2380)."
+        ],
+        "source": "Sahih al-Bukhari · Jami’ at-Tirmidhi · Sunan Abi Dawud"
+      },
+      {
+        "heading": "Evening, Home & Bedtime Sunnahs",
+        "bullets": [
+          "Enter home saying Salam & Bismillah; help with chores gently like the Prophet ﷺ did (Bukhari 676).",
+          "Evening Adhkar after Asr before sunset — shielding home and heart overnight.",
+          "Give sincere charity (even a gentle smile counts — Tirmidhi 1956) and reconcile any awkward tension before sleeping.",
+          "Before sleep: brush teeth, dust bed 3×, perform Wudu, lie on right side, read Surah Al-Mulk (67), Ayat al-Kursi, Al-Baqarah 2:285–286, 3 Quls into cupped hands (3×), and Tasbih Fatimi (33/33/34)."
+        ],
+        "source": "Sahih al-Bukhari 6318 · 6320 · 5010 · 5017 · Jami’ at-Tirmidhi 1956"
+      }
+    ]
+  }
+]

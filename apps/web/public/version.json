@@ -1,15 +1,13 @@
 {
-  "version": "2.0.0",
-  "versionCode": 10,
+  "version": "2.1.0",
+  "versionCode": 11,
   "buildDate": "2026-12-25",
   "apkUrl": "https://alisha-deen.vercel.app/downloads/alisha-android.apk",
   "highlights": [
-    "Canonical King Fahd Uthmani & Indo-Pak Qur’an scripts (fixed airab ordering)",
-    "Edge-to-edge Mushaf mode & Qira’at / 17 Makharij / Talaffuz studio",
-    "Verified Masail of Deen encyclopedia with 4-Madhhab notes",
-    "Fixed lock-screen audio progress bar & Keep Screen On while reciting",
-    "4-Madhhab Salah filter, combined Isha/Witr window & high-accuracy GPS",
-    "Independent English font pickers, tracking, size & custom ink colors",
-    "Upgraded 365-day Progress heatmap, Daily Ayah/Hadith & relevance search"
+    "Automatic PWA & Android in-place update checker (zero data loss, zero uninstall)",
+    "Upgraded everyday Tasks: Top 3 MITs, +1d defer, routines, search, sort, streaks & scratchpad",
+    "61 verified Masail + 30 Common Misconceptions + offline Hanafi Zakat Calculator & guides",
+    "58 History & Zero-to-Alim chapters + combined Isha & Witr card (valid until Fajr)",
+    "Normalized 7,286 Arabic shaddah/harakah sequences across all datasets"
   ]
 }

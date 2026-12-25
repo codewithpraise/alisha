@@ -10,12 +10,12 @@ export const ARABIC_FONTS: {
   sample: string;
   cssVar: string;
 }[] = [
-  { id: 'scheherazade', label: 'Scheherazade New', region: 'Madani Mushaf · Crisp', sample: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ', cssVar: 'var(--font-scheherazade)' },
-  { id: 'amiri_quran', label: 'Amiri Qur’an', region: 'Classical Uthmani', sample: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ', cssVar: 'var(--font-amiri-quran)' },
-  { id: 'amiri', label: 'Amiri', region: 'Egyptian Naskh', sample: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ', cssVar: 'var(--font-amiri)' },
-  { id: 'naskh', label: 'Noto Naskh Arabic', region: 'Modern Clear Print', sample: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ', cssVar: 'var(--font-naskh)' },
-  { id: 'lateef', label: 'Lateef', region: 'Indo-Pak Flowing', sample: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ', cssVar: 'var(--font-lateef)' },
-  { id: 'nastaliq', label: 'Noto Nastaliq', region: 'Urdu / South Asian', sample: 'بِسْمِ اللہِ الرَّحْمٰنِ', cssVar: 'var(--font-nastaliq)' },
+  { id: 'scheherazade', label: 'Scheherazade New', region: 'Madani Mushaf · Crisp', sample: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ', cssVar: 'var(--font-scheherazade)' },
+  { id: 'amiri_quran', label: 'Amiri Qur’an', region: 'Classical Uthmani', sample: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ', cssVar: 'var(--font-amiri-quran)' },
+  { id: 'amiri', label: 'Amiri', region: 'Egyptian Naskh', sample: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ', cssVar: 'var(--font-amiri)' },
+  { id: 'naskh', label: 'Noto Naskh Arabic', region: 'Modern Clear Print', sample: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ', cssVar: 'var(--font-naskh)' },
+  { id: 'lateef', label: 'Lateef', region: 'Indo-Pak Flowing', sample: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ', cssVar: 'var(--font-lateef)' },
+  { id: 'nastaliq', label: 'Noto Nastaliq', region: 'Urdu / South Asian', sample: 'بِسْمِ اللہِ الرَّحْمٰنِ', cssVar: 'var(--font-nastaliq)' },
 ];
 
 export interface TajweedRuleMeta {

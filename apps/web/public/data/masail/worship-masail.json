@@ -1,0 +1,312 @@
+[
+  {
+    "id": "ms-tah-01",
+    "cat": "Taharah & Wudu",
+    "q": "What are the obligatory (Fard) acts of Wudu?",
+    "hanafi": "Four acts: (1) washing the entire face from hairline to chin and ear to ear, (2) both arms including the elbows, (3) wiping at least one-quarter of the head (masah), and (4) washing both feet including the ankles.",
+    "other": "Shafi’i & Hanbali add niyyah (intention) and tartib (sequence); Hanbali adds muwalah (continuity) plus rinsing mouth/nose; Maliki adds niyyah, dalk (rubbing), muwalah, and full-head wipe.",
+    "proof": "Qur’an 5:6",
+    "grade": "Mutawatir (Qur’an)",
+    "tip": "Run wet fingers between toes and under rings/watch straps so no dry patch remains."
+  },
+  {
+    "id": "ms-tah-02",
+    "cat": "Taharah & Wudu",
+    "q": "What breaks Wudu (Nawaqid al-Wudu)?",
+    "hanafi": "Passing wind/urine/stool, flowing blood or pus exiting a wound, mouthful of vomit, deep sleep lying down (or leaning where one would fall), fainting/intoxication, and audible laughter (qahqahah) inside a bowing/prostrating Salah.",
+    "other": "Shafi’i/Maliki/Hanbali do not break Wudu for flowing blood, mouthful vomit, or laughter; Shafi’i counts skin-to-skin contact with non-mahram spouse (Hanafi does NOT break Wudu for touching spouse).",
+    "proof": "Qur’an 4:43 · 5:6 · Classical 4-Madhhab Fiqh",
+    "grade": "Ikhtilaf (Documented)",
+    "tip": "Certainty is never erased by vague doubt — if you know you made Wudu and merely wonder if wind passed, keep your Wudu (Bukhari 137)."
+  },
+  {
+    "id": "ms-tah-03",
+    "cat": "Taharah & Wudu",
+    "q": "What are the Fard acts of Ghusl (ritual bath)?",
+    "hanafi": "Three acts: (1) rinsing the entire mouth cleanly (madmadah), (2) sniffing water gently into the nose (istinshaq), and (3) washing the entire outer body including navel and behind ears without leaving a dry spot.",
+    "other": "Shafi’i & Maliki require niyyah and washing the entire body; mouth/nose rinsing are Sunnah in Shafi’i/Maliki and Fard in Hanafi/Hanbali.",
+    "proof": "Qur’an 5:6 · Sahih al-Bukhari 248 · Sahih Muslim 316",
+    "grade": "Sahih",
+    "tip": "Braided hair does not need unbraiding for women’s Ghusl if water reaches the scalp roots cleanly (Sahih Muslim 330)."
+  },
+  {
+    "id": "ms-tah-04",
+    "cat": "Taharah & Wudu",
+    "q": "Does nail polish, gel, or acrylic block Wudu and Ghusl?",
+    "hanafi": "Yes — any waterproof coating forming a solid barrier prevents water from reaching the nail plate and invalidates Wudu/Ghusl until removed. Traditional henna (mehndi) dyes the nail without sealing it, so it is completely valid.",
+    "other": "Consensus across all four Sunni schools regarding impermeable barriers. Breathable polishes should only be trusted if independently verified by a qualified fiqh council.",
+    "proof": "Qur’an 5:6 · Sahih Muslim 243",
+    "grade": "Consensus",
+    "tip": "Apply polish during Hayd/Nifas freely, then remove cleanly before your post-period Ghusl."
+  },
+  {
+    "id": "ms-tah-05",
+    "cat": "Taharah & Wudu",
+    "q": "Can I wipe over ordinary thin cotton socks (Masah ‘alal-Khuffayn)?",
+    "hanafi": "Standard Hanafi fiqh permits wiping over leather socks (khuff) OR thick opaque socks (jawrabayn) that hold shape independently, resist instant seepage, and allow walking ~3 miles comfortably — worn after a full Wudu. Ordinary thin cotton socks do not meet classic Hanafi conditions.",
+    "other": "Some Hanbali & contemporary scholars allow wiping over sturdy opaque everyday socks; Hanafi duration is 24 hrs (resident) / 72 hrs (traveler) starting from the FIRST time Wudu breaks after wearing them.",
+    "proof": "Sahih al-Bukhari 206 · Sahih Muslim 276",
+    "grade": "Sahih / Ikhtilaf",
+    "tip": "Wipe only the TOP of each sock once with three wet fingers from toes toward ankle — never the bottom."
+  },
+  {
+    "id": "ms-tah-06",
+    "cat": "Taharah & Wudu",
+    "q": "When is Tayammum (dry ablution) valid instead of water?",
+    "hanafi": "When clean water is unavailable within ~1 mile (1.6 km), or using water risks real illness/delaying healing, or you fear missing a non-recoverable prayer (Eid/Janazah). Strike clean earth/stone/unpainted clay once for face and once for arms including elbows.",
+    "other": "All four madhhabs permit Tayammum for genuine lack of water or medical harm.",
+    "proof": "Qur’an 4:43 · 5:6 · Sahih al-Bukhari 335",
+    "grade": "Mutawatir (Qur’an)",
+    "tip": "Tayammum lifts immediately as soon as you regain safe access to water."
+  },
+  {
+    "id": "ms-tah-07",
+    "cat": "Taharah & Wudu",
+    "q": "How do you clean impurity (Najasah) from clothes, carpets, or floors?",
+    "hanafi": "Solid visible impurity is washed until trace/color/smell clears (or reasonable effort if faint stain remains). Invisible wet impurity (like dried urine spot) is washed 3 times, wringing thoroughly each time. Smooth non-porous floors wipe clean once dry.",
+    "other": "Note: saliva of a dog is impure (wash 7× including earth/soap per majority; Maliki treats saliva neutrally). Cat saliva & fur are pure (Bukhari/Abu Dawud 75).",
+    "proof": "Sahih al-Bukhari 219 · Sahih Muslim 279 · Sunan Abi Dawud 75",
+    "grade": "Sahih",
+    "tip": "A tiny impurity smaller than the hollow of the palm (dirham-size) is excused if unnoticed in Hanafi fiqh — still wash it when seen!"
+  },
+  {
+    "id": "ms-tah-08",
+    "cat": "Taharah & Wudu",
+    "q": "What if someone has chronic leaking urine/gas/spotting (Ma’dhur)?",
+    "hanafi": "If an excuse persists nonstop for an ENTIRE prayer window without a pause long enough for Wudu + Fard, you become Ma’dhur: perform ONE fresh Wudu per prayer window and pray freely throughout that window regardless of the same excuse — until the window ends.",
+    "other": "Shafi’i requires a fresh Wudu directly after each prayer’s entry; Hanafi grants ease throughout the whole window.",
+    "proof": "Sahih al-Bukhari 228 · Classical Hanafi Fiqh",
+    "grade": "Sahih",
+    "tip": "Keep clean pads/liners and stay calm — Islam never traps the sick in endless loops."
+  },
+  {
+    "id": "ms-sal-01",
+    "cat": "Salah",
+    "q": "Until when are Isha and Witr valid? Does Isha end at midnight?",
+    "hanafi": "Preferred time ends at Islamic midnight (halfway between Maghrib and next Fajr); delaying past midnight without excuse is Makruh Tahrimi in Hanafi fiqh — YET BOTH Isha and Wajib Witr remain valid ada’ (not Qaza) until true dawn (Subh Sadiq / Fajr).",
+    "other": "Shafi’i, Maliki & Hanbali place preferred end around 1/3 or 1/2 of the night, and ALL four schools agree validity continues until Fajr enters.",
+    "proof": "Sahih Muslim 681 · Sunan Abi Dawud 1418 · Jami’ at-Tirmidhi 452",
+    "grade": "Sahih",
+    "tip": "Never skip Isha thinking midnight passed — pray both Isha and Witr before Fajr immediately!"
+  },
+  {
+    "id": "ms-sal-02",
+    "cat": "Salah",
+    "q": "What is the exact status and method of Witr prayer?",
+    "hanafi": "Wajib (necessary) — 3 connected rak’ahs with one final salam. Sit for Tashahhud after the 2nd, stand for the 3rd, recite Surah after Al-Fatihah, say Takbir raising hands, and read Du’a Qunut BEFORE ruku’. If missed, make up as Qaza.",
+    "other": "Shafi’i, Maliki & Hanbali regard Witr as Sunnah Mu’akkadah (commonly 2+1 or 1/3/5/7/9/11 rak’ahs; Qunut after ruku’ in Shafi’i/Hanbali).",
+    "proof": "Sunan Abi Dawud 1418 · 1427",
+    "grade": "Sahih / Ikhtilaf",
+    "tip": "If you haven’t memorized Du’a Qunut yet, read Rabbana atina fid-dunya hasanatan (2:201) until you learn it!"
+  },
+  {
+    "id": "ms-sal-03",
+    "cat": "Salah",
+    "q": "What are the 3 strictly forbidden (Haram / Makruh Tahrimi) prayer times?",
+    "hanafi": "(1) Sunrise / Tulu’ (~15–20m until Ishraq clears), (2) Solar zenith / Istiwa’ (~10m before Dhuhr), and (3) Pre-sunset yellowing / Isfirar (~20m before Maghrib). Only TODAY’s Asr Fard may be prayed during Isfirar — zero Nafl and zero old Qaza.",
+    "other": "All four schools affirm these three core prohibited windows with slight boundary nuances (e.g., Maliki softens Dhuhr/Jumu’ah zenith).",
+    "proof": "Sahih Muslim 831 · Sahih al-Bukhari 581",
+    "grade": "Sahih",
+    "tip": "Watch the live countdown badge on the Salah tab — it alerts you automatically when any forbidden window opens."
+  },
+  {
+    "id": "ms-sal-04",
+    "cat": "Salah",
+    "q": "When does Asr enter across the 4 Madhhabs?",
+    "hanafi": "Imam Abu Hanifa set Asr when an object’s shadow equals TWICE its height plus noon shadow (Mithlayn). Imam Abu Yusuf and Imam Muhammad (Sahibayn) agreed with 1× shadow.",
+    "other": "Shafi’i, Maliki & Hanbali calculate Asr when shadow equals ONCE its height plus noon shadow (Mithl).",
+    "proof": "Sahih al-Bukhari 547 · Classical 4-Madhhab Usul",
+    "grade": "Ikhtilaf (Documented)",
+    "tip": "Use the 4-Madhhab filter strip on the Salah page to switch timings instantly."
+  },
+  {
+    "id": "ms-sal-05",
+    "cat": "Salah",
+    "q": "Should I recite Al-Fatihah behind the Imam in congregation?",
+    "hanafi": "No — in Hanafi fiqh, the follower (muqtadi) stays silent and listens respectfully to the Imam’s recitation in both loud and silent prayers.",
+    "other": "Shafi’i requires Al-Fatihah in every rak’ah behind the Imam; Maliki & Hanbali differentiate loud vs silent prayers. Respect every valid school.",
+    "proof": "Qur’an 7:204 · Sahih Muslim 404 · Sahih al-Bukhari 756",
+    "grade": "Ikhtilaf (Documented)",
+    "tip": "Recite Thana (Subhanaka), Tashahhud, Durood, Du’a, and Tasbihat in ruku’/sujud quietly as usual."
+  },
+  {
+    "id": "ms-sal-06",
+    "cat": "Salah",
+    "q": "How do I perform Sajdah as-Sahw (prostration of forgetfulness)?",
+    "hanafi": "At the final sitting, read Tashahhud ONLY, give ONE salam to the right, perform 2 prostrations (takbir down/up), sit back up, recite Tashahhud + Durood Ibrahim + Du’a, and close with BOTH salams right and left.",
+    "other": "Shafi’i & Hanbali generally do 2 prostrations BEFORE salam; Maliki distinguishes omissions (before) vs additions (after).",
+    "proof": "Sahih al-Bukhari 1224 · Sahih Muslim 572",
+    "grade": "Sahih",
+    "tip": "Sajdah as-Sahw fixes delayed/omitted Wajib acts (like skipping Surah in 1st/2nd rak’ah or forgetting middle sitting). Omitting a Fard (like a full ruku’) requires repeating that pillar or the prayer."
+  },
+  {
+    "id": "ms-sal-07",
+    "cat": "Salah",
+    "q": "What if I join a congregational prayer late (Masbuq)?",
+    "hanafi": "Say Takbir standing, join the Imam’s exact posture immediately. Count a rak’ah as caught if you join the Imam in Ruku’ before he rises. When the Imam ends with BOTH salams, stand up quietly WITHOUT saying salam and complete your missed rak’ahs.",
+    "other": "All four schools recognize joining in Ruku’ as catching that rak’ah.",
+    "proof": "Sahih al-Bukhari 635 · Sahih Muslim 602",
+    "grade": "Sahih",
+    "tip": "Never run hastily to catch Ruku’ — walk calmly with dignity (Bukhari 636)."
+  },
+  {
+    "id": "ms-sal-08",
+    "cat": "Salah",
+    "q": "What breaks Salah and what minor movement does NOT?",
+    "hanafi": "Speaking intentionally, eating/drinking, turning chest fully off Qiblah, audible laughter, uncovering ‘awrah for 1 pillar length, losing Wudu, or excessive continuous movement breaks Salah. Adjusting a sleeve gently, silencing a buzzing phone with one quick tap, or soothing a toddler briefly does NOT break Salah.",
+    "other": "Broadly aligned across all four Sunni schools.",
+    "proof": "Sahih al-Bukhari 516 · 1199 · Sahih Muslim 537",
+    "grade": "Sahih",
+    "tip": "If an urgent emergency strikes (e.g., child near fire/boiling water), immediately break Salah to save them!"
+  },
+  {
+    "id": "ms-sal-09",
+    "cat": "Salah",
+    "q": "How do you pray when sick, injured, or unable to stand/prostrate?",
+    "hanafi": "Stand if able; if too weak/dizzy/painful, pray seated on floor or chair bowing slightly (more deeply for sujud than ruku’); if unable to sit, lie down nodding gently by head/eye motion. Never abandon Salah purely because standing hurts!",
+    "other": "Universal mercy principle across all four schools.",
+    "proof": "Sahih al-Bukhari 1117",
+    "grade": "Sahih",
+    "tip": "Keep a clean pillow or lightweight chair handy during surgery recovery or late pregnancy."
+  },
+  {
+    "id": "ms-sal-10",
+    "cat": "Salah",
+    "q": "What is the exact Hanafi ruling on Qaza-e-Umri (missed years of Salah)?",
+    "hanafi": "Every missed Fard prayer (plus Wajib Witr) remains a real debt until prayed as Qaza, paired with sincere Tawbah. Praying Qaza is valid anytime outside the 3 forbidden windows — even quietly after Fajr or Asr. Skip making up Sunnah prayers once their window passes (except Fajr Sunnah if prayed before midday).",
+    "other": "Majority of Sunni scholars (Hanafi, Shafi’i, Maliki, and majority Hanbali) mandate making up missed obligatory prayers.",
+    "proof": "Sahih al-Bukhari 597 · Sahih Muslim 684",
+    "grade": "Sahih",
+    "tip": "Use the Qaza-e-Umri tracker inside the Salah page — chipping away 1 extra prayer per Salah clears an entire year smoothly!"
+  },
+  {
+    "id": "ms-sal-11",
+    "cat": "Salah",
+    "q": "When is Jumu’ah obligatory, and what if I miss it?",
+    "hanafi": "Fard ‘Ayn on sane, adult, free, resident Muslim men not seriously ill or caring for someone vulnerable. Women, travelers, and the ill are excused (though women may attend safely if welcome and pray Dhuhr at home otherwise). If missed, pray 4 rak’ahs of Dhuhr.",
+    "other": "Consensus across the four schools; note Shafi’i/Hanbali require larger minimum congregation numbers (40) vs Hanafi (3 + Imam).",
+    "proof": "Qur’an 62:9 · Sunan Abi Dawud 1067",
+    "grade": "Sahih",
+    "tip": "Arrive early for the khutbah, send abundant Salawat, and read Surah Al-Kahf."
+  },
+  {
+    "id": "ms-sal-12",
+    "cat": "Salah",
+    "q": "How is Janazah (funeral) prayer performed?",
+    "hanafi": "Fard Kifayah (communal duty). Stand facing Qiblah — ZERO ruku’ or sujud. 4 Takbirs (raise hands only on Takbir 1): (1) Thana (Subhanaka), (2) Durood Ibrahim, (3) Du’a for the deceased, (4) Two salams right and left.",
+    "other": "Shafi’i & Hanbali read Al-Fatihah after Takbir 1; Hanafi holds hands folded throughout all 4 takbirs.",
+    "proof": "Sahih al-Bukhari 1333 · Sunan Abi Dawud 3199",
+    "grade": "Sahih",
+    "tip": "Joining a funeral prayer earns 1 Qirat of reward (size of Mount Uhud), and following to burial earns 2 Qirats (Bukhari 1325)."
+  },
+  {
+    "id": "ms-sal-13",
+    "cat": "Salah",
+    "q": "What is Sujud at-Tilawah (prostration of recitation)?",
+    "hanafi": "Wajib upon reading OR hearing any of the 14 prostration verses (even casually outside Salah). Performed as ONE single prostration between two takbirs (no salam or Tashahhud) with Subhana Rabbiyal-A’la (3×) — Wudu & Qiblah required.",
+    "other": "Shafi’i, Maliki & Hanbali classify it as Sunnah Mu’akkadah and count 15 verses (adding Hajj 22:77). See all 15 inside the Qira’at page!",
+    "proof": "Sahih al-Bukhari 1077 · Sahih Muslim 577",
+    "grade": "Sahih / Ikhtilaf",
+    "tip": "Recording a live audio listening does NOT obligate prostration according to many contemporary scholars — live recitation or reading yourself does."
+  },
+  {
+    "id": "ms-sal-14",
+    "cat": "Salah",
+    "q": "When does Qasr (shortening prayers while traveling) apply?",
+    "hanafi": "When traveling ~48 miles (~77.25–80 km) beyond your city limits intending to stay LESS than 15 days at the destination. Shorten Dhuhr, Asr, and Isha from 4 → 2 rak’ahs (Wajib in Hanafi fiqh — pray 2, NOT 4 alone). Maghrib (3), Fajr (2), and Witr (3) stay unchanged.",
+    "other": "Shafi’i/Maliki/Hanbali set stay limit under 4 full days (excluding arrival/departure) and allow genuine combining (Jam’) of Dhuhr+Asr and Maghrib+Isha.",
+    "proof": "Qur’an 4:101 · Sahih Muslim 685 · 694",
+    "grade": "Sahih / Ikhtilaf",
+    "tip": "If praying behind a resident Imam, follow the Imam for the full 4 rak’ahs!"
+  },
+  {
+    "id": "ms-sal-15",
+    "cat": "Salah",
+    "q": "How is Eid prayer performed (Hanafi vs Shafi’i)?",
+    "hanafi": "Wajib upon those obligated for Jumu’ah. 2 rak’ahs with 6 extra Takbirs: 3 extra after Thana in rak’ah 1 (before Fatihah) and 3 extra after Surah in rak’ah 2 (before Ruku’). No Adhan or Iqamah; khutbah follows Salah.",
+    "other": "Shafi’i & Hanbali treat Eid Salah as Sunnah Mu’akkadah / Fard Kifayah with 7 takbirs in rak’ah 1 and 5 in rak’ah 2.",
+    "proof": "Sahih al-Bukhari 956 · Sunan Abi Dawud 1149",
+    "grade": "Sahih / Ikhtilaf",
+    "tip": "Even women excused by Hayd may attend the Eid gathering area (away from prayer rows) to share in du’a and joy (Bukhari 974)."
+  },
+  {
+    "id": "ms-sal-16",
+    "cat": "Salah",
+    "q": "What if I forget Du’a Qunut in Witr and go into Ruku’?",
+    "hanafi": "Do NOT return to standing after entering Ruku’. Complete the prayer and perform Sajdah as-Sahw at the end (1 salam right, 2 prostrations, Tashahhud + Durood + Du’a, 2 salams), because Du’a Qunut is Wajib in Hanafi fiqh.",
+    "other": "Shafi’i & Hanbali place Qunut AFTER rising from Ruku’ in the last rak’ah and treat it as Sunnah (Shafi’i recommends Sajdah as-Sahw if omitted in Fajr; Hanbali generally omits Sahw unless intended as routine).",
+    "proof": "Sunan Abi Dawud 1427 · Classical 4-Madhhab Fiqh",
+    "grade": "Sahih / Ikhtilaf",
+    "tip": "If you remember BEFORE bowing completely into Ruku’, stand straight, say the Takbir, read Qunut, and continue normally — no Sajdah as-Sahw needed."
+  },
+  {
+    "id": "ms-sal-17",
+    "cat": "Salah",
+    "q": "Is combining two prayers (Jam’) allowed while traveling or in heavy rain?",
+    "hanafi": "In standard Hanafi fiqh, true combining (Jam’ Haqiqi) is performed only on Hajj at ‘Arafah (Dhuhr + Asr) and Muzdalifah (Maghrib + Isha). Otherwise, Hanafis use apparent combining (Jam’ Suri): pray the first near the very end of its window and the second right after its window enters.",
+    "other": "Shafi’i, Maliki & Hanbali permit genuine combining (Jam’ Taqdim or Ta’khir) during valid travel, heavy rain/storm at masjid, or severe illness/medical necessity.",
+    "proof": "Sahih Muslim 705 · Sahih al-Bukhari 1107 · 1674",
+    "grade": "Sahih / Ikhtilaf",
+    "tip": "Jam’ Suri is also a simple, universally valid safeguard during long flights, exams, or hospital shifts!"
+  },
+  {
+    "id": "ms-fst-01",
+    "cat": "Fasting & Ramadan",
+    "q": "What breaks a fast and what does NOT break a fast?",
+    "hanafi": "Breaks: deliberate eating/drinking, smoking/vaping, marital intimacy, deliberate mouthful vomiting, and onset of Hayd/Nifas. Does NOT break: genuine forgetful eating/drinking (stop the moment you remember!), blood tests, eye drops (Hanafi), dry miswak/gentle toothpaste not swallowed, and non-nutritive injections/vaccines (majority contemporary fatwa).",
+    "other": "Consult a qualified local scholar on asthma inhalers and glucose IVs (majority contemporary councils differ slightly on inhalers).",
+    "proof": "Sahih al-Bukhari 1933 · Sahih Muslim 1155",
+    "grade": "Sahih",
+    "tip": "Swallowing your own ordinary saliva never breaks a fast."
+  },
+  {
+    "id": "ms-fst-02",
+    "cat": "Fasting & Ramadan",
+    "q": "Explain Qaza vs Fidyah vs Kaffarah cleanly.",
+    "hanafi": "Qaza = 1 makeup fast (for illness, travel, Hayd/Nifas, pregnancy/nursing fear). Fidyah = feeding 1 poor person per missed day ONLY when permanently unable (chronic illness / frail old age). Kaffarah = 60 consecutive days fasting (or feeding 60 needy) for deliberately breaking an active Ramadan fast with zero valid excuse.",
+    "other": "Shafi’i limits Kaffarah specifically to deliberate intimacy during Ramadan, while Hanafi & Maliki apply it to deliberate eating/drinking too.",
+    "proof": "Qur’an 2:184–185 · Sahih al-Bukhari 1936",
+    "grade": "Sahih / Ikhtilaf",
+    "tip": "Paying Fidyah does NOT clear a fast you are healthy enough to make up later — complete Qaza once health returns."
+  },
+  {
+    "id": "ms-fst-03",
+    "cat": "Fasting & Ramadan",
+    "q": "What if I miss Suhoor — is my Ramadan fast still valid?",
+    "hanafi": "Yes! Suhoor is strongly blessed Sunnah (Bukhari 1923), NOT a condition for validity. Make a clear heart intention before dawn (or even up to Islamic midday / mid-morning Dahwah Kubra in Hanafi fiqh if nothing broke the fast yet!).",
+    "other": "Shafi’i, Maliki & Hanbali require making the Ramadan fast intention specifically before Fajr.",
+    "proof": "Sahih al-Bukhari 1923 · Classical 4-Madhhab Fiqh",
+    "grade": "Sahih / Ikhtilaf",
+    "tip": "Even a sip of water and a date at Suhoor captures full barakah."
+  },
+  {
+    "id": "ms-fst-04",
+    "cat": "Fasting & Ramadan",
+    "q": "Are voluntary fasts allowed on Fridays or Saturdays alone?",
+    "hanafi": "Fasting Friday ALONE is mildly disliked (makruh tanzihi) unless paired with Thursday or Saturday, OR coinciding with a regular habit (e.g., White Days 13–15, ‘Arafah, ‘Ashura). Fasting Eid al-Fitr, Eid al-Adha, and the 3 Days of Tashriq (11–13 Dhul-Hijjah) is strictly forbidden.",
+    "other": "Aligned across mainstream Sunni schools.",
+    "proof": "Sahih al-Bukhari 1985 · 1990 · Sahih Muslim 1141",
+    "grade": "Sahih",
+    "tip": "Use the Calendar & Fasts page to track Shawwal 6, Mondays/Thursdays, White Days, Sha’ban, ‘Ashura, and ‘Arafah!"
+  },
+  {
+    "id": "ms-hjj-01",
+    "cat": "Hajj & Qurbani",
+    "q": "What are the 3 Fard (obligatory pillars) of Hajj in Hanafi fiqh?",
+    "hanafi": "(1) Entering Ihram with intention & Talbiyah, (2) Standing at ‘Arafah (Wuquf) on 9 Dhul-Hijjah, and (3) Tawaf al-Ifadah (Tawaf az-Ziyarah). Sa’i between Safa & Marwah, Muzdalifah stop, stoning Jamarat, and shaving/trimming are Wajib (compensated by Dam if skipped).",
+    "other": "Shafi’i/Hanbali count Sa’i among pillars too; all schools hold ‘Arafah as the heart of Hajj (“Al-Hajju ‘Arafah”).",
+    "proof": "Qur’an 2:196–199 · Sunan Abi Dawud 1949",
+    "grade": "Sahih",
+    "tip": "Umrah has only 2 Fard pillars in Hanafi fiqh: Ihram and Tawaf (Sa’i & Halq/Taqsir are Wajib)."
+  },
+  {
+    "id": "ms-hjj-02",
+    "cat": "Hajj & Qurbani",
+    "q": "Upon whom is Qurbani (Udhiyah) obligatory on Eid al-Adha?",
+    "hanafi": "Wajib on every sane, adult, resident Muslim possessing net surplus wealth above the Zakat Nisab (612.36 g silver equivalent) on 10–12 Dhul-Hijjah — even if they didn’t hold it for a full year! 1 goat/sheep = 1 share; 1 cow/camel = up to 7 shares.",
+    "other": "Shafi’i, Maliki & Hanbali consider Udhiyah a strongly emphasized Sunnah Mu’akkadah per household.",
+    "proof": "Qur’an 108:2 · Jami’ at-Tirmidhi 1493",
+    "grade": "Ikhtilaf (Documented)",
+    "tip": "Sunnah distribution: 1/3 family, 1/3 relatives/friends, 1/3 needy — never give meat as payment to the butcher."
+  }
+]

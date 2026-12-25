@@ -167,6 +167,8 @@ public class SalahBridgePlugin extends Plugin {
             req.setTitle("Updating أَلِيشَا");
             req.setDescription("Downloading latest release (your data will be preserved)");
             req.setMimeType("application/vnd.android.package-archive");
+            req.setAllowedOverMetered(true);
+            req.setAllowedOverRoaming(true);
             req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
             req.setDestinationUri(Uri.fromFile(destFile));
             final long dlId = dm.enqueue(req);
@@ -178,6 +180,16 @@ public class SalahBridgePlugin extends Plugin {
                     if (finishedId != dlId) return;
                     try { rCtx.getApplicationContext().unregisterReceiver(this); } catch (Exception ignored) {}
                     try {
+                        DownloadManager checkDm = (DownloadManager) rCtx.getSystemService(Context.DOWNLOAD_SERVICE);
+                        if (checkDm != null) {
+                            android.database.Cursor cursor = checkDm.query(new DownloadManager.Query().setFilterById(dlId));
+                            if (cursor != null) {
+                                boolean ok = cursor.moveToFirst() &&
+                                    cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS)) == DownloadManager.STATUS_SUCCESSFUL;
+                                cursor.close();
+                                if (!ok) return;
+                            }
+                        }
                         Uri contentUri = FileProvider.getUriForFile(
                             rCtx,
                             rCtx.getPackageName() + ".fileprovider",

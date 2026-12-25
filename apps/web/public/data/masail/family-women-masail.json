@@ -1,0 +1,172 @@
+[
+  {
+    "id": "ms-wmn-01",
+    "cat": "Women’s Masail",
+    "q": "What are the exact Hanafi day limits for Hayd, Tuhr, and Nifas?",
+    "hanafi": "Hayd (menstruation): minimum 3 full days (72 hrs), maximum 10 full days (240 hrs). Purity gap (Tuhr) between two cycles: minimum 15 days. Nifas (postpartum bleeding): no minimum, maximum 40 days. Bleeding outside these limits is Istihada (non-menstrual spotting) — keep praying with fresh Wudu each window.",
+    "other": "Shafi’i & Hanbali: Hayd 1–15 days, Nifas max 60 days; Maliki: Hayd up to 15 days. Always track start & stop times precisely.",
+    "proof": "Classical Hanafi Fiqh · Sahih al-Bukhari 228 · 306",
+    "grade": "Ikhtilaf (Documented)",
+    "tip": "Use the private Women’s Purity page to log exact cycle start/stop timestamps automatically."
+  },
+  {
+    "id": "ms-wmn-02",
+    "cat": "Women’s Masail",
+    "q": "What worship is rewarded during Hayd or Nifas?",
+    "hanafi": "All Dhikr, Tasbih, Istighfar, Salawat, personal Duas, listening to Qur’an recitation, charity, learning Tafsir/Hadith, and serving others remain fully rewarded. Direct oral recitation of Qur’an verses pauses during Hayd/Nifas in Hanafi fiqh (short ayah-phrased du’as like Rabbana atina with intention of du’a remain allowed).",
+    "other": "Maliki permits oral recitation during Hayd for learning/teaching. Touching a phone screen displaying text without touching Arabic script skin-to-letter is allowed by most contemporary Hanafi scholars.",
+    "proof": "Jami’ at-Tirmidhi 131 · Classical 4-Madhhab Nuance",
+    "grade": "Ikhtilaf (Documented)",
+    "tip": "Notice: if bleeding starts 5 minutes after a Salah entered and you hadn’t prayed it yet, that Salah is excused with zero Qaza in Hanafi fiqh."
+  },
+  {
+    "id": "ms-wmn-03",
+    "cat": "Women’s Masail",
+    "q": "Do missed Salah and fasts during Hayd/Nifas require Qaza?",
+    "hanafi": "Salah is 100% EXCUSED — zero Qaza owed ever! Fasts missed during Ramadan DO require Qaza later before next Ramadan (no fidyah while healthy).",
+    "other": "Unanimous consensus (Ijma’) across all four Sunni schools.",
+    "proof": "Sahih al-Bukhari 321 · Sahih Muslim 335",
+    "grade": "Muttafaqun Alayh",
+    "tip": "Never feel guilty for resting during your cycle — obeying Allah’s pause IS worship."
+  },
+  {
+    "id": "ms-wmn-04",
+    "cat": "Women’s Masail",
+    "q": "What about Hijab, ‘Awrah & Mehram boundaries?",
+    "hanafi": "Outside mahram relatives, modest loose non-transparent attire covers hair and body except face, hands, and feet (Hanafi permits feet too; Shafi’i/Hanbali count feet). Mahram males include father, brother, son, uncle, grandfather, husband, father-in-law, sons-in-law, and foster equivalents — NOT male cousins or brothers-in-law.",
+    "other": "Minority scholarly nuance exists on face veil (niqab: emphasized/wajib in certain schools, strongly recommended in standard Hanafi reliance unless fear of fitnah).",
+    "proof": "Qur’an 24:31 · 33:59",
+    "grade": "Mutawatir (Qur’an)",
+    "tip": "Modesty (haya) covers speech, gaze, tone, and online privacy alongside clothing — for both men and women equally (24:30–31)."
+  },
+  {
+    "id": "ms-wmn-05",
+    "cat": "Women’s Masail",
+    "q": "Are women allowed to pray in the Masjid?",
+    "hanafi": "Yes — the Prophet ﷺ explicitly forbade blocking women from mosques (Bukhari 900). Praying at home carries equal/greater reward for women (Abu Dawud 567), while safe, dignified mosque attendance for Eid, Jumu’ah, Taraweeh, and classes remains blessed and lawful.",
+    "other": "Strongly supported across all four Sunni schools when modest safety and space exist.",
+    "proof": "Sahih al-Bukhari 900 · Sahih Muslim 442 · Sunan Abi Dawud 567",
+    "grade": "Sahih",
+    "tip": "Community mosques should ensure clean, welcoming, well-lit sisters’ prayer spaces."
+  },
+  {
+    "id": "ms-wmn-06",
+    "cat": "Women’s Masail",
+    "q": "What if a pregnant or nursing woman fears fasting will harm her or the baby?",
+    "hanafi": "She pauses fasting safely (guided by physical symptoms or a trusted doctor) and makes up those fasts as Qaza later — NO fidyah needed unless chronic inability persists.",
+    "other": "Hanafi & Shafi’i require Qaza only when fearing own health (note Shafi’i/Hanbali add fidyah if fearing ONLY baby’s health; Hanafi requires Qaza only in both cases).",
+    "proof": "Qur’an 2:184–185 · Sunan an-Nasa’i 2274",
+    "grade": "Sahih / Ikhtilaf",
+    "tip": "See our Pregnancy & Nifas tab on the Purity page for complete trimester-by-trimester guidance."
+  },
+  {
+    "id": "ms-wmn-07",
+    "cat": "Women’s Masail",
+    "q": "Are painkillers, heating pads, or period-delay pills permissible?",
+    "hanafi": "Yes — taking ibuprofen/naproxen/paracetamol, heating pads, ginger, or seeking medical care for severe cramps (dysmenorrhea) is completely Halal! Period-delay pills prescribed safely by a doctor (e.g., for Hajj/Umrah) are permissible if they cause no medical harm.",
+    "other": "Always prioritize health and consult a physician before using hormonal pills.",
+    "proof": "Sunan Abi Dawud 3855 · Sahih Muslim 2204",
+    "grade": "Sahih (Principle)",
+    "tip": "If bleeding starts cleanly anyway despite pills, treat the bleeding per standard Hayd rules."
+  },
+  {
+    "id": "ms-fam-01",
+    "cat": "Marriage & Family",
+    "q": "What makes a Nikah valid in Hanafi fiqh?",
+    "hanafi": "Clear offer & acceptance (ijab wa qabul) in past tense in one sitting, free consent of BOTH adults, TWO sane adult Muslim male witnesses (or 1 man + 2 women) hearing both declarations simultaneously, and open announcement (secret nikah contradicts Sunnah). Mahr is automatically owed even if unstated.",
+    "other": "Shafi’i, Maliki & Hanbali also require the bride’s Wali (guardian) and 2 upright male witnesses. Involving family warmly honors both adab and protection.",
+    "proof": "Qur’an 4:4 · Sahih al-Bukhari 5167 · Jami’ at-Tirmidhi 1089",
+    "grade": "Sahih / Ikhtilaf",
+    "tip": "Write exact prompt (mu’ajjal) and deferred (mu’akhkhar) mahr clearly into the marriage contract."
+  },
+  {
+    "id": "ms-fam-02",
+    "cat": "Marriage & Family",
+    "q": "Does a forced marriage hold any validity?",
+    "hanafi": "ZERO — coercion renders the marriage invalid or immediately annullable. When a father married Khansa bint Khidam (RA) without her consent, the Prophet ﷺ annulled it right away.",
+    "other": "Unanimous consensus across all four Sunni schools.",
+    "proof": "Sahih al-Bukhari 5138 · 5136",
+    "grade": "Sahih",
+    "tip": "Emotional blackmail and threats are oppression (zulm), never religious obedience."
+  },
+  {
+    "id": "ms-fam-03",
+    "cat": "Marriage & Family",
+    "q": "Must a wife legally pay rent/bills or serve her in-laws?",
+    "hanafi": "No to BOTH! Full maintenance (food, clothing, healthcare, and private lockable living space free of in-law intrusion) is the husband’s obligatory duty even if his wife is wealthy. Her earnings, mahr, and savings belong 100% to her. Serving in-laws is rewarded voluntary kindness (ihsan), never a legal obligation.",
+    "other": "Consistent across classical Hanafi, Shafi’i, Maliki, and Hanbali jurisprudence.",
+    "proof": "Qur’an 4:4 · 65:6–7 · Classical Hanafi Fiqh",
+    "grade": "Consensus",
+    "tip": "Loving couples often contribute voluntarily as shared teamwork — mutual appreciation multiplies barakah."
+  },
+  {
+    "id": "ms-fam-04",
+    "cat": "Marriage & Family",
+    "q": "What is the exact Hanafi ruling on Triple Talaq in one sitting?",
+    "hanafi": "Uttering 3 divorces in one sitting is strictly SINFUL (bid’i) against the Sunnah, yet legally counts as 3 irrevocable divorces (mughallazah) in all four classical Sunni schools! Never throw the word talaq casually in anger.",
+    "other": "A notable classical minority opinion (Ibn Taymiyyah, adopted in some modern statutory reforms) counts simultaneous 3 utterances as 1 revocable divorce. Bring exact wording privately to a qualified mufti — never self-diagnose online.",
+    "proof": "Qur’an 2:229 · 65:1 · Classical 4-Madhhab Consensus",
+    "grade": "Ikhtilaf (Documented)",
+    "tip": "The prophetic method is strictly ONE calm revocable talaq during purity (tuhr) without prior intimacy — leaving room for healing."
+  },
+  {
+    "id": "ms-fam-05",
+    "cat": "Marriage & Family",
+    "q": "How can a wife exit an abusive or broken marriage?",
+    "hanafi": "Through Khula (mutual divorce agreement, typically returning/forgoing part or all of mahr if the husband is not the oppressor) OR Faskh (judicial annulment through an accredited Islamic council for harm, cruelty, addiction, neglect, or abandonment).",
+    "other": "Hanafi courts often apply Maliki grounds for Faskh (darar/harm) to protect oppressed women swiftly.",
+    "proof": "Qur’an 2:229 · Sahih al-Bukhari 5273",
+    "grade": "Sahih",
+    "tip": "Physical danger requires immediate legal/personal safety — Sabr NEVER means staying inside ongoing abuse."
+  },
+  {
+    "id": "ms-fam-06",
+    "cat": "Marriage & Family",
+    "q": "How long is ‘Iddah (waiting period) after divorce or husband’s death?",
+    "hanafi": "After divorce: 3 complete menstrual cycles (Hanafi), OR 3 lunar months if not menstruating, OR until childbirth if pregnant (zero ‘iddah if marriage was never consummated!). After husband’s death: 4 lunar months & 10 days (or until childbirth if pregnant).",
+    "other": "Shafi’i/Maliki count 3 purity intervals (tuhr) vs Hanafi’s 3 bleeding cycles (hayd).",
+    "proof": "Qur’an 2:228 · 2:234 · 65:4",
+    "grade": "Mutawatir (Qur’an)",
+    "tip": "Widows may step out cleanly during the day for essential work, groceries, and medical visits, returning home to sleep."
+  },
+  {
+    "id": "ms-fam-07",
+    "cat": "Marriage & Family",
+    "q": "Can Muslims adopt/foster an orphan (Kafalah vs Western Adoption)?",
+    "hanafi": "Caring for, loving, housing, and raising an orphan (Kafalah) is among the highest deeds in Islam — earning closeness to the Prophet ﷺ in Jannah (Bukhari 5304)! Simply preserve the child’s real biological lineage/surname (33:5) and clarify inheritance via a valid 1/3 bequest (wasiyyah) or lifetime gift (hibah).",
+    "other": "Unanimous consensus across all four Sunni schools.",
+    "proof": "Qur’an 33:4–5 · Sahih al-Bukhari 5304",
+    "grade": "Mutawatir (Qur’an)",
+    "tip": "Early breastfeeding (rada’ah) before age 2 can establish legal mahram ties if appropriate and carefully documented."
+  },
+  {
+    "id": "ms-fam-08",
+    "cat": "Marriage & Family",
+    "q": "How does Islamic Inheritance (‘Ilm al-Fara’id) distribute an estate?",
+    "hanafi": "Strict 4-step order: (1) modest funeral costs, (2) pay ALL debts & deferred mahr, (3) execute valid wills up to 1/3 max (to non-heirs/charity), (4) distribute remaining 2/3+ strictly by Qur’anic fixed shares (spouse, parents, sons, daughters, etc.). Denying a daughter her share is a grave sin!",
+    "other": "Shares are explicitly fixed in Qur’an 4:11–12 & 4:176 across all four Sunni schools.",
+    "proof": "Qur’an 4:7 · 4:11–12 · Sahih al-Bukhari 6732",
+    "grade": "Mutawatir (Qur’an)",
+    "tip": "Remember: sons receive larger shares specifically because they carry obligatory financial maintenance (nafaqah) for sisters, mothers, and wives — women keep 100% of their share personally."
+  },
+  {
+    "id": "ms-fam-09",
+    "cat": "Marriage & Family",
+    "q": "Is ‘Aqiqah mandatory for a newborn?",
+    "hanafi": "No — recommended (mustahabb / mubah act of gratitude), zero sin if delayed or omitted due to finances. Sunnah: Day 7, 2 goats/sheep for a boy, 1 for a girl (or 1 each), hair trimmed gently, and charity equal to hair weight in silver.",
+    "other": "Shafi’i, Maliki & Hanbali classify ‘Aqiqah as Sunnah Mu’akkadah.",
+    "proof": "Jami’ at-Tirmidhi 1519 · 1522 · Sunan Abi Dawud 2837",
+    "grade": "Hasan / Sahih",
+    "tip": "Never take an interest loan just to host a lavish ‘Aqiqah party!"
+  },
+  {
+    "id": "ms-fam-10",
+    "cat": "Marriage & Family",
+    "q": "Can parents force adult children into a specific career or cut ties over it?",
+    "hanafi": "No — honor parents with utmost gentleness and financial care when needed, while choosing any halal profession, lawful spouse, and righteous path freely without guilt. Absolute obedience belongs solely to Allah.",
+    "other": "Unanimous principle across mainstream Sunni scholarship.",
+    "proof": "Qur’an 17:23–24 · 31:15",
+    "grade": "Mutawatir (Qur’an)",
+    "tip": "Listen warmly, thank them sincerely for caring, then decide calmly with Istikhara and wise counsel."
+  }
+]

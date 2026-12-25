@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "totalChapters": 54,
+  "version": 4,
+  "totalChapters": 58,
   "packs": [
     "eras-prophets-seerah.json",
     "caliphates-empires.json",
@@ -10,6 +10,7 @@
     "global-dynasties-regions.json",
     "institutions-arts-economics.json",
     "major-movements-biographies.json",
-    "zero-to-alim-theology.json"
+    "zero-to-alim-theology.json",
+    "aqeedah-hadith-encyclopedia.json"
   ]
 }

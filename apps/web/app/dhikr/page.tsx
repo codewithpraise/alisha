@@ -46,6 +46,12 @@ function DhikrContent() {
     if (!mounted) return;
     setCounts(getTodayDhikrCounts(dateKey));
     setGoals(loadDhikrGoals());
+    try {
+      const savedSound = window.localStorage.getItem('alisha_dhikr_sound_v1');
+      if (savedSound === 'off') setSoundEnabled(false);
+    } catch {
+      // ignore
+    }
 
     const qId = params.get('id');
     const qSit = params.get('situation');
@@ -297,7 +303,17 @@ function DhikrContent() {
               count={currentCount}
               goal={activeGoal}
               soundEnabled={soundEnabled}
-              onToggleSound={() => setSoundEnabled((s) => !s)}
+              onToggleSound={() =>
+                setSoundEnabled((s) => {
+                  const next = !s;
+                  try {
+                    window.localStorage.setItem('alisha_dhikr_sound_v1', next ? 'on' : 'off');
+                  } catch {
+                    // ignore
+                  }
+                  return next;
+                })
+              }
               onTap={handleTap}
               onDecrement={handleDecrement}
               onReset={handleReset}
@@ -305,7 +321,7 @@ function DhikrContent() {
 
             {/* Quick Targets */}
             <div className="mt-5 flex flex-wrap items-center justify-center gap-1.5">
-              {[1, 3, 33, 34, 99, 100].map((g) => (
+              {[1, 3, 33, 34, 99, 100, 313].map((g) => (
                 <button
                   key={g}
                   onClick={() => applyGoal(g)}

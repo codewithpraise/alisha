@@ -24,14 +24,14 @@ const MAKHARIJ = [
   { area: 'Al-Lisan — Tip & Lower Incisors', letters: 'ص س ز', tip: 'Crisp whistling sibilants (safir). ص stays full-mouth heavy; س and ز stay crisp and light.' },
   { area: 'Al-Lisan — Tip & Upper Tooth Edge', letters: 'ظ ذ ث', tip: 'Tongue tip gently touches outer tip of upper front teeth — NEVER turn ث into س or ذ into ز!' },
   { area: 'Ash-Shafatan (Both Lips)', letters: 'ف ب م و', tip: 'ف: upper teeth lightly touch inner lower lip. ب/م: clean lip closure. و: smooth rounded lips.' },
-  { area: 'Al-Khayshum (Nasal Passage)', letters: 'غُنَّة (نّ / مّ / إخفاء)', tip: 'Pure nasal resonance held for 2 natural counts — verify by pinching nose lightly: sound should mute!' },
+  { area: 'Al-Khayshum (Nasal Passage)', letters: 'غُنَّة (نّ / مّ / إخفاء)', tip: 'Pure nasal resonance held for 2 natural counts — verify by pinching nose lightly: sound should mute!' },
 ];
 
 const TAJWEED_RULES = [
   { group: 'Noon Sakinah & Tanween (نْ / ً ٍ ٌ)', items: ['Izhar (Clear): before throat letters ء ه ع ح غ خ — zero nasal hold.', 'Idgham w/ Ghunnah (2×): merge into ي ن م و with nasalization.', 'Idgham w/o Ghunnah: merge cleanly into ل ر — zero nasal hold.', 'Iqlab (2×): flip into light nasal م before ب.', 'Ikhfa (2×): conceal tongue mid-position before remaining 15 letters.'] },
   { group: 'Meem Sakinah (مْ)', items: ['Ikhfa Shafawi (2×): before ب — light soft lip contact.', 'Idgham Shafawi (2×): before م — merge with rich nasal ghunnah.', 'Izhar Shafawi: clear crisp م before all other 26 letters (watch out especially before و and ف!).'] },
-  { group: 'Madd (Elongation Rules)', items: ['Madd Tabi’i (2 counts): natural lengthening with no hamzah/sukoon after.', 'Madd Muttasil (4–5 counts): hamzah inside SAME word (e.g., جَاءَ).', 'Madd Munfasil (2/4/5 counts): hamzah in NEXT word (e.g., يَا أَيُّهَا).', 'Madd Lazim (6 counts): permanent sukoon or shaddah after madd (e.g., الضَّالِّينَ).', 'Madd ‘Arid lis-Sukoon (2/4/6): pausing on a letter preceded by madd.'] },
-  { group: 'Heavy vs Light (Tafkheem & Tarqeeq)', items: ['Always Heavy (خص ضغط قظ): خ ص ض ط غ ق ظ — elevate back of tongue.', 'Ra (ر) Heavy on Fatha/Dammah; Light on Kasra or after ya sakinah.', 'Lam of Allah (الله): Heavy after Fatha/Dammah; Light after Kasra (بِسْمِ اللَّهِ).'] },
+  { group: 'Madd (Elongation Rules)', items: ['Madd Tabi’i (2 counts): natural lengthening with no hamzah/sukoon after.', 'Madd Muttasil (4–5 counts): hamzah inside SAME word (e.g., جَاءَ).', 'Madd Munfasil (2/4/5 counts): hamzah in NEXT word (e.g., يَا أَيُّهَا).', 'Madd Lazim (6 counts): permanent sukoon or shaddah after madd (e.g., الضَّالِّينَ).', 'Madd ‘Arid lis-Sukoon (2/4/6): pausing on a letter preceded by madd.'] },
+  { group: 'Heavy vs Light (Tafkheem & Tarqeeq)', items: ['Always Heavy (خص ضغط قظ): خ ص ض ط غ ق ظ — elevate back of tongue.', 'Ra (ر) Heavy on Fatha/Dammah; Light on Kasra or after ya sakinah.', 'Lam of Allah (الله): Heavy after Fatha/Dammah; Light after Kasra (بِسْمِ اللَّهِ).'] },
   { group: 'Stop Signs (Waqf Symbols)', items: ['مـ (Lazim): Must stop — continuing changes meaning.', 'لا (La): Do NOT stop mid-thought (resume if forced by breath).', 'ج (Ja’iz): Optional stop or continue equally.', 'قلى (Stop preferred) · صلى (Continue preferred).', '∴ ∴ (Mu’anaqah): Stop at ONE of the two paired dots, never both.'] },
 ];
 
@@ -49,7 +49,7 @@ const QIRAAT_TEN = [
 ];
 
 const MISTAKES = [
-  { mistake: 'Reading ض as plain د or ز (especially in وَلا الضَّالِّينَ)', fix: 'Keep tongue edge against upper molars gently — never English “z” or sharp “d”.' },
+  { mistake: 'Reading ض as plain د or ز (especially in وَلا الضَّالِّينَ)', fix: 'Keep tongue edge against upper molars gently — never English “z” or sharp “d”.' },
   { mistake: 'Adding an extra vowel sound (qalqalah/echo) on NON-qalqalah letters like مْ، لْ، عْ', fix: 'Hold true stillness briefly; only ق ط ب ج د carry bounce when sakin.' },
   { mistake: 'Mixing ث / ذ / ظ with س / ز / ص', fix: 'Step tongue tip cleanly to outer edge of upper front teeth for ث، ذ، ظ.' },
   { mistake: 'Stretching regular Fatha/Kasra/Dammah into accidental extra counts', fix: 'Short vowels = 1 brisk crisp beat; Madd Tabi’i = steady 2 beats.' },
@@ -85,6 +85,13 @@ export default function QiraatPage() {
   const mediaRecRef = useRef<MediaRecorder | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const chunksRef = useRef<Blob[]>([]);
+
+  useEffect(() => {
+    const qTab = new URLSearchParams(window.location.search).get('tab');
+    if (qTab === 'makharij' || qTab === 'tajweed' || qTab === 'qiraat' || qTab === 'mistakes' || qTab === 'sujud' || qTab === 'adab') {
+      setTab(qTab);
+    }
+  }, []);
 
   useEffect(() => {
     return () => {

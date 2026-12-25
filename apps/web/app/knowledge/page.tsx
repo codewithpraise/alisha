@@ -41,6 +41,8 @@ export default function KnowledgePage() {
         if (!cancelled && merged.length > 0) {
           merged.sort((a, b) => Number(a.num) - Number(b.num));
           setChapters(merged);
+          const qChapter = new URLSearchParams(window.location.search).get('chapter');
+          if (qChapter && merged.some((c) => c.id === qChapter)) setSelectedId(qChapter);
         }
         if (!cancelled) setLoading(false);
       })

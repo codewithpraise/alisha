@@ -1,0 +1,242 @@
+[
+  {
+    "id": "mc-01",
+    "cat": "Salah & Times",
+    "myth": "Isha prayer becomes invalid / Qaza the exact second the clock hits 12:00 AM midnight.",
+    "ruling": "Both Isha AND Witr remain completely valid ada’ all night until true dawn (Subh Sadiq / Fajr) across ALL four Sunni madhhabs! Preferred time ends at Islamic midnight (halfway between Maghrib and Fajr — NOT always 12:00 AM!).",
+    "proof": "Sahih Muslim 681 · Sunan Abi Dawud 1418",
+    "grade": "Sahih"
+  },
+  {
+    "id": "mc-02",
+    "cat": "Salah & Times",
+    "myth": "You can pray missed Qaza prayers anytime — even while the sun is literally rising or setting.",
+    "ruling": "NO. During the three forbidden solar transitions (Sunrise/Tulu’, Zenith/Istiwa’, and Pre-Sunset/Isfirar), ALL Qaza and Nafl prayers are strictly prohibited and invalid — the lone exception is today’s own Asr Fard during Isfirar.",
+    "proof": "Sahih Muslim 831 · Sahih al-Bukhari 581",
+    "grade": "Sahih"
+  },
+  {
+    "id": "mc-03",
+    "cat": "Salah & Times",
+    "myth": "If I accidentally smile inside Salah, my Wudu breaks immediately.",
+    "ruling": "Smiling silently breaks NEITHER Salah NOR Wudu. Laughing loud enough to hear yourself breaks Salah (and in Hanafi fiqh also breaks Wudu only in bowing/prostrating prayers).",
+    "proof": "Classical Hanafi Fiqh · Sunan ad-Daraqutni",
+    "grade": "Documented"
+  },
+  {
+    "id": "mc-04",
+    "cat": "Taharah & Wudu",
+    "myth": "Wiping the back of the neck (masah of neck) is Fard in Wudu.",
+    "ruling": "No — wiping the neck is NOT Fard in any school (recommended/mustahabb in Hanafi adab only, NOT Sunnah in Shafi’i/Maliki/Hanbali). Forgetting it never invalidates Wudu.",
+    "proof": "Qur’an 5:6 · Classical 4-Madhhab Fiqh",
+    "grade": "Consensus"
+  },
+  {
+    "id": "mc-05",
+    "cat": "Taharah & Wudu",
+    "myth": "Touching your spouse or seeing blood on a tiny scratch breaks Wudu in every school.",
+    "ruling": "In Hanafi fiqh, touching your spouse (even skin-to-skin) does NOT break Wudu, and a tiny non-flowing drop of blood staying on the wound does NOT break Wudu. Only flowing blood exiting its spot breaks Wudu (Hanafi).",
+    "proof": "Classical 4-Madhhab Ikhtilaf",
+    "grade": "Documented"
+  },
+  {
+    "id": "mc-06",
+    "cat": "Taharah & Wudu",
+    "myth": "Saying ‘Bismillah’ before entering the bathroom is completely fine if I say it inside.",
+    "ruling": "Say the du’a (and Bismillah to screen from jinn) BEFORE stepping across the doorway — avoid invoking Allah’s name aloud inside the restroom itself (silent heart-dhikr is fine if needed).",
+    "proof": "Sahih al-Bukhari 142 · Jami’ at-Tirmidhi 606",
+    "grade": "Sahih"
+  },
+  {
+    "id": "mc-07",
+    "cat": "Women & Family",
+    "myth": "Women on their period are ‘dirty’ or spiritually cut off, and must make up missed Salah later.",
+    "ruling": "FALSE! Menstruation is a natural, dignified sign written upon the daughters of Adam (Bukhari 294). Missed Salah is 100% EXCUSED with zero Qaza ever; only Ramadan fasts are made up later. Dhikr, Duas, charity, and listening to Qur’an remain deeply rewarded.",
+    "proof": "Sahih al-Bukhari 294 · 321 · Sahih Muslim 335",
+    "grade": "Muttafaqun Alayh"
+  },
+  {
+    "id": "mc-08",
+    "cat": "Women & Family",
+    "myth": "Islamic law forces a wife to cook, clean, and serve her husband’s parents as unpaid labor.",
+    "ruling": "FALSE! In classical Hanafi fiqh, a wife holds zero obligatory legal duty to serve in-laws and retains the right to private lockable accommodation. Her kindness to elders is rewarded voluntary ihsan — never a legal demand.",
+    "proof": "Qur’an 65:6 · Classical Hanafi Fiqh",
+    "grade": "Consensus"
+  },
+  {
+    "id": "mc-09",
+    "cat": "Women & Family",
+    "myth": "Brides must bring expensive ‘Jahez’ (appliances/furniture/cash) to the groom’s home.",
+    "ruling": "100% cultural — ZERO basis in Islam! In fact, the groom gives Mahr TO the bride, never the reverse. Demanding jahez is unjust greed and burden.",
+    "proof": "Qur’an 4:4 · Musnad Ahmad 24529",
+    "grade": "Mutawatir (Qur’an)"
+  },
+  {
+    "id": "mc-10",
+    "cat": "Women & Family",
+    "myth": "Forced marriage is allowed if parents say ‘we know best.’",
+    "ruling": "Strictly forbidden and invalid! Free informed consent of both bride and groom is non-negotiable; the Prophet ﷺ annulled a marriage forced by a father.",
+    "proof": "Sahih al-Bukhari 5138",
+    "grade": "Sahih"
+  },
+  {
+    "id": "mc-11",
+    "cat": "Women & Family",
+    "myth": "If a girl keeps her maiden name after marriage, her nikah becomes weak or un-Islamic.",
+    "ruling": "FALSE! Qur’an 33:5 commands attributing lineage to one’s father. Keeping her maiden family name is completely normal and honors prophetic practice.",
+    "proof": "Qur’an 33:5",
+    "grade": "Mutawatir (Qur’an)"
+  },
+  {
+    "id": "mc-12",
+    "cat": "Women & Family",
+    "myth": "A daughter doesn’t need her inheritance share if her parents paid for her wedding.",
+    "ruling": "FALSE! Wedding gifts never cancel Allah’s fixed Qur’anic inheritance shares (4:11). Withholding a sister’s or daughter’s legal estate share is consuming usurped property (haram).",
+    "proof": "Qur’an 4:7 · 4:11 · 4:14",
+    "grade": "Mutawatir (Qur’an)"
+  },
+  {
+    "id": "mc-13",
+    "cat": "Fasting & Food",
+    "myth": "Accidentally drinking a sip of water while fasting breaks the fast immediately.",
+    "ruling": "NO! If you genuinely forgot, stop the second you remember and finish your fast calmly — Allah Himself fed and gave you drink (Bukhari 1933). Zero Qaza or Kaffarah.",
+    "proof": "Sahih al-Bukhari 1933 · Sahih Muslim 1155",
+    "grade": "Sahih"
+  },
+  {
+    "id": "mc-14",
+    "cat": "Fasting & Food",
+    "myth": "Swallowing your own saliva or crying during Ramadan breaks your fast.",
+    "ruling": "NO — normal saliva, tears, sweating, showering (without swallowing water), and wearing clean perfume do NOT break a fast.",
+    "proof": "Classical 4-Madhhab Consensus",
+    "grade": "Consensus"
+  },
+  {
+    "id": "mc-15",
+    "cat": "Fasting & Food",
+    "myth": "Blowing on hot food to cool it is strictly Haram (a major sin).",
+    "ruling": "It is discouraged (makruh tanzihi / bad etiquette) out of hygiene and prophetic adab (Bukhari 5630), NOT a major Haram sin. Simply let hot tea or soup cool naturally for a minute!",
+    "proof": "Sahih al-Bukhari 5630 · Jami’ at-Tirmidhi 1887",
+    "grade": "Sahih"
+  },
+  {
+    "id": "mc-16",
+    "cat": "Superstition & Culture",
+    "myth": "Cutting nails or sweeping the house at night brings poverty or curses.",
+    "ruling": "ZERO basis in Qur’an or authentic Sunnah! Cleanliness and trimming nails are permitted day or night whenever convenient.",
+    "proof": "Sahih al-Bukhari 5707 (Refuting bad omens)",
+    "grade": "Sahih (Principle)"
+  },
+  {
+    "id": "mc-17",
+    "cat": "Superstition & Culture",
+    "myth": "Black cats, crow calls, twitching eyelids, spilling salt, or Safar month bring bad luck.",
+    "ruling": "Pure superstition (tiyarah) — completely rejected by the Prophet ﷺ: “There is no bad omen” (Bukhari 5707). Zero misfortune enters any month, animal, or Tuesday!",
+    "proof": "Sahih al-Bukhari 5707 · 5757",
+    "grade": "Sahih"
+  },
+  {
+    "id": "mc-18",
+    "cat": "Superstition & Culture",
+    "myth": "Blue glass eye beads, red threads, or unreadable paper pouches shield against evil eye.",
+    "ruling": "NO — hanging charms holds zero protective power and compromises pure Tawakkul. Rely exclusively on free daily Qur’anic adhkar (3 Quls, Ayat al-Kursi, Allahumma barik).",
+    "proof": "Sunan Abi Dawud 3883 · Sahih al-Bukhari 3371",
+    "grade": "Sahih"
+  },
+  {
+    "id": "mc-19",
+    "cat": "Superstition & Culture",
+    "myth": "Istikhara MUST give you a green dream (yes) or red/black dream (no).",
+    "ruling": "FALSE! Color-coded dream codes do not exist in Sunnah. Istikhara answers unfold through waking clarity, wise counsel, ease in halal circumstances, and doors opening or closing peacefully.",
+    "proof": "Sahih al-Bukhari 1166",
+    "grade": "Sahih"
+  },
+  {
+    "id": "mc-20",
+    "cat": "Superstition & Culture",
+    "myth": "Hosting Day 3 (Qul/Soyem) or Day 40 (Chehlum) feasts at the grieving family’s expense is mandatory.",
+    "ruling": "NOT obligatory at all — in fact, the Sunnah reverses it! Neighbors and relatives should cook warm meals FOR the grieving family (Abu Dawud 3132). Continue simple private du’a, istighfar, and charity for the deceased anytime without burdening mourners.",
+    "proof": "Sunan Abi Dawud 3132 · Jami’ at-Tirmidhi 998",
+    "grade": "Hasan / Sahih"
+  },
+  {
+    "id": "mc-21",
+    "cat": "Superstition & Culture",
+    "myth": "Holding a bride’s hand under the Qur’an or putting a knife under a baby’s pillow protects them.",
+    "ruling": "Cultural customs with no prophetic root — skip superstitions cleanly and recite Ayat al-Kursi, 3 Quls, and prophetic protection du’as over the couple and newborn instead!",
+    "proof": "Sahih al-Bukhari 3371",
+    "grade": "Sahih"
+  },
+  {
+    "id": "mc-22",
+    "cat": "Heart & Faith",
+    "myth": "Scary or blasphemous intrusive thoughts (waswasah) make you sinful or a disbeliever.",
+    "ruling": "NO! When companions wept over terrifying unwanted thoughts, the Prophet ﷺ comforted them: “That itself (hating the thought) is clear faith (sarih al-iman)!” Say A’udhu billah gently and ignore the thought.",
+    "proof": "Sahih Muslim 132 · Sahih al-Bukhari 5269",
+    "grade": "Sahih"
+  },
+  {
+    "id": "mc-23",
+    "cat": "Heart & Faith",
+    "myth": "Seeing a therapist or taking anxiety/depression medication means weak Iman.",
+    "ruling": "FALSE! The Prophet ﷺ explicitly commanded: “Seek medical treatment, O servants of Allah” (Abu Dawud 3855). Therapy, sleep care, and prescribed meds work alongside Salah, du’a, and dhikr.",
+    "proof": "Sunan Abi Dawud 3855 · Sahih Muslim 2204",
+    "grade": "Sahih"
+  },
+  {
+    "id": "mc-24",
+    "cat": "Heart & Faith",
+    "myth": "Crying gently over a deceased loved one is forbidden in Islam.",
+    "ruling": "NO — tender tears are pure mercy! The Prophet ﷺ himself wept openly when his son Ibrahim died: “The eyes shed tears and the heart grieves, yet we say nothing except what pleases our Lord” (Bukhari 1303). Only violent wailing/slapping cheeks/tearing clothes is forbidden.",
+    "proof": "Sahih al-Bukhari 1303 · 1294",
+    "grade": "Sahih"
+  },
+  {
+    "id": "mc-25",
+    "cat": "Heart & Faith",
+    "myth": "Saying ‘May Allah guide him/her’ or praying for a living non-Muslim’s health/guidance is forbidden.",
+    "ruling": "It is 100% allowed and beloved to pray for a living non-Muslim’s guidance, health, ease, and barakah, and treat them with warmth and justice (Qur’an 60:8)! The restriction concerns asking forgiveness specifically after death upon disbelief.",
+    "proof": "Qur’an 60:8 · Sahih al-Bukhari 2937",
+    "grade": "Mutawatir / Sahih"
+  },
+  {
+    "id": "mc-26",
+    "cat": "Quotes & Hadiths",
+    "myth": "‘Seek knowledge even unto China’ is a Sahih Hadith.",
+    "ruling": "Scholars (Ibn Hibban, Ibn al-Jawzi, al-Albani) classify all chains mentioning ‘China’ as weak or fabricated. Cite the authentic Sahih command instead — Sunan Ibn Majah 224 (Sahih): “Seeking knowledge is an obligation upon every Muslim,” and Sahih Muslim 2699!",
+    "proof": "Sunan Ibn Majah 224 (Sahih) · Sahih Muslim 2699",
+    "grade": "Verification Note"
+  },
+  {
+    "id": "mc-27",
+    "cat": "Quotes & Hadiths",
+    "myth": "‘Cleanliness is half of faith’ is strictly about showering and mopping floors.",
+    "ruling": "The authentic wording is “At-tuhuru shatrul-iman” (Muslim 223) — referring primarily to ritual purity (Wudu/Ghusl) AND inner moral purity of heart, alongside neat outer hygiene!",
+    "proof": "Sahih Muslim 223",
+    "grade": "Sahih"
+  },
+  {
+    "id": "mc-28",
+    "cat": "Quotes & Hadiths",
+    "myth": "The standalone proverb ‘Paradise lies under the feet of mothers’ appears in Sahih al-Bukhari.",
+    "ruling": "That standalone wording relies on weak chains in minor books; however, the exact core MEANING is 100% Sahih in Sunan an-Nasa’i 3104: when a companion sought permission for battle, the Prophet ﷺ asked “Do you have a mother?” — “Stay with her, for Paradise is beneath her feet (fa-inna al-jannata tahta rijlayha).”",
+    "proof": "Sunan an-Nasa’i 3104 (Sahih)",
+    "grade": "Sahih (Verified)"
+  },
+  {
+    "id": "mc-29",
+    "cat": "Quotes & Hadiths",
+    "myth": "‘Difference of opinion in my ummah is a mercy’ is a Sahih Hadith in Muslim.",
+    "ruling": "Hadith masters (al-Mizzi, Ibn Taymiyyah, al-Albani) confirm it has NO authentic chain attributed to the Prophet ﷺ (it reflects a scholarly saying of ‘Umar ibn ‘Abd al-‘Aziz and early jurists). Use verified adab of disagreement instead!",
+    "proof": "Hadith Verification · Ibn Hazm / Al-Albani",
+    "grade": "Verification Note"
+  },
+  {
+    "id": "mc-30",
+    "cat": "Money & Ethics",
+    "myth": "Paying Zakat on gold jewelry is exempt everywhere in Islam.",
+    "ruling": "In Hanafi fiqh (widely followed across South Asia, Turkey, and Central Asia), personal worn gold & silver jewelry IS zakatable every year above Nisab at 2.5%! Only Shafi’i, Maliki & Hanbali exempt customary moderate worn jewelry.",
+    "proof": "Sunan Abi Dawud 1563 · Classical 4-Madhhab Ikhtilaf",
+    "grade": "Ikhtilaf (Documented)"
+  }
+]

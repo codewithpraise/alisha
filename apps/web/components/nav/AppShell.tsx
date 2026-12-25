@@ -424,7 +424,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        {/* Fluid Canvas */}
+        {/* Fluid Canvas with Awwwards Editorial Page-Turn Transition */}
         <main
           className={cn(
             'mx-auto w-full min-w-0 max-w-6xl flex-1 px-4 pt-5 sm:px-6 lg:px-10 md:pt-8 transition-[max-width] duration-300',
@@ -432,7 +432,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             audio.isOpen ? 'pb-48 md:pb-32' : 'pb-28 md:pb-16'
           )}
         >
-          {children}
+          <motion.div
+            key={pathname}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="min-w-0"
+          >
+            {children}
+          </motion.div>
         </main>
       </div>
 

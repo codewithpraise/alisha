@@ -51,7 +51,7 @@ export function OnboardingModal() {
         aria-modal="true"
         aria-label="Personalize your sanctuary"
         data-lenis-prevent
-        className="fixed inset-0 z-[1000] flex items-center justify-center p-4"
+        className="fixed inset-0 z-[995] flex items-center justify-center p-4"
         style={{ backgroundColor: 'rgb(var(--bg-rgb) / 0.92)' }}
       >
         <motion.div

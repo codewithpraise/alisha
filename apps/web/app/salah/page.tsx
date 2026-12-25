@@ -130,8 +130,6 @@ export default function SalahPage() {
     { key: 'dhuhr', label: 'Dhuhr', entry: formatClock(sch.dhuhr, tz, settings.hour12), end: formatClock(sch.asr, tz, settings.hour12), rakahs: '4 Sunnah · 4 Fard · 2 Sunnah' },
     { key: 'asr', label: 'Asr', entry: formatClock(sch.asr, tz, settings.hour12), end: formatClock(sch.maghrib, tz, settings.hour12), rakahs: settings.madhab === 'hanafi' ? '4 Fard · 2× Shadow' : '4 Fard · 1× Shadow' },
     { key: 'maghrib', label: 'Maghrib', entry: formatClock(sch.maghrib, tz, settings.hour12), end: formatClock(sch.isha, tz, settings.hour12), rakahs: '3 Fard · 2 Sunnah' },
-    { key: 'isha', label: 'Isha', entry: formatClock(sch.isha, tz, settings.hour12), end: formatClock(sch.islamicMidnight, tz, settings.hour12) + ' pref.', rakahs: '4 Fard · 2 Sunnah' },
-    { key: 'witr', label: 'Witr (Wajib)', entry: 'After Isha', end: formatClock(sch.nextFajr, tz, settings.hour12), rakahs: '3 Wajib (Hanafi)' },
   ];
 
   const pendingQaza = qazaLedger.filter((i) => !i.completedAt);
@@ -424,6 +422,86 @@ export default function SalahPage() {
                 </div>
               );
             })}
+
+            {/* Combined Isha & Witr Night Window (Valid all night until Fajr across all 4 Madhhabs!) */}
+            {(() => {
+              const ishaDone = Boolean(todayLog.prayed.isha);
+              const witrDone = Boolean(todayLog.prayed.witr);
+              const bothDone = ishaDone && witrDone;
+              const isCurrent = salahState.currentPrayer === 'isha';
+              const mMeta = getMadhabMeta(settings.madhab);
+              return (
+                <div
+                  className={cn(
+                    'space-y-3 rounded-2xl border px-4 py-3.5 transition-colors',
+                    bothDone
+                      ? 'border-sacred/45 bg-sacred/10'
+                      : isCurrent
+                      ? 'border-brass/60 bg-brass/10'
+                      : 'border-hairline/60 bg-raised/35'
+                  )}
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-base font-semibold text-ivory">Isha &amp; Witr</span>
+                        {isCurrent && !bothDone && (
+                          <span className="rounded-full bg-brass px-2 py-0.5 text-[10px] font-semibold text-brass-contrast">
+                            Active
+                          </span>
+                        )}
+                        <span className="rounded-full border border-sacred/40 bg-sacred/10 px-2 py-0.5 text-[10px] font-medium text-sacred">
+                          Valid till Fajr
+                        </span>
+                      </div>
+                      <div className="mt-0.5 text-xs text-muted">
+                        4 Fard · 2 Sunnah · Witr: {mMeta.witrStatus}
+                      </div>
+                      <div className="mt-1 text-[11px] text-subtle">
+                        {mMeta.ishaPreferredNote}
+                      </div>
+                    </div>
+                    <div className="text-right font-mono tabular-nums">
+                      <div className="text-sm font-semibold text-ivory">
+                        {mounted ? formatClock(sch.isha, tz, settings.hour12) : '--:--'}
+                      </div>
+                      <div className="text-[11px] text-subtle">
+                        until {mounted ? formatClock(sch.nextFajr, tz, settings.hour12) : '--:--'}
+                      </div>
+                      <div className="text-[10px] text-muted">
+                        pref. {mounted ? formatClock(sch.islamicMidnight, tz, settings.hour12) : '--:--'}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 border-t border-hairline/40 pt-2.5">
+                    <button
+                      type="button"
+                      onClick={() => markPrayer('isha')}
+                      className={cn(
+                        'flex items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-medium transition-colors active:scale-[0.98]',
+                        ishaDone
+                          ? 'border-sacred bg-sacred text-sacred-contrast font-semibold'
+                          : 'border-hairline bg-surface text-ivory hover:border-brass'
+                      )}
+                    >
+                      <Check className="h-3.5 w-3.5" /> {ishaDone ? 'Isha Prayed' : 'Mark Isha'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => markPrayer('witr')}
+                      className={cn(
+                        'flex items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-medium transition-colors active:scale-[0.98]',
+                        witrDone
+                          ? 'border-sacred bg-sacred text-sacred-contrast font-semibold'
+                          : 'border-hairline bg-surface text-ivory hover:border-brass'
+                      )}
+                    >
+                      <Check className="h-3.5 w-3.5" /> {witrDone ? 'Witr Prayed' : 'Mark Witr'}
+                    </button>
+                  </div>
+                </div>
+              );
+            })()}
           </div>
 
           <div className="mt-5 grid grid-cols-2 gap-2.5 border-t border-hairline/55 pt-4 text-xs sm:grid-cols-4">
@@ -457,7 +535,7 @@ export default function SalahPage() {
 
           {/* 3 Prohibited Hanafi Windows Reference */}
           <section className="instrument-card rounded-3xl p-5 sm:p-6">
-            <h2 className="font-serif text-xl text-ivory">Three Forbidden Windows (Hanafi)</h2>
+            <h2 className="font-serif text-xl text-ivory">Three Forbidden Windows ({settings.madhab.charAt(0).toUpperCase() + settings.madhab.slice(1)})</h2>
             <p className="mt-1 text-xs leading-relaxed text-muted">
               During these transitions, all salah — Fard, Wajib Witr, Qaza, and Nafl — is invalid (Sahih Muslim 831), with one exception: today’s Asr during Isfirar.
             </p>

@@ -92,7 +92,7 @@ export default function MuhasabahPage() {
       {/* Mercy Anchor Verse (39:53) */}
       <section className="instrument-card brass-frame rounded-3xl p-5 sm:p-6">
         <p className="font-arabic-script selectable text-right text-2xl text-ivory sm:text-3xl">
-          قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا
+          قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا
         </p>
         <p className="mt-3 text-sm leading-relaxed text-muted">
           “Say, O My servants who have transgressed against themselves, do not despair of the mercy of Allah. Indeed, Allah forgives all sins.” — Surah Az-Zumar (39:53)

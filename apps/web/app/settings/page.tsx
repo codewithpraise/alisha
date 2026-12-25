@@ -374,6 +374,38 @@ export default function SettingsPage() {
         <p className="text-xs leading-relaxed text-muted">
           Because releases use a persistent signing key and incremented build numbers, Android updates <strong>in-place without uninstalling</strong> — keeping every Salah log, Qaza count, Task, Bookmark, and setting intact.
         </p>
+        <button
+          type="button"
+          onClick={() =>
+            updateSettings({
+              ...settings,
+              autoCheckUpdates: settings.autoCheckUpdates === false,
+            })
+          }
+          className={cn(
+            'flex w-full items-center justify-between rounded-xl border px-3.5 py-2.5 text-left text-xs transition-colors',
+            settings.autoCheckUpdates !== false
+              ? 'border-brass/45 bg-brass/10 text-ivory'
+              : 'border-hairline/60 bg-raised/30 text-muted'
+          )}
+        >
+          <span>
+            <strong className="font-semibold text-ivory">Auto-Check for Updates</strong>
+            <span className="mt-0.5 block text-[11px] text-muted">
+              Checks automatically every 4 hours online · PWA reloads cleanly · APK opens the in-place updater
+            </span>
+          </span>
+          <span
+            className={cn(
+              'shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold',
+              settings.autoCheckUpdates !== false
+                ? 'bg-brass text-brass-contrast'
+                : 'bg-raised text-subtle'
+            )}
+          >
+            {settings.autoCheckUpdates !== false ? 'ON' : 'OFF'}
+          </span>
+        </button>
         {updateResult?.available && updateResult.remote?.highlights && (
           <ul className="space-y-1 rounded-xl border border-brass/35 bg-brass/10 p-3 text-xs text-ivory">
             {updateResult.remote.highlights.map((h) => (

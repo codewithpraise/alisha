@@ -131,10 +131,10 @@ export default function TodayPage() {
   const exploreItems = [
     { href: '/duas', title: 'Duas', ar: 'الأدعية', sub: 'Rizq, Barakah, Beauty & Noor · Sahih, 40 Rabbana & Hisn', icon: ScrollText },
     { href: '/hadith', title: 'Hadith', ar: 'الحديث', sub: '37,000+ records & 761 explained', icon: Scale },
-    { href: '/masail', title: 'Masail of Deen', ar: 'المسائل', sub: 'Verified Fiqh Q&A with 4-Madhhab comparison', icon: Scale },
+    { href: '/masail', title: 'Masail of Deen', ar: 'المسائل', sub: '61 verified rulings, 30 misconceptions & Zakat calculator', icon: Scale },
     { href: '/qiraat', title: 'Qira’at & Talaffuz', ar: 'القراءات', sub: '17 Makharij, Tajweed, 10 Qira’at & voice mirror', icon: Mic },
     { href: '/topics', title: 'Deen & Life', ar: 'الحياة', sub: '81 chapters: Marriage, Qur’an, Bioethics, Digital Ethics, Epistemology & More', icon: Layers },
-    { href: '/knowledge', title: 'History & Deen', ar: 'التاريخ', sub: '54 chapters: Zero-to-Alim, 24 Fallacies, Tawhid, Seerah, Caliphates & Renewal', icon: Landmark },
+    { href: '/knowledge', title: 'History & Deen', ar: 'التاريخ', sub: '58 chapters: Zero-to-Alim, Glossary, 24 Fallacies, Seerah & Renewal', icon: Landmark },
     { href: '/names', title: '99 Names', ar: 'الأسماء', sub: 'Asma al-Husna & contemplation', icon: MoonStar },
     { href: '/calendar', title: 'Calendar & Fasts', ar: 'التقويم', sub: 'Ramadan, Shawwal, Sha’ban & Special Adhkar', icon: CalendarDays },
     ...(settings.showWomensFiqh !== false
@@ -484,7 +484,7 @@ export default function TodayPage() {
         {/* Live 24-Hour Day Timeline Ribbon */}
         <section className="border-y border-hairline/45 py-6">
           <div className="mb-3 flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-subtle">
-            <span>Solar Day Cycle · Hanafi Boundaries</span>
+            <span>Solar Day Cycle · {settings.madhab.charAt(0).toUpperCase() + settings.madhab.slice(1)} Boundaries</span>
             <span className="font-mono text-ivory">
               {excused ? 'Excused' : `${completedPrayers}/6 logged`}
             </span>
@@ -652,8 +652,9 @@ export default function TodayPage() {
                 <Link
                   key={tile.href}
                   href={tile.href}
-                  className="group flex items-center justify-between gap-6 py-4 transition-colors hover:bg-brass/[0.035] px-2"
+                  className="group relative flex items-center justify-between gap-6 px-2 py-4 transition-colors hover:bg-brass/[0.04]"
                 >
+                  <span aria-hidden="true" className="absolute bottom-2 left-0 top-2 w-[2px] origin-center scale-y-0 rounded-full bg-brass transition-transform duration-300 ease-out group-hover:scale-y-100" />
                   <div className="flex min-w-0 items-center gap-5">
                     <span className="w-6 shrink-0 font-mono text-[11px] text-subtle group-hover:text-brass transition-colors">
                       {String(idx + 1).padStart(2, '0')}

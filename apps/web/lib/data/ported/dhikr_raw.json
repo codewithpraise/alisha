@@ -1,7 +1,7 @@
 [
   {
     "id": "istighfar",
-    "arabic": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
+    "arabic": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
     "transliteration": "Astaghfirullaha wa atubu ilayh",
     "translation": "I seek the forgiveness of Allah and I repent unto Him.",
     "target_daily": 100,
@@ -16,7 +16,7 @@
         "root_concept": "From Gh-F-R (غ-ف-ر) meaning the 'Mighfar' (a battle helmet that both conceals and physically protects from lethal blows). It asks Allah to both cover the sin and shield one from its toxic consequences."
       },
       {
-        "word": "اللَّهَ (Allah)",
+        "word": "اللَّهَ (Allah)",
         "meaning": "Allah, the Sole Object of worship and adoration",
         "root_concept": "The All-Encompassing Divine Name uniting all Majesty and Mercy."
       },
@@ -37,7 +37,7 @@
   },
   {
     "id": "subhanallah",
-    "arabic": "سُبْحَانَ اللَّهِ",
+    "arabic": "سُبْحَانَ اللَّهِ",
     "transliteration": "SubhanAllah",
     "translation": "Glory be to Allah (Far removed is He from any imperfection or flaw).",
     "target_daily": 100,
@@ -52,7 +52,7 @@
         "root_concept": "From S-B-H (س-ب-ح) meaning swift, graceful swimming above water. Declares Allah is infinitely elevated above any defect, injustice, tiredness, or human limitation."
       },
       {
-        "word": "اللَّهِ (Allah)",
+        "word": "اللَّهِ (Allah)",
         "meaning": "Allah",
         "root_concept": "The Absolute Reality."
       }
@@ -63,7 +63,7 @@
   },
   {
     "id": "alhamdulillah",
-    "arabic": "الْحَمْدُ لِلَّهِ",
+    "arabic": "الْحَمْدُ لِلَّهِ",
     "transliteration": "Alhamdulillah",
     "translation": "All praise, adoration, and gratitude belong solely to Allah.",
     "target_daily": 100,
@@ -83,7 +83,7 @@
         "root_concept": "Deeper than 'Shukr' (gratitude for a specific favor) and 'Madh' (praise of beauty). Hamd is praise for Allah's intrinsic perfection combined with adoration."
       },
       {
-        "word": "لِلَّهِ (Lillah)",
+        "word": "لِلَّهِ (Lillah)",
         "meaning": "Belongs to Allah alone",
         "root_concept": "Exclusivity of ownership and origin."
       }
@@ -94,7 +94,7 @@
   },
   {
     "id": "allahu_akbar",
-    "arabic": "اللَّهُ أَكْبَرُ",
+    "arabic": "اللَّهُ أَكْبَرُ",
     "transliteration": "Allahu Akbar",
     "translation": "Allah is Greater (than anything that exists, was, or will be).",
     "target_daily": 100,
@@ -104,7 +104,7 @@
     "hadith_reference": "Jami' at-Tirmidhi (3465)",
     "linguistic_breakdown": [
       {
-        "word": "اللَّهُ (Allah)",
+        "word": "اللَّهُ (Allah)",
         "meaning": "The Supreme God",
         "root_concept": "The All-Powerful Creator."
       },
@@ -120,7 +120,7 @@
   },
   {
     "id": "la_hawla",
-    "arabic": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+    "arabic": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
     "transliteration": "La hawla wa la quwwata illa billah",
     "translation": "There is no power to avoid harm nor strength to do good except through Allah.",
     "target_daily": 100,
@@ -135,12 +135,12 @@
         "root_concept": "From H-W-L (ح-و-ل) meaning transformation or moving from one state to another. You cannot turn away from sin or calamity by your own wit."
       },
       {
-        "word": "وَلَا قُوَّةَ (wa la quwwata)",
+        "word": "وَلَا قُوَّةَ (wa la quwwata)",
         "meaning": "And no inner strength or capacity",
         "root_concept": "You possess zero self-generated ability to produce excellence, wealth, or piety without divine enablement."
       },
       {
-        "word": "إِلَّا بِاللَّهِ (illa billah)",
+        "word": "إِلَّا بِاللَّهِ (illa billah)",
         "meaning": "Except by and through Allah",
         "root_concept": "Absolute dependence upon the Unseen Sustainer."
       }
@@ -151,7 +151,7 @@
   },
   {
     "id": "subhanallahi_wa_bihamdihi_azeem",
-    "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ",
+    "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ",
     "transliteration": "SubhanAllahi wa bihamdihi, SubhanAllahil 'Azeem",
     "translation": "Glory be to Allah and His is the praise; Glory be to Allah, the Tremendous.",
     "target_daily": 100,
@@ -161,7 +161,7 @@
     "hadith_reference": "Sahih al-Bukhari (6682); Sahih Muslim (2694)",
     "linguistic_breakdown": [
       {
-        "word": "سُبْحَانَ اللَّهِ (SubhanAllah)",
+        "word": "سُبْحَانَ اللَّهِ (SubhanAllah)",
         "meaning": "Flawless is Allah",
         "root_concept": "Negation of all imperfections."
       },
@@ -182,7 +182,7 @@
   },
   {
     "id": "hasbunallah",
-    "arabic": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+    "arabic": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
     "transliteration": "HasbunAllahu wa ni'mal wakeel",
     "translation": "Allah is sufficient for us, and He is the best Disposer of affairs.",
     "target_daily": 100,
@@ -197,7 +197,7 @@
         "root_concept": "From H-S-B (ح-س-ب). Allah is wholly enough; no additional protector or guarantor is needed."
       },
       {
-        "word": "اللَّهُ (Allah)",
+        "word": "اللَّهُ (Allah)",
         "meaning": "Allah",
         "root_concept": "The All-Sufficient (Al-Hasib)."
       },
@@ -218,7 +218,7 @@
   },
   {
     "id": "tahlil",
-    "arabic": "لَا إِلٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+    "arabic": "لَا إِلٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
     "transliteration": "La ilaha illallahu wahdahu la sharika lahu, lahul-mulku wa lahul-hamdu, wa huwa 'ala kulli shay'in qadeer",
     "translation": "None has the right to be worshipped except Allah alone without partner; to Him belongs absolute sovereignty and all praise, and He is over all things Omnipotent.",
     "target_daily": 10,
@@ -228,7 +228,7 @@
     "hadith_reference": "Sahih al-Bukhari (3293); Sahih Muslim (2691)",
     "linguistic_breakdown": [
       {
-        "word": "لَا إِلٰهَ إِلَّا اللَّهُ (La ilaha illa Allah)",
+        "word": "لَا إِلٰهَ إِلَّا اللَّهُ (La ilaha illa Allah)",
         "meaning": "No deity worthy of worship except Allah",
         "root_concept": "The fundamental negation of false gods, idols of the heart, and earthly tyranny."
       },
@@ -243,7 +243,7 @@
         "root_concept": "Total cosmic sovereignty over all realms."
       },
       {
-        "word": "وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ (wa huwa 'ala kulli shay'in qadeer)",
+        "word": "وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ (wa huwa 'ala kulli shay'in qadeer)",
         "meaning": "And He is over all things Capable",
         "root_concept": "Zero limitations to His power and intervention."
       }
@@ -254,7 +254,7 @@
   },
   {
     "id": "salawat",
-    "arabic": "اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
+    "arabic": "اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
     "transliteration": "Allahumma salli 'ala Muhammadin wa 'ala aali Muhammad...",
     "translation": "O Allah, send peace and blessings upon Muhammad and upon the family of Muhammad, as You sent blessings upon Ibrahim...",
     "target_daily": 100,
@@ -264,12 +264,12 @@
     "hadith_reference": "Jami' at-Tirmidhi (2457); Sahih Muslim (408)",
     "linguistic_breakdown": [
       {
-        "word": "اللَّهُمَّ صَلِّ (Allahumma salli)",
+        "word": "اللَّهُمَّ صَلِّ (Allahumma salli)",
         "meaning": "O Allah, bestow Your praise and exalted mercy",
         "root_concept": "Salat from Allah onto the Prophet means raising his mention in the highest heavenly assembly and showering him with specialized mercy."
       },
       {
-        "word": "عَلَىٰ مُحَمَّدٍ (ala Muhammad)",
+        "word": "عَلَىٰ مُحَمَّدٍ (ala Muhammad)",
         "meaning": "Upon Muhammad",
         "root_concept": "The Praised One."
       }
@@ -280,7 +280,7 @@
   },
   {
     "id": "ya_hayyu_ya_qayyum",
-    "arabic": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ ، أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَىٰ نَفْسِي طَرْفَةَ عَيْنٍ",
+    "arabic": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ ، أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَىٰ نَفْسِي طَرْفَةَ عَيْنٍ",
     "transliteration": "Ya Hayyu Ya Qayyumu bi-rahmatika astagheeth, aslih li sha'ni kullahu wa la takilni ila nafsi tarfata 'ayn",
     "translation": "O Ever-Living, O Sustainer of all existence, by Your mercy I seek relief! Rectify for me all of my affairs, and do not leave me to myself even for the blink of an eye.",
     "target_daily": 33,
@@ -290,12 +290,12 @@
     "hadith_reference": "Sunan an-Nasa'i (Al-Kubra 10405); Mustadrak al-Hakim (1/545)",
     "linguistic_breakdown": [
       {
-        "word": "يَا حَيُّ (Ya Hayy)",
+        "word": "يَا حَيُّ (Ya Hayy)",
         "meaning": "O Ever-Living",
         "root_concept": "The Life that has neither beginning nor end, giving vitality to all existence."
       },
       {
-        "word": "يَا قَيُّومُ (Ya Qayyum)",
+        "word": "يَا قَيُّومُ (Ya Qayyum)",
         "meaning": "O Self-Sustaining Sustainer",
         "root_concept": "The One who upholds the heavens, earth, bodily cells, and every atom without exhaustion."
       },
@@ -311,7 +311,7 @@
   },
   {
     "id": "afiyah_health",
-    "arabic": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلٰهَ إِلَّا أَنْتَ",
+    "arabic": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلٰهَ إِلَّا أَنْتَ",
     "transliteration": "Allahumma 'afini fi badani, Allahumma 'afini fi sam'i, Allahumma 'afini fi basari, la ilaha illa Anta",
     "translation": "O Allah, grant me vibrant health and well-being in my body; O Allah, preserve health in my hearing; O Allah, preserve health in my sight. None has the right to be worshipped except You.",
     "target_daily": 3,
@@ -342,7 +342,7 @@
   },
   {
     "id": "huda_tuqa_ghina",
-    "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَىٰ وَالتُّقَىٰ وَالْعَفَافَ وَالْغِنَىٰ",
+    "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَىٰ وَالتُّقَىٰ وَالْعَفَافَ وَالْغِنَىٰ",
     "transliteration": "Allahumma inni as'alukal-huda wat-tuqa wal-'afafa wal-ghina",
     "translation": "O Allah, I ask You for Guidance, God-consciousness, Moral Dignity & Chastity, and Self-Sufficient Wealth.",
     "target_daily": 33,
@@ -357,7 +357,7 @@
         "root_concept": "Mental clarity to make optimal choices in career, faith, and relationships."
       },
       {
-        "word": "التُّقَىٰ (At-Tuqa)",
+        "word": "التُّقَىٰ (At-Tuqa)",
         "meaning": "Shield of God-consciousness",
         "root_concept": "Moral integrity that restrains impulsive destruction."
       },

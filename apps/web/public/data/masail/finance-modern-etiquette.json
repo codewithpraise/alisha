@@ -1,0 +1,132 @@
+[
+  {
+    "id": "ms-fin-01",
+    "cat": "Zakat & Finance",
+    "q": "How is Zakat calculated (Nisab, Jewelry, Salary & Debts)?",
+    "hanafi": "Pay 2.5% annually on net zakatable assets (cash, bank balances, gold/silver, worn personal jewelry in Hanafi fiqh, stocks/crypto held for trade, receivable loans) MINUS immediate due debts — once total stays above Nisab (612.36 g silver OR 87.48 g gold) for 1 lunar year (Hawl). Primary home, daily car, clothes, and laptop are NOT zakatable.",
+    "other": "Shafi’i/Maliki/Hanbali generally exempt customary worn personal jewelry. Silver Nisab is the cautious Hanafi standard since it benefits more poor families.",
+    "proof": "Qur’an 9:60 · Sunan Abi Dawud 1563 · 1573",
+    "grade": "Ikhtilaf (Documented)",
+    "tip": "Use the live Zakat Calculator tab right here in Masail to compute your exact figure offline!"
+  },
+  {
+    "id": "ms-fin-02",
+    "cat": "Zakat & Finance",
+    "q": "Who can receive Zakat (and can I give it to parents or spouse)?",
+    "hanafi": "Strictly the 8 categories in Qur’an 9:60 (poor, needy, collectors, etc.). You may NOT give Zakat to your spouse, parents, grandparents, children, or grandchildren (because you already owe them support!). You MAY give Zakat to needy siblings, aunts, uncles, cousins, friends, and students!",
+    "other": "All four schools exclude direct ascendants (parents), descendants (children), and spouse.",
+    "proof": "Qur’an 9:60",
+    "grade": "Mutawatir (Qur’an)",
+    "tip": "In Hanafi fiqh, Zakat requires tamlik (handing direct ownership to the needy person — not merely paying a mosque’s electric bill directly)."
+  },
+  {
+    "id": "ms-fin-03",
+    "cat": "Zakat & Finance",
+    "q": "What should I do with accidental bank interest (Riba)?",
+    "hanafi": "Never consume it personally, spend it on your own bills/taxes, or keep it. Donate 100% strictly to poor people or public charity WITHOUT intending reward (merely cleansing your balance from unlawful money). Never pay off Zakat with interest money!",
+    "other": "Consensus across all four Sunni schools.",
+    "proof": "Qur’an 2:275–279 · Sahih Muslim 1598",
+    "grade": "Mutawatir (Qur’an)",
+    "tip": "Switch to a zero-interest checking account or vetted Shariah-compliant banking wherever available."
+  },
+  {
+    "id": "ms-fin-04",
+    "cat": "Zakat & Finance",
+    "q": "Are credit cards permissible if paid 100% on time?",
+    "hanafi": "Scholarly difference: some contemporary scholars prohibit signing any contract carrying a late-interest penalty clause; many respected contemporary councils allow using one strictly as a payment/travel/security bridge ONLY IF auto-paid 100% every month avoiding every penny of interest.",
+    "other": "Debit cards or prepaid cards remain completely risk-free.",
+    "proof": "Qur’an 2:275 · Contemporary Fiqh Councils",
+    "grade": "Study Guide",
+    "tip": "Never treat credit limit as extra income — buy strictly what cash in your account covers today."
+  },
+  {
+    "id": "ms-fin-05",
+    "cat": "Zakat & Finance",
+    "q": "Is dropshipping, freelancing, or stock/crypto investing halal?",
+    "hanafi": "Freelancing in halal skills is 100% Halal. Stocks are Halal if the company’s core business is halal (no alcohol/gambling/riba/adult) and passes AAOIFI debt/interest screening ratios. Dropshipping is Halal ONLY when you properly disclose delivery, honor return rights, avoid selling items you neither own nor have authorized agency to sell (wakalah/salam structure). Crypto carries active scholarly debate (halal utility/asset vs speculation caution — avoid leverage/futures/meme scams!).",
+    "other": "Always consult a specialized Islamic finance scholar before investing large savings.",
+    "proof": "Qur’an 2:275 · 4:29 · AAOIFI Standards",
+    "grade": "Study Guide",
+    "tip": "Halal wealth with zero barakah-leaking dishonesty brings far more peace than flashy risky margins."
+  },
+  {
+    "id": "ms-fin-06",
+    "cat": "Food & Lifestyle",
+    "q": "Is seafood (shrimp, lobster, crab, squid) halal in Hanafi fiqh?",
+    "hanafi": "Standard Hanafi relied position permits true FISH (fin-and-scale/general fish types) — and classifies shrimp/prawns as Makruh Tahrimi/impermissible (some Hanafi scholars classify shrimp as fish and permit it, while forbidding crab/lobster/oysters/squid). Meat must be Zabihah (slaughtered invoking Allah’s name).",
+    "other": "Shafi’i, Maliki & Hanbali permit ALL living creatures of the sea (including shrimp, crab, lobster, squid, oysters) based on Qur’an 5:96.",
+    "proof": "Qur’an 5:96 · 6:121 · Classical 4-Madhhab Ikhtilaf",
+    "grade": "Ikhtilaf (Documented)",
+    "tip": "Check food labels for pork gelatin (E441), lard, carmine (E120), alcohol extracts, and non-zabihah rennet."
+  },
+  {
+    "id": "ms-fin-07",
+    "cat": "Food & Lifestyle",
+    "q": "Is keeping a pet cat vs a dog permissible?",
+    "hanafi": "Cats are completely pure and beloved Sunnah pets (treat gently, feed well, clean litter!). Keeping a dog indoors purely as a casual pet reduces daily reward (Bukhari 2322) and its saliva requires washing — while keeping a guard dog, farm/herding dog, hunting dog, or trained service/guide dog IS completely permissible.",
+    "other": "Maliki treats dog saliva as pure while still avoiding indoor casual pets without need. NEVER mistreat or harm any dog — giving water to a thirsty dog earned Jannah (Bukhari 3321)!",
+    "proof": "Sahih al-Bukhari 2322 · 3321 · Sunan Abi Dawud 75",
+    "grade": "Sahih",
+    "tip": "Animal cruelty toward ANY creature is a grave sin in Islam."
+  },
+  {
+    "id": "ms-mod-01",
+    "cat": "Modern & Tech",
+    "q": "Is reading Qur’an on a phone without Wudu allowed?",
+    "hanafi": "Touching a physical printed Mushaf without Wudu is NOT allowed (Qur’an 56:79). Reading on a phone screen is permitted by most contemporary Hanafi scholars (glass barrier sits over pixels) — still, keeping Wudu out of love/adab is better, and avoid pressing bare skin straight onto the displayed Arabic letters without Wudu.",
+    "other": "Widely accepted contemporary consensus across Sunni fatwa councils.",
+    "proof": "Qur’an 56:79 · Contemporary Dar al-Ifta Rulings",
+    "grade": "Study Guide",
+    "tip": "Listening to Qur’an audio never requires Wudu — play Surahs freely anytime."
+  },
+  {
+    "id": "ms-mod-02",
+    "cat": "Modern & Tech",
+    "q": "What is the ruling on photos, videos, AI tools & music?",
+    "hanafi": "Digital camera photos/videos are permitted by a vast majority of contemporary Sunni scholars (like reflections captured by light, not sculpted idols — avoid indecent/immodest imagery!). AI tools are Halal for learning, drafting, and coding — Haram for cheating, deepfakes, plagiarism, or deception. Musical string/wind instruments are prohibited/avoided per classical 4-madhhab reliance, while pure vocal nasheeds, simple duff at weddings/Eid, and natural sounds (rain, wind) are Halal.",
+    "other": "Respect minor scholarly nuances without judging others harshly; keep guarding the heart cleanly.",
+    "proof": "Sahih al-Bukhari 5590 · Sahih Muslim 101 · Classical Nuance",
+    "grade": "Ikhtilaf (Documented)",
+    "tip": "Notice how this app stays 100% instrument-free using only pure acoustic chimes and Qur’an recitation."
+  },
+  {
+    "id": "ms-mod-03",
+    "cat": "Oaths, Vows & Etiquette",
+    "q": "What happens if you break a sworn oath (“Wallahi I will…”)?",
+    "hanafi": "A deliberate broken oath about the future requires Kaffarah of Yamin (Qur’an 5:89): feed 10 needy people (two full meals or equivalent value), OR clothe 10 needy people — ONLY if unable to afford either, fast 3 CONSECUTIVE days (Hanafi).",
+    "other": "Shafi’i allows 3 non-consecutive days; Hanafi requires 3 consecutive days.",
+    "proof": "Qur’an 5:89 · Sahih al-Bukhari 6722",
+    "grade": "Mutawatir (Qur’an)",
+    "tip": "Never say “Wallahi” casually in jokes, sales pitches, or minor everyday promises!"
+  },
+  {
+    "id": "ms-mod-04",
+    "cat": "Oaths, Vows & Etiquette",
+    "q": "Can a Muslim wear perfume (attar/alcohol-based) or dye hair?",
+    "hanafi": "Yes — pure attar/musk is beloved Sunnah. Most contemporary Hanafi & global scholars also allow synthetic ethanol-based perfumes/sanitizers (denatured non-grape/non-drinking alcohol). Women should keep strong scent modest away from non-mahram crowds. Dyeing grey hair with henna/brown/natural shades is Sunnah — avoid pure jet-black dye per majority reliance (Abu Dawud 4212; minor classical allowance for youth/medical exceptions).",
+    "other": "Well-documented contemporary fatwa nuance across major councils.",
+    "proof": "Sahih al-Bukhari 5899 · Sahih Muslim 2103 · Sunan Abi Dawud 4212",
+    "grade": "Sahih / Nuance",
+    "tip": "Cleanliness, fresh breath, and neat attire honor the Sunnah of Jamal."
+  },
+  {
+    "id": "ms-mod-05",
+    "cat": "Oaths, Vows & Etiquette",
+    "q": "What is the etiquette of Ghibah (backbiting) & the 6 narrow exceptions?",
+    "hanafi": "Speaking a real flaw about someone behind their back that they would dislike IS Ghibah (major sin — 49:12). Classic 6 exceptions strictly for real protection: (1) reporting oppression to a judge, (2) stopping ongoing harm, (3) asking a mufti/therapist (keep unnamed when possible!), (4) honest warning to buyers/suitors about serious hidden defects, (5) addressing public open sin, (6) harmless unique identifier.",
+    "other": "Summarized in Imam an-Nawawi’s Riyad as-Salihin (Book of Prohibited Actions).",
+    "proof": "Qur’an 49:12 · Sahih Muslim 2589",
+    "grade": "Sahih",
+    "tip": "Rule of thumb: if it won’t help protect someone or heal them, leave it unsaid."
+  },
+  {
+    "id": "ms-mod-06",
+    "cat": "Oaths, Vows & Etiquette",
+    "q": "Is it permissible to donate blood or organs?",
+    "hanafi": "Donating blood voluntarily to save lives is universally encouraged as immense charity (Qur’an 5:32). Organ donation holds respectful active scholarly Ikhtilaf: major councils (including Dar al-Ifta, Islamic Fiqh Academy, UK/EU councils) permit living/post-mortem donation under strict consent, zero commercial selling, and genuine life-saving need — while some traditional South Asian Hanafi scholars remain cautious out of bodily sanctity.",
+    "other": "Consult a trusted local mufti & medical bioethics specialist for personal wills.",
+    "proof": "Qur’an 5:32 · Contemporary Bioethics Councils",
+    "grade": "Ikhtilaf (Documented)",
+    "tip": "Selling human organs for profit is unanimously Haram across all schools."
+  }
+]

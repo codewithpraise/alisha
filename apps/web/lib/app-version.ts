@@ -1,5 +1,5 @@
-export const APP_VERSION = '2.0.0';
-export const APP_VERSION_CODE = 10;
+export const APP_VERSION = '2.1.0';
+export const APP_VERSION_CODE = 11;
 export const APP_BUILD_DATE = '2026-12-25';
 export const UPDATE_MANIFEST_URL = 'https://alisha-deen.vercel.app/version.json';
 export const APK_DOWNLOAD_URL = 'https://alisha-deen.vercel.app/downloads/alisha-android.apk';

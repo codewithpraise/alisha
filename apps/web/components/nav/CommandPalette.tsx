@@ -15,12 +15,22 @@ import type { SurahMeta } from '@/lib/types';
 
 interface SearchEntry {
   id: string;
-  kind: 'Page' | 'Surah' | 'Dua' | 'Adhkar' | '99 Names' | 'Topic' | 'Situation' | 'Location';
+  kind: 'Page' | 'Surah' | 'Dua' | 'Adhkar' | '99 Names' | 'Masail' | 'Misconception' | 'Topic' | 'History' | 'Situation' | 'Location';
   title: string;
   subtitle: string;
   badge?: string;
   searchText: string;
   action: () => void;
+}
+
+interface DynamicArchiveItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  badge?: string;
+  searchText: string;
+  kind: 'Masail' | 'Misconception' | 'Topic' | 'History';
+  href: string;
 }
 
 const RECENT_KEY = 'alisha_recent_searches_v1';
@@ -56,6 +66,7 @@ export function CommandPalette() {
   const [query, setQuery] = useState('');
   const [kindFilter, setKindFilter] = useState<string>('All');
   const [surahs, setSurahs] = useState<SurahMeta[]>([]);
+  const [archiveItems, setArchiveItems] = useState<DynamicArchiveItem[]>([]);
   const [recents, setRecents] = useState<string[]>([]);
 
   useEffect(() => {
@@ -68,7 +79,69 @@ export function CommandPalette() {
     if (surahs.length === 0) {
       fetchSurahMeta().then(setSurahs).catch(() => {});
     }
-  }, [searchOpen, surahs.length]);
+    if (archiveItems.length === 0) {
+      Promise.all([
+        fetch('/data/masail/index.json')
+          .then((r) => r.json())
+          .then(async (idx: { packs: string[]; misconceptionsPack: string }) => {
+            const [packs, myths] = await Promise.all([
+              Promise.all(idx.packs.map((p) => fetch(`/data/masail/${p}`).then((r) => (r.ok ? r.json() : [])).catch(() => []))),
+              fetch(`/data/masail/${idx.misconceptionsPack}`).then((r) => (r.ok ? r.json() : [])).catch(() => []),
+            ]);
+            const mItems: DynamicArchiveItem[] = packs.flat().map((m: { id: string; cat: string; q: string; hanafi: string; proof: string }) => ({
+              id: `ms-${m.id}`,
+              kind: 'Masail' as const,
+              title: m.q,
+              subtitle: m.cat,
+              searchText: `${m.q} ${m.cat} ${m.hanafi} ${m.proof}`,
+              href: `/masail?tab=masail&q=${encodeURIComponent(m.q.slice(0, 28))}`,
+            }));
+            const mythItems: DynamicArchiveItem[] = myths.map((my: { id: string; cat: string; myth: string; ruling: string; proof: string }) => ({
+              id: `my-${my.id}`,
+              kind: 'Misconception' as const,
+              title: my.myth,
+              subtitle: `Myth vs Ruling · ${my.cat}`,
+              searchText: `${my.myth} ${my.ruling} ${my.cat} ${my.proof}`,
+              href: `/masail?tab=misconceptions&q=${encodeURIComponent(my.myth.slice(0, 28))}`,
+            }));
+            return [...mItems, ...mythItems];
+          })
+          .catch(() => [] as DynamicArchiveItem[]),
+        fetch('/data/topics/index.json')
+          .then((r) => r.json())
+          .then(async (idx: { packs: string[] }) => {
+            const packs = await Promise.all(idx.packs.map((p) => fetch(`/data/topics/${p}`).then((r) => (r.ok ? r.json() : [])).catch(() => [])));
+            return packs.flat().map((t: { id: string; num: string; title: string; tagline: string; category: string; arabicTitle?: string }) => ({
+              id: `tp-${t.id}`,
+              kind: 'Topic' as const,
+              title: t.title,
+              subtitle: `${t.category} · ${t.tagline}`,
+              badge: t.arabicTitle,
+              searchText: `${t.num} ${t.title} ${t.tagline} ${t.category} ${t.arabicTitle || ''}`,
+              href: `/topics?topic=${encodeURIComponent(t.id)}`,
+            }));
+          })
+          .catch(() => [] as DynamicArchiveItem[]),
+        fetch('/data/history/index.json')
+          .then((r) => r.json())
+          .then(async (idx: { packs: string[] }) => {
+            const packs = await Promise.all(idx.packs.map((p) => fetch(`/data/history/${p}`).then((r) => (r.ok ? r.json() : [])).catch(() => [])));
+            return packs.flat().map((c: { id: string; num: string; title: string; subtitle: string; era?: string; arabicTitle?: string }) => ({
+              id: `hs-${c.id}`,
+              kind: 'History' as const,
+              title: c.title,
+              subtitle: `${c.era || 'History'} · ${c.subtitle}`,
+              badge: c.arabicTitle,
+              searchText: `${c.num} ${c.title} ${c.subtitle} ${c.era || ''} ${c.arabicTitle || ''}`,
+              href: `/knowledge?chapter=${encodeURIComponent(c.id)}`,
+            }));
+          })
+          .catch(() => [] as DynamicArchiveItem[]),
+      ]).then(([ms, tp, hs]) => {
+        setArchiveItems([...ms, ...tp, ...hs]);
+      });
+    }
+  }, [searchOpen, surahs.length, archiveItems.length]);
 
   useEffect(() => {
     if (!searchOpen) return;
@@ -105,14 +178,18 @@ export function CommandPalette() {
       { id: 'p-salah', kind: 'Page', title: 'Salah', subtitle: 'Prayer times, 4-Madhhab filter, Qibla & Qaza', searchText: 'salah prayer times qaza qibla hanafi shafi maliki hanbali isha witr', action: () => go('/salah', 'Salah') },
       { id: 'p-quran', kind: 'Page', title: 'Al-Qur’an', subtitle: '114 Surahs, Uthmani & Indo-Pak, Mushaf, Tajweed & Tafsirs', searchText: 'quran surah ayah mushaf tafsir tajweed indopak uthmani', action: () => go('/quran', 'Al-Qur’an') },
       { id: 'p-qiraat', kind: 'Page', title: 'Qira’at & Talaffuz', subtitle: '17 Makharij, Tajweed rules, 10 Qira’at & voice mirror', searchText: 'qiraat qirah talaffuz makharij tajweed sujud tilawah pronunciation', action: () => go('/qiraat', 'Qira’at') },
-      { id: 'p-masail', kind: 'Page', title: 'Masail of Deen', subtitle: 'Verified Fiqh Q&A with 4-Madhhab comparisons', searchText: 'masail fiqh rulings wudu zakat riba travel qasr janazah', action: () => go('/masail', 'Masail') },
+      { id: 'p-masail', kind: 'Page', title: 'Masail of Deen', subtitle: '61 verified rulings, 30 misconceptions & Zakat calculator', searchText: 'masail fiqh rulings wudu zakat calculator sujud sahw travel qasr janazah myths misconceptions', action: () => go('/masail', 'Masail') },
+      { id: 'p-masail-zakat', kind: 'Page', title: 'Zakat Calculator (Offline)', subtitle: 'Hanafi 612.36 g silver & 87.48 g gold nisab calculator', searchText: 'zakat calculator nisab silver gold debts', action: () => go('/masail?tab=zakat', 'Zakat Calculator') },
+      { id: 'p-masail-guides', kind: 'Page', title: 'Sujud as-Sahw & Qasr Guides', subtitle: 'Step-by-step travel prayer & forgetfulness prostration', searchText: 'sujud sahw qasr travel prayer guide', action: () => go('/masail?tab=guides', 'Sujud as-Sahw') },
+      { id: 'p-qiraat-makharij', kind: 'Page', title: '17 Makharij & Pronunciation', subtitle: 'Articulation points & offline voice mirror', searchText: 'makharij pronunciation talaffuz voice mirror', action: () => go('/qiraat?tab=makharij', 'Makharij') },
+      { id: 'p-qiraat-sujud', kind: 'Page', title: '15 Sujud at-Tilawah Verses', subtitle: 'Complete list of Qur’anic prostration verses', searchText: 'sujud tilawah prostration verses', action: () => go('/qiraat?tab=sujud', 'Sujud at-Tilawah') },
       { id: 'p-dhikr', kind: 'Page', title: 'Adhkar & Tasbih', subtitle: 'Soothing ripple counter, Arabic roots & perspectives', searchText: 'adhkar dhikr tasbih counter istighfar', action: () => go('/dhikr', 'Adhkar') },
       { id: 'p-duas', kind: 'Page', title: 'Duas', subtitle: 'Rizq, Beauty, Noor, 40 Rabbana & Hisn al-Muslim', searchText: 'duas supplications rizq noor beauty height rabbana hisn', action: () => go('/duas', 'Duas') },
       { id: 'p-hadith', kind: 'Page', title: 'Hadith Library', subtitle: '37,000+ offline narrations & explained collections', searchText: 'hadith bukhari muslim riyad salihin tirmidhi', action: () => go('/hadith', 'Hadith') },
       { id: 'p-names', kind: 'Page', title: '99 Names of Allah', subtitle: 'Asma al-Husna with meanings & counter', searchText: '99 names asma husna allah', action: () => go('/names', '99 Names') },
       { id: 'p-cal', kind: 'Page', title: 'Calendar & Fasts', subtitle: 'Hijri calendar, Ramadan, Sha’ban & special adhkar', searchText: 'calendar hijri fast ramadan shawwal shaban', action: () => go('/calendar', 'Calendar') },
       { id: 'p-topics', kind: 'Page', title: 'Deen & Life', subtitle: '81 deep offline chapters across life, creed & ethics', searchText: 'topics deen life marriage jinn angels jannah afterlife bioethics', action: () => go('/topics', 'Deen & Life') },
-      { id: 'p-knowledge', kind: 'Page', title: 'History & Zero-to-Alim', subtitle: '54 chapters: Seerah, Empires, 24 Fallacies & Alim track', searchText: 'history seerah caliphates fallacies zero to alim comparative religion', action: () => go('/knowledge', 'History & Deen') },
+      { id: 'p-knowledge', kind: 'Page', title: 'History & Zero-to-Alim', subtitle: '58 chapters: Glossary, Viral Quotes, Seerah, 24 Fallacies & Alim track', searchText: 'history seerah caliphates fallacies zero to alim comparative religion glossary sunnah checklist', action: () => go('/knowledge', 'History & Deen') },
       ...(settings.showWomensFiqh !== false
         ? [{ id: 'p-purity', kind: 'Page' as const, title: 'Purity & Women', subtitle: 'Hayd, Nifas, pain relief & pregnancy guide', searchText: 'purity women period hayd nifas pregnancy pain relief', action: () => go('/purity', 'Purity') }]
         : []),
@@ -163,14 +240,27 @@ export function CommandPalette() {
       action: () => go(`/names?q=${encodeURIComponent(n.en)}`, n.en),
     }));
 
-    const topicItems: SearchEntry[] = DEEN_TOPICS.map((t) => ({
-      id: `t-${t.id}`,
-      kind: 'Topic',
-      title: t.title,
-      subtitle: t.category,
-      badge: t.arabicTitle,
-      searchText: `${t.title} ${t.tagline} ${t.category} ${t.arabicTitle}`,
-      action: () => go('/topics', t.title),
+    const dynamicTopics = archiveItems.some((a) => a.kind === 'Topic');
+    const topicItems: SearchEntry[] = dynamicTopics
+      ? []
+      : DEEN_TOPICS.map((t) => ({
+          id: `t-${t.id}`,
+          kind: 'Topic',
+          title: t.title,
+          subtitle: t.category,
+          badge: t.arabicTitle,
+          searchText: `${t.title} ${t.tagline} ${t.category} ${t.arabicTitle}`,
+          action: () => go('/topics', t.title),
+        }));
+
+    const dynamicEntries: SearchEntry[] = archiveItems.map((a) => ({
+      id: a.id,
+      kind: a.kind,
+      title: a.title,
+      subtitle: a.subtitle,
+      badge: a.badge,
+      searchText: a.searchText,
+      action: () => go(a.href, a.title),
     }));
 
     const sitItems: SearchEntry[] = LIFE_SITUATIONS.map((sit) => ({
@@ -195,8 +285,8 @@ export function CommandPalette() {
       },
     }));
 
-    return [...pages, ...surahItems, ...duaItems, ...dhikrItems, ...nameItems, ...topicItems, ...sitItems, ...locItems];
-  }, [router, setSearchOpen, settings, surahs, updateSettings]);
+    return [...pages, ...surahItems, ...dynamicEntries, ...duaItems, ...dhikrItems, ...nameItems, ...topicItems, ...sitItems, ...locItems];
+  }, [archiveItems, router, setSearchOpen, settings, surahs, updateSettings]);
 
   const ranked = useMemo(() => {
     const pool = kindFilter === 'All' ? entries : entries.filter((e) => e.kind === kindFilter);
@@ -213,7 +303,7 @@ export function CommandPalette() {
 
   if (!searchOpen) return null;
 
-  const kinds = ['All', 'Page', 'Surah', 'Dua', 'Adhkar', '99 Names', 'Topic', 'Situation', 'Location'];
+  const kinds = ['All', 'Page', 'Surah', 'Masail', 'Misconception', 'Dua', 'Adhkar', 'Topic', 'History', '99 Names', 'Situation', 'Location'];
 
   return (
     <div
