@@ -11,6 +11,7 @@ import { ScrollProgressRail } from '@/components/ui/ScrollProgressRail';
 import { SplashScreen } from '@/components/ui/SplashScreen';
 import { OnboardingModal } from '@/components/ui/OnboardingModal';
 import { AutoUpdateBanner } from '@/components/providers/AutoUpdateBanner';
+import { UrduDomTranslator } from '@/components/providers/UrduDomTranslator';
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -20,6 +21,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
           <SplashScreen />
           <OnboardingModal />
           <AutoUpdateBanner />
+          <UrduDomTranslator />
           <ScrollProgressRail />
           <AppShell>{children}</AppShell>
           <CommandPalette />

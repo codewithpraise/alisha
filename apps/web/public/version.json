@@ -1,13 +1,12 @@
 {
-  "version": "2.2.0",
-  "versionCode": 12,
+  "version": "2.3.0",
+  "versionCode": 13,
   "buildDate": "2026-12-25",
   "apkUrl": "https://alisha-deen.vercel.app/downloads/alisha-android.apk",
   "highlights": [
-    "Full Urdu Mode (اردو RTL) with 1-tap switcher + Bayan-ul-Quran (114 surahs / 6,236 ayahs offline)",
-    "6 offline Urdu fonts (Noto Nastaliq Urdu, Gulzar, Noto Naskh, Lateef, Vazirmatn, Amiri) with previews",
-    "Fixed mobile Tasks layout (100% full-width cards, hairline action footer, wrapped filter rows)",
-    "Battery & background optimization: static 0% GPU astrolabe on mobile, idle timer cutoffs, paused hidden rAF",
-    "Bilingual Urdu + English Qur'an mode, XL size, Card Corner Style, Custom Accent & Uthmani/Indo-Pak script guide"
+    "Complete Urdu UI Mode: every label, button, tab, badge, Salah window, sky phase & placeholder translates cleanly into Urdu",
+    "Zero CPU overhead in English mode (MutationObserver only activates in Urdu RTL)",
+    "Live Urdu Salah fiqh notes, split chronometer labels & timeline ticks",
+    "All 6 offline Urdu fonts + Bayan-ul-Quran offline translation included"
   ]
 }

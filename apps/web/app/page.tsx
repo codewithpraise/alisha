@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '@/lib/app-context';
 import { getMadhabLabelLocalized, getPrayerNameLocalized, useI18n } from '@/lib/i18n';
+import { SALAH_KIND_UR } from '@/lib/urdu-ui-map';
 import { useQuranAudio } from '@/lib/quran-audio-context';
 import { CURATED_DAILY_AYAT, CURATED_DAILY_HADITHS } from '@/lib/adhkar-knowledge';
 import { getHijriParts } from '@/lib/hijri-calendar';
@@ -172,10 +173,18 @@ export default function TodayPage() {
           </div>
 
           <h1 className="mt-3 font-serif text-[clamp(2.9rem,12vw,3.9rem)] leading-[0.95] tracking-[-0.025em] text-ivory">
-            {mounted ? (excused ? 'Rest & Dhikr' : salahState.headline) : 'أَلِيشَا'}
+            {mounted
+              ? excused
+                ? t('restAndDhikr')
+                : isUr
+                ? SALAH_KIND_UR[salahState.kind]?.headline || salahState.headline
+                : salahState.headline
+              : 'أَلِيشَا'}
           </h1>
           {mounted && settings.userName && (
-            <p className="mt-1.5 text-xs text-brass">Assalamu Alaikum, {settings.userName}</p>
+            <p className="mt-1.5 text-xs text-brass">
+              {isUr ? `السلام علیکم، ${settings.userName}` : `Assalamu Alaikum, ${settings.userName}`}
+            </p>
           )}
 
           <div className="mt-4">
@@ -197,7 +206,7 @@ export default function TodayPage() {
             )}
             {mounted && !excused && (
               <p className="mt-2 text-[11px] text-muted">
-                Next: {getPrayerLabel(salahState.nextPrayer)} · {formatClock(salahState.nextPrayerTime, tz, settings.hour12)}
+                {t('next')}: {getPrayerNameLocalized(salahState.nextPrayer, lang)} · {formatClock(salahState.nextPrayerTime, tz, settings.hour12)}
               </p>
             )}
           </div>
@@ -227,8 +236,8 @@ export default function TodayPage() {
               >
                 <Check className="h-4 w-4" />
                 {todayLog.prayed[salahState.currentPrayer]
-                  ? `${getPrayerLabel(salahState.currentPrayer)} Logged`
-                  : `Mark ${getPrayerLabel(salahState.currentPrayer)}`}
+                  ? t('prayerLogged', { p: getPrayerNameLocalized(salahState.currentPrayer, lang) })
+                  : t('markPrayed', { p: getPrayerNameLocalized(salahState.currentPrayer, lang) })}
               </Button>
             ) : (
               <Link href="/salah" className="flex-1">
@@ -411,7 +420,13 @@ export default function TodayPage() {
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="mt-4 font-serif text-[clamp(4rem,7vw,6.2rem)] leading-[0.92] tracking-[-0.03em] text-ivory"
             >
-              {mounted ? (excused ? t('restAndDhikr') : salahState.headline) : 'أَلِيشَا'}
+              {mounted
+                ? excused
+                  ? t('restAndDhikr')
+                  : isUr
+                  ? SALAH_KIND_UR[salahState.kind]?.headline || salahState.headline
+                  : salahState.headline
+                : 'أَلِيشَا'}
             </motion.h1>
 
             <div className="mt-6">
@@ -437,10 +452,12 @@ export default function TodayPage() {
               )}
             </div>
 
-            <p className="mt-6 max-w-xl border-l border-brass/55 pl-4 text-sm leading-relaxed text-muted">
+            <p className={cn('mt-6 max-w-xl text-sm leading-relaxed text-muted', isUr ? 'border-r border-brass/55 pr-4' : 'border-l border-brass/55 pl-4')}>
               {mounted
                 ? excused
                   ? t('excusedNote')
+                  : isUr
+                  ? SALAH_KIND_UR[salahState.kind]?.fiqhNote || salahState.fiqhNote
                   : salahState.fiqhNote
                 : ''}
             </p>

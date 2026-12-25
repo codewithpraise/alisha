@@ -33,6 +33,7 @@ import {
 import Lenis from 'lenis';
 import { useApp } from '@/lib/app-context';
 import { useI18n, type I18nKey } from '@/lib/i18n';
+import { SALAH_KIND_UR, SKY_PHASE_UR } from '@/lib/urdu-ui-map';
 import { useQuranAudio } from '@/lib/quran-audio-context';
 import { cn, formatCountdown } from '@/lib/utils';
 import { AlishaArabicWordmark, AlishaLogo } from '@/components/ui/AlishaLogo';
@@ -233,7 +234,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 >
                   <AlishaArabicWordmark className="text-[28px]" />
                   <div className="mt-0.5 text-[10px] uppercase tracking-[0.2em] text-muted">
-                    {mounted ? salahState.skyPhase : 'night'} {t('skySuffix')}
+                    {isUr
+                      ? `${mounted ? SKY_PHASE_UR[salahState.skyPhase] : 'رات'} ${t('skySuffix')}`
+                      : `${mounted ? salahState.skyPhase : 'night'} ${t('skySuffix')}`}
                   </div>
                 </motion.div>
               )}
@@ -264,10 +267,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <>
               <div className="min-w-0 pr-2">
                 <div className="break-words text-xs font-semibold leading-snug">
-                  {mounted ? (excused ? `Excused · ${activePurityCycle?.kind === 'nifas' ? 'Nifas' : 'Hayd'}` : salahState.shortBadge) : 'Salah'}
+                  {mounted
+                    ? excused
+                      ? `${t('excused')} · ${isUr ? (activePurityCycle?.kind === 'nifas' ? 'نفاس' : 'حیض') : (activePurityCycle?.kind === 'nifas' ? 'Nifas' : 'Hayd')}`
+                      : isUr
+                      ? SALAH_KIND_UR[salahState.kind]?.shortBadge || salahState.shortBadge
+                      : salahState.shortBadge
+                    : t('salah')}
                 </div>
                 <div className="mt-0.5 font-mono text-[11px] tabular-nums opacity-90">
-                  {mounted ? (excused ? 'No Qaza owed' : formatCountdown(salahState.remainingSeconds)) : '--:--'}
+                  {mounted ? (excused ? (isUr ? 'کوئی قضا نہیں' : 'No Qaza owed') : formatCountdown(salahState.remainingSeconds)) : '--:--'}
                 </div>
               </div>
               {!excused && pendingQazaCount > 0 && (
@@ -445,10 +454,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               )}
             >
               <span className="whitespace-nowrap">
-                {mounted ? (excused ? 'Excused' : salahState.shortBadge) : 'Salah'}
+                {mounted
+                  ? excused
+                    ? t('excused')
+                    : isUr
+                    ? SALAH_KIND_UR[salahState.kind]?.shortBadge || salahState.shortBadge
+                    : salahState.shortBadge
+                  : t('salah')}
               </span>
               <span className="shrink-0 font-mono tabular-nums">
-                {mounted ? (excused ? 'Hayd' : formatCountdown(salahState.remainingSeconds)) : '--:--'}
+                {mounted ? (excused ? (isUr ? 'حیض' : 'Hayd') : formatCountdown(salahState.remainingSeconds)) : '--:--'}
               </span>
             </Link>
 
@@ -542,10 +557,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 >
                   <div>
                     <div className="text-xs font-semibold">
-                      {excused ? `Excused · ${activePurityCycle?.kind === 'nifas' ? 'Nifas' : 'Hayd'}` : salahState.headline}
+                      {excused
+                        ? `${t('excused')} · ${isUr ? (activePurityCycle?.kind === 'nifas' ? 'نفاس' : 'حیض') : (activePurityCycle?.kind === 'nifas' ? 'Nifas' : 'Hayd')}`
+                        : isUr
+                        ? SALAH_KIND_UR[salahState.kind]?.headline || salahState.headline
+                        : salahState.headline}
                     </div>
                     <div className="mt-0.5 font-mono text-[11px] tabular-nums opacity-90">
-                      {excused ? 'No Qaza owed' : formatCountdown(salahState.remainingSeconds)}
+                      {excused ? (isUr ? 'کوئی قضا نہیں' : 'No Qaza owed') : formatCountdown(salahState.remainingSeconds)}
                     </div>
                   </div>
                   {!excused && pendingQazaCount > 0 && (

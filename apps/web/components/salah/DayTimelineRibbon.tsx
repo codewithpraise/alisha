@@ -1,6 +1,7 @@
 'use client';
 
 import type { ActiveSalahState } from '@/lib/salah-engine';
+import { useI18n } from '@/lib/i18n';
 import { formatClock } from '@/lib/utils';
 
 export function DayTimelineRibbon({
@@ -14,6 +15,7 @@ export function DayTimelineRibbon({
   timeZone?: string;
   hour12?: boolean;
 }) {
+  const { isUr } = useI18n();
   const s = salahState.schedule;
   const startMs = s.fajr.getTime();
   const endMs = s.nextFajr.getTime();
@@ -42,12 +44,12 @@ export function DayTimelineRibbon({
   ];
 
   const ticks = [
-    { label: 'Fajr', p: 0, t: formatClock(s.fajr, timeZone, hour12) },
-    { label: 'Dhuhr', p: pct(s.dhuhr), t: formatClock(s.dhuhr, timeZone, hour12) },
-    { label: 'Asr', p: pct(s.asr), t: formatClock(s.asr, timeZone, hour12) },
-    { label: 'Maghrib', p: pct(s.maghrib), t: formatClock(s.maghrib, timeZone, hour12) },
-    { label: 'Isha', p: pct(s.isha), t: formatClock(s.isha, timeZone, hour12) },
-    { label: '1/3 Night', p: pct(s.lastThirdStart), t: formatClock(s.lastThirdStart, timeZone, hour12) },
+    { label: isUr ? 'فجر' : 'Fajr', p: 0, t: formatClock(s.fajr, timeZone, hour12) },
+    { label: isUr ? 'ظہر' : 'Dhuhr', p: pct(s.dhuhr), t: formatClock(s.dhuhr, timeZone, hour12) },
+    { label: isUr ? 'عصر' : 'Asr', p: pct(s.asr), t: formatClock(s.asr, timeZone, hour12) },
+    { label: isUr ? 'مغرب' : 'Maghrib', p: pct(s.maghrib), t: formatClock(s.maghrib, timeZone, hour12) },
+    { label: isUr ? 'عشاء' : 'Isha', p: pct(s.isha), t: formatClock(s.isha, timeZone, hour12) },
+    { label: isUr ? 'تہائی رات' : '1/3 Night', p: pct(s.lastThirdStart), t: formatClock(s.lastThirdStart, timeZone, hour12) },
   ];
 
   return (

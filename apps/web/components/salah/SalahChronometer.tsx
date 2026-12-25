@@ -1,6 +1,7 @@
 'use client';
 
 import { cn, formatClock } from '@/lib/utils';
+import { useI18n } from '@/lib/i18n';
 import type { WindowSeverity } from '@/lib/salah-engine';
 
 interface SalahChronometerProps {
@@ -32,6 +33,7 @@ export function SalahChronometer({
   showProgress = true,
   className,
 }: SalahChronometerProps) {
+  const { isUr } = useI18n();
   const safeSec = Math.max(0, Math.floor(remainingSeconds));
   const hrs = Math.floor(safeSec / 3600);
   const mins = Math.floor((safeSec % 3600) / 60);
@@ -78,9 +80,9 @@ export function SalahChronometer({
   }
 
   const units = [
-    { val: pad(hrs), label: 'HRS', dim: hrs === 0 },
-    { val: pad(mins), label: 'MIN', dim: false },
-    { val: pad(secs), label: 'SEC', dim: false },
+    { val: pad(hrs), label: isUr ? 'گھنٹے' : 'HRS', dim: hrs === 0 },
+    { val: pad(mins), label: isUr ? 'منٹ' : 'MIN', dim: false },
+    { val: pad(secs), label: isUr ? 'سیکنڈ' : 'SEC', dim: false },
   ];
 
   return (
@@ -135,7 +137,9 @@ export function SalahChronometer({
           </div>
           <div className="flex items-center justify-between gap-2 font-mono text-[10.5px] tabular-nums text-subtle">
             <span>{formatClock(windowStart, timeZone, hour12)}</span>
-            <span className={cn('font-medium', accentText)}>{Math.round(pct)}% elapsed</span>
+            <span className={cn('font-medium', accentText)}>
+              {isUr ? `${Math.round(pct)}% گزر گیا` : `${Math.round(pct)}% elapsed`}
+            </span>
             <span>{formatClock(windowEnd, timeZone, hour12)}</span>
           </div>
         </div>
